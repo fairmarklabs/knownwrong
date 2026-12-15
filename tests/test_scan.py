@@ -1465,7 +1465,10 @@ class TestScan(unittest.TestCase):
         with open(os.path.join(d, "huge.py"), "w", encoding="utf-8") as fh:        # 50,000 terms: Python's own parser gives up
             fh.write("x = " + " + ".join(["a"] * 50000) + "\n")
         r = scan.scan(d, print_report=False)
-        self.assertEqual((r["files_read"], [os.path.basename(u["file"]) for u in r["unreadable"]]), (1, ["huge.py"]))
+        # Where Python's own parser gives up on huge.py the file is named as unreadable; where it copes (seen with
+        # Python 3.14 on Linux) the file is simply read. Either way the scan finishes and both files are accounted for.
+        self.assertIn((r["files_read"], [os.path.basename(u["file"]) for u in r["unreadable"]]),
+                      [(1, ["huge.py"]), (2, [])])
         d = tempfile.mkdtemp()
         with open(os.path.join(d, "deep.py"), "w", encoding="utf-8") as fh:
             fh.write("x = " + "[" * 90 + "]" * 90 + "\n")
