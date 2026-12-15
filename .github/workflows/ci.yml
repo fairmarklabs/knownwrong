@@ -24,11 +24,12 @@ defaults:
     shell: bash
 
 jobs:
-  # The proven set. Only the Windows leg can pass in full: two patches also pin Windows build files
-  # (scipy-olo: the compiled _optimal_leaf_ordering extension of win-amd64; numpy-strings-case: the bytes of
-  # _multiarray_umath.cp313-win_amd64.pyd), so on Linux they are refused by design. The Linux leg shows which
-  # of the other replacements are accepted there at the same versions. macOS is not in this job: it could not
-  # pass in full either.
+  # The proven set. Only the Windows leg can pass in full: five patches also pin Windows build files
+  # (scipy-olo and scipy-fcluster-monocrit: compiled extensions of win-amd64; numpy-strings-case: the bytes of
+  # _multiarray_umath.cp313-win_amd64.pyd; py-statistics-correlation and py-statistics-linear-regression: the
+  # math.fsum / math.sumprod code in python313.dll), so on Linux they are refused by design and the tests that
+  # need them fail there. The Linux leg shows which of the other replacements are accepted at the same versions.
+  # macOS is not in this job: it could not pass in full either.
   pinned:
     name: pinned (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
