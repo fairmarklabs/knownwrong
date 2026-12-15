@@ -1,0 +1,1434 @@
+{
+ "no": {
+  "D004_corr_ranked": "import statistics\nr = statistics.correlation(x, y, method='ranked')\n",
+  "D008_r2_false": "from sklearn.metrics import r2_score\ns = r2_score(y, p, force_finite=False)\n",
+  "D009_ridge_star": "from sklearn.linear_model import Ridge, ridge_regression\nm = Ridge(*a)\n",
+  "D011_ridgereg_star": "from sklearn.linear_model import Ridge, ridge_regression\nc = ridge_regression(X, y, 1.0, *a)\n",
+  "D016_kbins_uniform_star": "from sklearn.preprocessing import KBinsDiscretizer\nk = KBinsDiscretizer(5, *a, strategy='uniform')\n",
+  "D017_lap_star": "from scipy.sparse.csgraph import laplacian\nL = laplacian(G, *a)\n",
+  "D019_mv_star": "import shapely\nv = shapely.make_valid(g, *a)\n",
+  "D023_pca_star_no_arpack": "from sklearn.decomposition import PCA\np = PCA(*a, svd_solver='full')\n",
+  "D025_lr_star": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(*a)\n",
+  "D027_lr_pen_star": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression('l1', *a)\n",
+  "D029_lrcv_star": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(*a)\n",
+  "D035_kmeans_star": "from sklearn.cluster import k_means\nr = k_means(X, 3, *a)\n",
+  "D038_agg_star": "from sklearn.cluster import AgglomerativeClustering, linkage_tree\nm = AgglomerativeClustering(3, *a)\n",
+  "D041_zf_star": "from scipy.signal import zoom_fft, ZoomFFT\ny = zoom_fft(x, fn, 1, *a)\n",
+  "D043_ZF_star": "from scipy.signal import zoom_fft, ZoomFFT\nt = ZoomFFT(n, fn, 1, *a)\n",
+  "D049_iso_dense": "from sklearn.decomposition import KernelPCA\nfrom sklearn.manifold import Isomap\nk = Isomap(n_components=2, eigen_solver='dense')\n",
+  "D057_pn_str": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply('3')\n",
+  "D058_pn_list": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply([1, 2])\n",
+  "D059_pn_none": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(None)\n",
+  "D060_pn_left_out": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply()\n",
+  "D065_pn_tuple": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply((1, 2))\n",
+  "D066_pn_true": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(True)\n",
+  "D067_pn_float": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(0.5)\n",
+  "D068_pn_complex": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(1j)\n",
+  "D073_poly2": "from sympy import Polygon, Point, Triangle\np, q, r, s = Point(0, 0), Point(0, 3), Point(4, 0), Point(4, 3)\nt = Polygon(p, q)\nx = t.inradius\n",
+  "D074_poly4": "from sympy import Polygon, Point, Triangle\np, q, r, s = Point(0, 0), Point(0, 3), Point(4, 0), Point(4, 3)\nt = Polygon(p, q, r, s)\nx = t.inradius\n",
+  "D081_poly_area": "from sympy import Polygon, Point, Triangle\np, q, r, s = Point(0, 0), Point(0, 3), Point(4, 0), Point(4, 3)\nt = Polygon(p, q, r)\nx = t.area\n",
+  "D082_poly_regular_n": "from sympy import Polygon, Point, Triangle\np, q, r, s = Point(0, 0), Point(0, 3), Point(4, 0), Point(4, 3)\nt = Polygon(p, 1, 0, n=3)\nx = t.inradius\n",
+  "D100_iso_many_components": "from sklearn.decomposition import KernelPCA\nfrom sklearn.manifold import Isomap\nk = Isomap(n_components=10)\n",
+  "D109_simplify_logic_cnf": "from sympy import simplify_logic\nr = simplify_logic(e, 'cnf', dontcare=d)\n",
+  "D110_simplify_logic_no_dc": "from sympy import simplify_logic\nr = simplify_logic(e, 'dnf')\n",
+  "E024_sl_cnf_func": "from sympy import simplify_logic\ndef s(e, d):\n    return simplify_logic(e, form='cnf', dontcare=d)\n",
+  "E030_ite_from_helper": "from sympy import ITE\ndef mk(a, b, c):\n    return ITE(a, b, c)\ne = mk(a, b, c).to_anf()\n",
+  "E032_view_chararray": "import numpy as np\nu = x.view(np.char.chararray).upper()\n",
+  "E034_lil_tocsr": "import scipy.sparse as sp\nB = sp.lil_array(d).tocsr().multiply(100)\n"
+ },
+ "yes": {
+  "D001_corr_star": [
+   "import statistics\nr = statistics.correlation(*a)\n",
+   "k_05_correlation_tiny_inputs"
+  ],
+  "D002_corr_kw": [
+   "import statistics\nr = statistics.correlation(x, y, **kw)\n",
+   "k_05_correlation_tiny_inputs"
+  ],
+  "D003_corr_both": [
+   "import statistics\nr = statistics.correlation(*a, **kw)\n",
+   "r2_10_statistics_correlation_overflow"
+  ],
+  "D005_corr_neither": [
+   "import statistics\nr = statistics.correlation(x, y)\n",
+   "r2_10_statistics_correlation_overflow"
+  ],
+  "D006_r2_star": [
+   "from sklearn.metrics import r2_score\ns = r2_score(*a)\n",
+   "k_49_r2_score_constant_float"
+  ],
+  "D007_r2_kw": [
+   "from sklearn.metrics import r2_score\ns = r2_score(y, p, **kw)\n",
+   "k_49_r2_score_constant_float"
+  ],
+  "D010_ridge_kw": [
+   "from sklearn.linear_model import Ridge, ridge_regression\nm = Ridge(**kw)\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "D012_ridgereg_kw": [
+   "from sklearn.linear_model import Ridge, ridge_regression\nc = ridge_regression(X, y, 1.0, **kw)\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "D013_ridgereg_lit": [
+   "from sklearn.linear_model import Ridge, ridge_regression\nc = ridge_regression(X, y, 1.0, sample_weight=[1, 2], solver='saga')\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "D014_kbins_star": [
+   "from sklearn.preprocessing import KBinsDiscretizer\nk = KBinsDiscretizer(5, *a)\n",
+   "k_62_kbins_tiny_range_zero_bins"
+  ],
+  "D015_kbins_kw": [
+   "from sklearn.preprocessing import KBinsDiscretizer\nk = KBinsDiscretizer(**kw)\n",
+   "k_62_kbins_tiny_range_zero_bins"
+  ],
+  "D018_lap_kw": [
+   "from scipy.sparse.csgraph import laplacian\nL = laplacian(G, **kw)\n",
+   "r1_csgraph_laplacian_function_form"
+  ],
+  "D020_mv_kw": [
+   "import shapely\nv = shapely.make_valid(g, **kw)\n",
+   "r1_shapely_make_valid_structure"
+  ],
+  "D021_mv_lit": [
+   "import shapely\nv = shapely.make_valid(g, method='structure')\n",
+   "r1_shapely_make_valid_structure"
+  ],
+  "D022_pca_star": [
+   "from sklearn.decomposition import PCA\np = PCA(*a)\n",
+   "r2_01_pca_covariance_eigh"
+  ],
+  "D024_pca_kw_arpack": [
+   "from sklearn.decomposition import PCA\np = PCA(2, **kw)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D026_lr_kw": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(**kw)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "D028_lr_pen_saga": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression('l1', solver='saga')\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "D030_lrcv_saga_kw": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', **kw)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "D031_lrcv_lit": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', l1_ratios=[0.5])\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "D032_spl_deg0_star": [
+   "from sklearn.preprocessing import SplineTransformer\ns = SplineTransformer(5, 0, *a)\n",
+   "r2_29_spline_transformer_degree0"
+  ],
+  "D033_spl_star": [
+   "from sklearn.preprocessing import SplineTransformer\ns = SplineTransformer(5, *a)\n",
+   "r2_29_spline_transformer_degree0"
+  ],
+  "D034_spl_kw": [
+   "from sklearn.preprocessing import SplineTransformer\ns = SplineTransformer(5, 0, **kw)\n",
+   "r2_29_spline_transformer_degree0"
+  ],
+  "D036_kmeans_kw": [
+   "from sklearn.cluster import k_means\nr = k_means(X, 3, **kw)\n",
+   "r2_31_kmeans_weighted_more_clusters"
+  ],
+  "D037_kmeans_lit": [
+   "from sklearn.cluster import k_means\nr = k_means(X, 3, sample_weight=[1, 2, 3])\n",
+   "r2_31_kmeans_weighted_more_clusters"
+  ],
+  "D039_agg_kw": [
+   "from sklearn.cluster import AgglomerativeClustering, linkage_tree\nm = AgglomerativeClustering(3, **kw)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "D040_lt_star": [
+   "from sklearn.cluster import AgglomerativeClustering, linkage_tree\nt = linkage_tree(X, *a)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "D042_zf_kw": [
+   "from scipy.signal import zoom_fft, ZoomFFT\ny = zoom_fft(x, fn, 1, **kw)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "D044_ZF_kw": [
+   "from scipy.signal import zoom_fft, ZoomFFT\nt = ZoomFFT(n, fn, 1, **kw)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "D045_kpca_star": [
+   "from sklearn.decomposition import KernelPCA\nfrom sklearn.manifold import Isomap\nk = KernelPCA(2, *a)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D046_kpca_kw": [
+   "from sklearn.decomposition import KernelPCA\nfrom sklearn.manifold import Isomap\nk = KernelPCA(2, **kw)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D047_iso_star": [
+   "from sklearn.decomposition import KernelPCA\nfrom sklearn.manifold import Isomap\nk = Isomap(*a)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D048_iso_kw": [
+   "from sklearn.decomposition import KernelPCA\nfrom sklearn.manifold import Isomap\nk = Isomap(**kw)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D050_diags_star_dot": [
+   "import scipy.sparse as sp\nC = sp.diags_array(v, *a).dot(B)\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "D051_diags_kw_dot": [
+   "import scipy.sparse as sp\nC = sp.diags_array(v, **kw).dot(B)\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "D052_pn_int": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D053_pn_neg": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(-100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D054_pn_plus": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(+3)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D055_pn_float_e": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(1e2)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D056_pn_var": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(k)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D061_pn_kw": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(other=100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D062_pn_star": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(*a)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D063_pn_dot_matrix": [
+   "import scipy.sparse as sp\nA = sp.lil_matrix(d)\nB = A.dot(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D064_pn_var_lil": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nC = sp.lil_array(e)\nB = A.multiply(C)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D069_pn_neg_complex_level": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(-1j)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D070_op_rmul": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = 100 * A\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D071_op_imul": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nA *= 100\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D072_poly3": [
+   "from sympy import Polygon, Point, Triangle\np, q, r, s = Point(0, 0), Point(0, 3), Point(4, 0), Point(4, 3)\nt = Polygon(p, q, r)\nx = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D075_poly_star": [
+   "from sympy import Polygon, Point, Triangle\np, q, r, s = Point(0, 0), Point(0, 3), Point(4, 0), Point(4, 3)\nt = Polygon(*pts)\nx = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D076_poly_kw": [
+   "from sympy import Polygon, Point, Triangle\np, q, r, s = Point(0, 0), Point(0, 3), Point(4, 0), Point(4, 3)\nt = Polygon(p, q, r, evaluate=False)\nx = t.incircle\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D077_geom_poly": [
+   "from sympy.geometry import Polygon, Point\nt = Polygon(Point(0, 0), Point(4, 0), Point(0, 3))\ne = t.excenters\n",
+   "k_30_triangle_excenters"
+  ],
+  "D078_geom_polygon_poly": [
+   "from sympy.geometry.polygon import Polygon\nfrom sympy import Point\nt = Polygon(Point(0, 0), Point(4, 0), Point(0, 3))\ne = t.excenters\n",
+   "k_30_triangle_excenters"
+  ],
+  "D079_sympy_attr_poly": [
+   "import sympy\nt = sympy.Polygon(a, b, c)\nr = t.exradii\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D080_poly_star_tail": [
+   "from sympy import Polygon, Point, Triangle\np, q, r, s = Point(0, 0), Point(0, 3), Point(4, 0), Point(4, 3)\nt = Polygon(p, *rest)\nx = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D083_poly4_collinear_triangle": [
+   "from sympy import Polygon, Point, Triangle\np, q, r, s = Point(0, 0), Point(0, 3), Point(4, 0), Point(4, 3)\nt = Polygon(p, Point(0, 1), q, r)\nx = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D084_la_roots": [
+   "from scipy.special import la_roots\nr = la_roots(400)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "D085_filters_median": [
+   "from scipy.ndimage.filters import median_filter\ny = median_filter(x, footprint=f)\n",
+   "k_60_rank_filter_1d_footprint_holes"
+  ],
+  "D086_fmean": [
+   "from statistics import fmean\nm = fmean(xs)\n",
+   "k_04_fmean_overflow"
+  ],
+  "D087_assert_allclose": [
+   "import numpy as np\nnp.testing.assert_allclose(a, b)\n",
+   "r2_25_isclose_int64"
+  ],
+  "D088_sh_chebyu": [
+   "import scipy.special as sc\ny = sc.eval_sh_chebyu(n, x)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "D089_beta": [
+   "from scipy.special import beta\nb = beta(0.153, 1e5)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "D090_kpca_two_rules": [
+   "from sklearn.decomposition import KernelPCA\nfrom sklearn.manifold import Isomap\nk = KernelPCA(2, eigen_solver=s)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D091_lr_two_rules": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression('l1', solver='saga', l1_ratio=0.5)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "D092_iso_two_rules": [
+   "from sklearn.decomposition import KernelPCA\nfrom sklearn.manifold import Isomap\nk = Isomap(eigen_solver=s)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D093_limit_two_faults": [
+   "from sympy import Limit, Max, Piecewise\nL = Limit(Piecewise((Max(x, 0), x < 1), (2, True)), x, 1, '-')\n",
+   "k_25_limit_max_left"
+  ],
+  "D094_limit_two_faults_b": [
+   "from sympy import Limit, Max, Piecewise\nL = Limit(Piecewise((Max(x, 0), x < 1), (2, True)), x, 1, '-')\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "D095_k25_default_dir_Max": [
+   "from sympy import limit, Max, Symbol\nx = Symbol('x')\nr = limit(Max(x, 2), x, 1)\n",
+   "k_25_limit_max_left"
+  ],
+  "D096_k25_Limit_default_Min": [
+   "from sympy import Limit, Min, Symbol\nx = Symbol('x')\nr = Limit(Min(x, 2), x, 1).doit()\n",
+   "k_25_limit_max_left"
+  ],
+  "D097_k25_left": [
+   "from sympy import Limit, Max, Symbol\nx = Symbol('x')\nr = Limit(Max(x, 0), x, 1, dir='-')\n",
+   "k_25_limit_max_left"
+  ],
+  "D098_k22_two_sided": [
+   "from sympy import limit, Piecewise, Symbol\nx = Symbol('x')\nr = limit(Piecewise((x, x <= 0), (x + 3, True)), x, 0, '+-')\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "D099_k22_Limit_left": [
+   "from sympy import Limit, Piecewise, Symbol\nx = Symbol('x')\nr = Limit(Piecewise((x, x < 2), (5, True)), x, 2, '-').doit()\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "D101_simplify_false": [
+   "import shapely\ns = shapely.simplify(g, 1, preserve_topology=False)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "D102_gc_simplify": [
+   "from shapely import GeometryCollection\ns = GeometryCollection(gs).simplify(1, preserve_topology=False)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "D103_gc_normalize_relative": [
+   "from shapely import GeometryCollection\ns = GeometryCollection(gs).normalize()\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "D104_mpoly_segmentize_relative": [
+   "from shapely import MultiPolygon\ns = MultiPolygon(ps).segmentize(1)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "D105_and_to_anf_relative": [
+   "from sympy import ITE, And\ne = And(ITE(a, b, c), d).to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D106_ite_logic_path": [
+   "from sympy.logic import ITE\ne = ITE(a, b, c).to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D107_valid": [
+   "from sympy.logic.inference import valid\nr = valid(f)\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "D108_simplify_logic_dnf_lit": [
+   "from sympy import simplify_logic\nr = simplify_logic(e, form='dnf', dontcare=[1, 2])\n",
+   "k_33_sopform_not_minimal"
+  ],
+  "D111_simplify_logic_pos": [
+   "from sympy.logic.boolalg import simplify_logic\nr = simplify_logic(e, 'dnf', True, False, [3])\n",
+   "k_33_sopform_not_minimal"
+  ],
+  "D112_chararray_ctor": [
+   "import numpy as np\nc = np.char.chararray((3,), unicode=True)\nu = c.swapcase()\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "D113_char_asarray_title": [
+   "import numpy as np\nc = np.char.asarray(ws)\nu = c.title()\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "D114_defchar_path": [
+   "from numpy.char import array\nu = array(ws).capitalize()\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "E001_func": [
+   "import scipy.sparse as sp\ndef f(d):\n    A = sp.lil_array(d)\n    return A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E002_method": [
+   "import scipy.sparse as sp\nclass C:\n    def m(self, d):\n        B = sp.lil_matrix(d)\n        return B.dot(3)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E003_loop": [
+   "import scipy.sparse as sp\nfor d in ds:\n    A = sp.lil_array(d)\n    A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E004_with": [
+   "import scipy.sparse as sp\nwith open(p) as fh:\n    A = sp.lil_array(load(fh))\n    B = A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E005_try_fallback_none": [
+   "from sympy import Piecewise\ntry:\n    from sympy import Limit\nexcept ImportError:\n    Limit = None\nL = Limit(Piecewise((1, x < 0), (2, True)), x, 0)\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "E006_try_same": [
+   "try:\n    from sympy.logic.inference import valid\nexcept ImportError:\n    from sympy.logic.inference import valid\nr = valid(f)\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "E007_comp": [
+   "import numpy as np\nr = [np.char.array(w).upper() for w in ws]\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "E008_map": [
+   "from scipy.special import eval_sh_chebyu\nr = list(map(eval_sh_chebyu, ns, xs))\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E009_partial": [
+   "from functools import partial\nfrom sympy import simplify_logic\ns = partial(simplify_logic, form='dnf', dontcare=dc)\n",
+   "k_33_sopform_not_minimal"
+  ],
+  "E010_obj_later": [
+   "from sympy import ITE\nf = ITE(a, b, c)\ng = 1\nh = f.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "E011_poly_in_func": [
+   "from sympy import Polygon\ndef tri(a, b, c):\n    t = Polygon(a, b, c)\n    return t.exradii\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E012_if_shapely_paths": [
+   "if new:\n    from shapely import Polygon\nelse:\n    from shapely.geometry import Polygon\ns = Polygon(c).simplify(1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "E013_polygon_module_path": [
+   "from shapely.geometry.polygon import Polygon\ns = Polygon(c).simplify(1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "E014_mpoly_false": [
+   "from shapely.geometry import MultiPolygon\ns = MultiPolygon(ps).simplify(0.5, preserve_topology=False)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "E015_ring_later": [
+   "import shapely\ng = shapely.LinearRing(c)\nn = len(c)\nh = g.simplify(1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "E016_gc_segmentize": [
+   "import shapely\ng = shapely.GeometryCollection(parts)\nh = g.segmentize(1)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "E017_iso_param": [
+   "from sklearn.manifold import Isomap\ndef emb(X, k):\n    return Isomap(n_components=k).fit_transform(X)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E018_iso_solver_param": [
+   "from sklearn.manifold import Isomap\ndef emb(X, s):\n    return Isomap(eigen_solver=s).fit_transform(X)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E019_iso_comp": [
+   "from sklearn.manifold import Isomap\nY = [Isomap(eigen_solver='arpack').fit_transform(X) for X in Xs]\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E020_valid_lambda": [
+   "from sympy.logic.inference import valid\ncheck = lambda f: valid(f)\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "E021_entails_method": [
+   "from sympy.logic.inference import entails\nclass KB:\n    def ask(self, q):\n        return entails(q, self.facts)\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "E022_try_none_module": [
+   "try:\n    import sympy as sy\nexcept ImportError:\n    sy = None\nL = sy.Limit(sy.Piecewise((1, x < 0), (2, True)), x, 0)\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "E023_sl_var_dc": [
+   "from sympy import simplify_logic\ndc = a & b\nr = simplify_logic(e, form='dnf', dontcare=dc)\n",
+   "k_33_sopform_not_minimal"
+  ],
+  "E025_chebyu_loop": [
+   "from scipy.special import eval_chebyu\nfor x in xs:\n    y = eval_chebyu(16.5, x)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E026_module_attr": [
+   "from scipy import special\ny = special.eval_sh_jacobi(n, p, q, x)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E027_alias_assign": [
+   "import scipy.special as sc\nf = sc.eval_gegenbauer\ny = f(16.5, 2.0, x)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E028_Limit_in_func": [
+   "from sympy import Limit, Piecewise\ndef lim(x):\n    return Limit(Piecewise((x, x < 2), (5, True)), x, 2).doit()\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "E029_Limit_max_var_dir": [
+   "from sympy import Limit, Max\ndef lim(x, d):\n    return Limit(Max(x, 0), x, 1, d)\n",
+   "k_25_limit_max_left"
+  ],
+  "E031_char_title_func": [
+   "import numpy as np\ndef t(ws):\n    c = np.char.asarray(ws)\n    return c.title()\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "E033_lil_copy": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d).copy()\nB = A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E035_after_with_import": [
+   "with ctx():\n    from scipy.sparse import lil_matrix\nB = lil_matrix(d).dot(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E036_try_obj_none": [
+   "import scipy.sparse as sp\ntry:\n    A = sp.lil_array(d)\nexcept ValueError:\n    A = None\nB = A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E037_match_two_classes": [
+   "import shapely\nmatch kind:\n    case 'a':\n        g = shapely.Polygon(c)\n    case _:\n        g = shapely.LineString(c)\nh = g.simplify(1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "E038_async": [
+   "import scipy.sparse as sp\nasync def f(d):\n    A = sp.lil_array(d)\n    return A.dot(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E039_generator": [
+   "import scipy.sparse as sp\ndef gen(ds):\n    for d in ds:\n        yield sp.lil_array(d).multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E040_nested_closure": [
+   "def outer(g):\n    from sympy.logic.inference import entails\n    def inner(f):\n        return entails(f, [g])\n    return inner\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "E041_class_body": [
+   "from sympy import Limit, Piecewise, Symbol\nx = Symbol('x')\nclass K:\n    L = Limit(Piecewise((1, x < 0), (2, True)), x, 0)\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "E042_try_finally": [
+   "from sympy.logic.inference import valid\ntry:\n    r = valid(f)\nfinally:\n    cleanup()\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "E043_in_except": [
+   "from sympy.logic.inference import satisfiable, valid\ntry:\n    r = satisfiable(f)\nexcept Exception:\n    r = valid(f)\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "E044_lambda_default": [
+   "from sympy import simplify_logic\nf = lambda e, d=dc: simplify_logic(e, 'dnf', dontcare=d)\n",
+   "k_33_sopform_not_minimal"
+  ],
+  "E045_walrus": [
+   "import scipy.sparse as sp\nif (A := sp.lil_array(d)).nnz:\n    B = A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E046_for_else": [
+   "from scipy.special import eval_chebyc\nfor x in xs:\n    pass\nelse:\n    y = eval_chebyc(16.5, 0.5)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E047_class_comp": [
+   "from scipy.special import eval_sh_chebyt\nclass T:\n    v = [eval_sh_chebyt(n, 0.1) for n in ns]\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E048_submit": [
+   "from sympy.logic.inference import valid\nfut = ex.submit(valid, f)\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "E049_while_lil": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nwhile go():\n    B = A.multiply(2)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E050_beta_in_func": [
+   "import scipy.special as sc\ndef w(a, b):\n    return sc.beta(a, b)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E051_beta_handed": [
+   "from scipy.special import beta\nr = list(map(beta, xs, ys))\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E052_kpca_chain": [
+   "from sklearn.decomposition import KernelPCA\nZ = KernelPCA(n_components=1, eigen_solver='arpack').fit(X).transform(X)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E053_lrcv_func": [
+   "from sklearn.linear_model import LogisticRegressionCV\ndef m(r):\n    return LogisticRegressionCV(solver='saga', l1_ratios=r)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "E054_poly_if_arm": [
+   "from sympy import Polygon, Point\nif tri:\n    t = Polygon(Point(0, 0), Point(0, 3), Point(4, 0))\n    r = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E055_poly_try_fallback": [
+   "try:\n    from sympy import Polygon\nexcept ImportError:\n    from sympy.geometry import Polygon\nt = Polygon(a, b, c)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E056_simplify_kw_tol": [
+   "import shapely\ndef simp(g, t):\n    return shapely.simplify(g, tolerance=t)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "E057_normalize_mpoly": [
+   "import shapely\nm = shapely.MultiPolygon(ps)\nn = m.normalize()\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "E058_hankel2_in_comp": [
+   "from scipy.special import hankel2\nh = {v: hankel2(v, 1e-3) for v in vs}\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "E059_Limit_alias_path": [
+   "from sympy.series.limits import Limit\nfrom sympy import Piecewise\nL = Limit(Piecewise((1, x < 0), (2, True)), x, 0)\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "E060_corr_kwonly_func": [
+   "from statistics import correlation\ndef c(x, y, *args):\n    return correlation(x, y, *args)\n",
+   "k_05_correlation_tiny_inputs"
+  ]
+ },
+ "levels": {
+  "D001_corr_star": [
+   [
+    "k_05_correlation_tiny_inputs",
+    "call"
+   ]
+  ],
+  "D002_corr_kw": [
+   [
+    "k_05_correlation_tiny_inputs",
+    "maybe"
+   ]
+  ],
+  "D003_corr_both": [
+   [
+    "r2_10_statistics_correlation_overflow",
+    "maybe"
+   ]
+  ],
+  "D005_corr_neither": [
+   [
+    "r2_10_statistics_correlation_overflow",
+    "call"
+   ]
+  ],
+  "D006_r2_star": [
+   [
+    "k_49_r2_score_constant_float",
+    "call"
+   ]
+  ],
+  "D007_r2_kw": [
+   [
+    "k_49_r2_score_constant_float",
+    "maybe"
+   ]
+  ],
+  "D010_ridge_kw": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "maybe"
+   ]
+  ],
+  "D012_ridgereg_kw": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "maybe"
+   ]
+  ],
+  "D013_ridgereg_lit": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "call"
+   ]
+  ],
+  "D014_kbins_star": [
+   [
+    "k_62_kbins_tiny_range_zero_bins",
+    "call"
+   ]
+  ],
+  "D015_kbins_kw": [
+   [
+    "k_62_kbins_tiny_range_zero_bins",
+    "maybe"
+   ]
+  ],
+  "D018_lap_kw": [
+   [
+    "r1_csgraph_laplacian_function_form",
+    "maybe"
+   ]
+  ],
+  "D020_mv_kw": [
+   [
+    "r1_shapely_make_valid_structure",
+    "maybe"
+   ]
+  ],
+  "D021_mv_lit": [
+   [
+    "r1_shapely_make_valid_structure",
+    "call"
+   ]
+  ],
+  "D022_pca_star": [
+   [
+    "r2_01_pca_covariance_eigh",
+    "call"
+   ]
+  ],
+  "D024_pca_kw_arpack": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D026_lr_kw": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "maybe"
+   ]
+  ],
+  "D028_lr_pen_saga": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "D030_lrcv_saga_kw": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "maybe"
+   ]
+  ],
+  "D031_lrcv_lit": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "D032_spl_deg0_star": [
+   [
+    "r2_29_spline_transformer_degree0",
+    "call"
+   ]
+  ],
+  "D033_spl_star": [
+   [
+    "r2_29_spline_transformer_degree0",
+    "maybe"
+   ]
+  ],
+  "D034_spl_kw": [
+   [
+    "r2_29_spline_transformer_degree0",
+    "maybe"
+   ]
+  ],
+  "D036_kmeans_kw": [
+   [
+    "r2_31_kmeans_weighted_more_clusters",
+    "maybe"
+   ]
+  ],
+  "D037_kmeans_lit": [
+   [
+    "r2_31_kmeans_weighted_more_clusters",
+    "call"
+   ]
+  ],
+  "D039_agg_kw": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "D040_lt_star": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "D042_zf_kw": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "maybe"
+   ]
+  ],
+  "D044_ZF_kw": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "maybe"
+   ]
+  ],
+  "D045_kpca_star": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "D046_kpca_kw": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D047_iso_star": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "D048_iso_kw": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D050_diags_star_dot": [
+   [
+    "r2_06_dia_matmul_zero",
+    "call"
+   ]
+  ],
+  "D051_diags_kw_dot": [
+   [
+    "r2_06_dia_matmul_zero",
+    "maybe"
+   ]
+  ],
+  "D052_pn_int": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D053_pn_neg": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D054_pn_plus": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D055_pn_float_e": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D056_pn_var": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "D061_pn_kw": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D062_pn_star": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "D063_pn_dot_matrix": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D064_pn_var_lil": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "D069_pn_neg_complex_level": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D070_op_rmul": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "D071_op_imul": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "D072_poly3": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "D075_poly_star": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "D076_poly_kw": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "D077_geom_poly": [
+   [
+    "k_30_triangle_excenters",
+    "call"
+   ]
+  ],
+  "D078_geom_polygon_poly": [
+   [
+    "k_30_triangle_excenters",
+    "call"
+   ]
+  ],
+  "D079_sympy_attr_poly": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "D080_poly_star_tail": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "D084_la_roots": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "D085_filters_median": [
+   [
+    "k_60_rank_filter_1d_footprint_holes",
+    "call"
+   ]
+  ],
+  "D086_fmean": [
+   [
+    "k_04_fmean_overflow",
+    "call"
+   ]
+  ],
+  "D087_assert_allclose": [
+   [
+    "r2_25_isclose_int64",
+    "call"
+   ]
+  ],
+  "D088_sh_chebyu": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "D089_beta": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "D090_kpca_two_rules": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D091_lr_two_rules": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "D092_iso_two_rules": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D093_limit_two_faults": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "D094_limit_two_faults_b": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "D095_k25_default_dir_Max": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "D096_k25_Limit_default_Min": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "D097_k25_left": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "D098_k22_two_sided": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "D099_k22_Limit_left": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "D101_simplify_false": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "D102_gc_simplify": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "D103_gc_normalize_relative": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "D104_mpoly_segmentize_relative": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "D105_and_to_anf_relative": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D106_ite_logic_path": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D107_valid": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "D108_simplify_logic_dnf_lit": [
+   [
+    "k_33_sopform_not_minimal",
+    "call"
+   ]
+  ],
+  "D111_simplify_logic_pos": [
+   [
+    "k_33_sopform_not_minimal",
+    "call"
+   ]
+  ],
+  "D112_chararray_ctor": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "D113_char_asarray_title": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "D114_defchar_path": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "E001_func": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E002_method": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E003_loop": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E004_with": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E005_try_fallback_none": [
+   [
+    "k_22_limit_piecewise_jump",
+    "maybe"
+   ]
+  ],
+  "E006_try_same": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "E007_comp": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "E008_map": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "maybe"
+   ]
+  ],
+  "E009_partial": [
+   [
+    "k_33_sopform_not_minimal",
+    "maybe"
+   ]
+  ],
+  "E010_obj_later": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "E011_poly_in_func": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "E012_if_shapely_paths": [
+   [
+    "r1_shapely_simplify_displacement",
+    "maybe"
+   ]
+  ],
+  "E013_polygon_module_path": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "E014_mpoly_false": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "E015_ring_later": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "E016_gc_segmentize": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "E017_iso_param": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E018_iso_solver_param": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "E019_iso_comp": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E020_valid_lambda": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "E021_entails_method": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "E022_try_none_module": [
+   [
+    "k_22_limit_piecewise_jump",
+    "maybe"
+   ]
+  ],
+  "E023_sl_var_dc": [
+   [
+    "k_33_sopform_not_minimal",
+    "maybe"
+   ]
+  ],
+  "E025_chebyu_loop": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "E026_module_attr": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "E027_alias_assign": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "E028_Limit_in_func": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "E029_Limit_max_var_dir": [
+   [
+    "k_25_limit_max_left",
+    "maybe"
+   ]
+  ],
+  "E031_char_title_func": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "E033_lil_copy": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E035_after_with_import": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E036_try_obj_none": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "E037_match_two_classes": [
+   [
+    "r1_shapely_simplify_displacement",
+    "maybe"
+   ]
+  ],
+  "E038_async": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E039_generator": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E040_nested_closure": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "E041_class_body": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "E042_try_finally": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "E043_in_except": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "E044_lambda_default": [
+   [
+    "k_33_sopform_not_minimal",
+    "maybe"
+   ]
+  ],
+  "E045_walrus": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E046_for_else": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "E047_class_comp": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "E048_submit": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "maybe"
+   ]
+  ],
+  "E049_while_lil": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E050_beta_in_func": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "E051_beta_handed": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "maybe"
+   ]
+  ],
+  "E052_kpca_chain": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E053_lrcv_func": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "maybe"
+   ]
+  ],
+  "E054_poly_if_arm": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "E055_poly_try_fallback": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "E056_simplify_kw_tol": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "E057_normalize_mpoly": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "E058_hankel2_in_comp": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "E059_Limit_alias_path": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "E060_corr_kwonly_func": [
+   [
+    "k_05_correlation_tiny_inputs",
+    "call"
+   ]
+  ]
+ },
+ "wish": [
+  "D069_pn_neg_complex_level",
+  "D083_poly4_collinear_triangle",
+  "D103_gc_normalize_relative",
+  "D104_mpoly_segmentize_relative",
+  "D105_and_to_anf_relative"
+ ]
+}

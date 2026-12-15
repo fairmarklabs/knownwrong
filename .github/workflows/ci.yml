@@ -1,0 +1,142 @@
+# Written by make_public_tree.py. Runs the tests and the package's own commands; publishes and deploys nothing.
+# Which tests run where is decided in one place: tests/ci_select.py (python tests/ci_select.py --help).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # The proven set. Only the Windows leg can pass in full: two patches also pin Windows build files
+  # (scipy-olo: the compiled _optimal_leaf_ordering extension of win-amd64; numpy-strings-case: the bytes of
+  # _multiarray_umath.cp313-win_amd64.pyd), so on Linux they are refused by design. The Linux leg shows which
+  # of the other replacements are accepted there at the same versions. macOS is not in this job: it could not
+  # pass in full either.
+  pinned:
+    name: pinned (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.os != 'windows-latest' }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.15"   # the standard-library patches pin this exact Python version
+      - name: Install the pinned libraries
+        run: >-
+          python -m pip install numpy==2.5.3 scipy==1.18.1 scikit-learn==1.9.1 sympy==1.14.0
+          shapely==2.1.2 pdfminer.six==20260107 mpmath==1.3.0 psutil
+      - name: Install the package from this tree
+        run: python -m pip install .
+      - name: Show what is installed
+        run: python -m pip list
+      - name: Every test
+        run: python -I -m unittest discover -s tests
+      - name: knownwrong audit
+        run: knownwrong audit
+      - name: knownwrong enable --check
+        run: knownwrong enable --check
+
+  # Newest library versions on every supported Python. Blocking: only the tests that need no library.
+  # The audit table of each leg is kept as an artifact: which faults are still present on current versions.
+  matrix:
+    name: matrix (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: macos-latest
+            python: "3.14"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the newest libraries (one at a time; one that cannot be installed is reported, not fatal)
+        run: |
+          for p in numpy scipy scikit-learn sympy shapely pdfminer.six mpmath psutil; do
+            python -m pip install --upgrade "$p" || echo "::warning::$p could not be installed on Python ${{ matrix.python }}"
+          done
+      - name: Install the package from this tree
+        run: python -m pip install .
+      - name: Show what is installed
+        run: python -m pip list
+      - name: Check the test grouping
+        run: python tests/ci_select.py check
+      - name: Tests that need no library
+        run: python tests/ci_select.py independent
+      - name: Tests suspected to assume Windows (not blocking)
+        continue-on-error: true
+        run: python tests/ci_select.py suspect
+      - name: knownwrong audit (exit code shown, not blocking)
+        continue-on-error: true
+        run: knownwrong audit 2>&1 | tee "audit-${{ matrix.os }}-py${{ matrix.python }}.txt"
+      - name: knownwrong enable --check (exit code shown, not blocking)
+        continue-on-error: true
+        run: knownwrong enable --check
+      - name: Keep the audit table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ matrix.os }}-py${{ matrix.python }}
+          path: audit-${{ matrix.os }}-py${{ matrix.python }}.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+  # None of the inspected libraries installed (psutil neither): nothing may crash.
+  bare:
+    name: bare (no libraries)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the package from this tree
+        run: python -m pip install .
+      - name: Show what is installed
+        run: python -m pip list
+      - name: knownwrong audit
+        run: knownwrong audit
+      - name: knownwrong scan tests
+        run: knownwrong scan tests
+      # exit 1 is allowed here: on a Python other than 3.13.15 the two standard-library patches are refused by
+      # design. A traceback or any other exit code fails the step.
+      - name: knownwrong enable --check (must not crash)
+        run: |
+          set +e
+          knownwrong enable --check > enable-check.txt 2>&1
+          code=$?
+          cat enable-check.txt
+          if grep -q Traceback enable-check.txt || [ "$code" -gt 1 ]; then
+            echo "::error::enable --check crashed (exit $code)"
+            exit 1
+          fi
+      - name: knownwrong ledger
+        run: knownwrong ledger

@@ -1,0 +1,317 @@
+[
+ {
+  "name": "i1 raise inside an if arm",
+  "source": "import html\nf = html.unescape\ntry:\n    if c:\n        f = len\n        risky()\n        f = html.unescape\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "i1 inner handler re-binds and re-raises",
+  "source": "import html\nf = html.unescape\ntry:\n    try:\n        risky()\n    except E:\n        f = len\n        raise\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "i1 raise inside a loop in the body",
+  "source": "import html\nf = html.unescape\ntry:\n    for x in xs:\n        f = len\n        risky()\n        f = html.unescape\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "i2 name = unknown name raises",
+  "source": "import html\nf = html.unescape\ntry:\n    f = len\n    g = basestring\nexcept NameError:\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "i2 name = builtin does not",
+  "source": "import html\nf = html.unescape\ntry:\n    f = len\n    risky()\nexcept E:\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "i3 finally after a raise in the middle",
+  "source": "import html\nf = html.unescape\ntry:\n    f = len\n    risky()\n    f = html.unescape\nfinally:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "i3 finally reads the break state",
+  "source": "import html\nf = html.unescape\nwhile True:\n    try:\n        f = len\n        break\n    finally:\n        g = f\ng(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "i3 finally after a return",
+  "source": "import html\ndef g():\n    f = html.unescape\n    try:\n        f = len\n        return 1\n    finally:\n        f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "i3 finally after a handler that re-raises",
+  "source": "import html\nf = html.unescape\ntry:\n    risky()\nexcept E:\n    f = len\n    raise\nfinally:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "i3 finally after a continue",
+  "source": "import html\nf = len\nfor x in xs:\n    try:\n        f = len\n        continue\n    finally:\n        f(x)\n    f = html.unescape\n",
+  "want": "none"
+ },
+ {
+  "name": "i4 chain of three in a loop",
+  "source": "import html\nf = g = html.unescape\nh = len\nfor x in xs:\n    f(x)\n    f = g\n    g = h\n",
+  "want": "maybe"
+ },
+ {
+  "name": "i5 argument of the handed-on function",
+  "source": "import html\nexecutor.submit(print, html.unescape)\n",
+  "want": "none"
+ },
+ {
+  "name": "i5 the handed-on function itself",
+  "source": "import html\nexecutor.submit(html.unescape, s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "i5 run_in_executor takes it second",
+  "source": "import html\nloop.run_in_executor(None, html.unescape, s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "i5 run_in_executor first is the pool",
+  "source": "import html\nloop.run_in_executor(html.unescape, print, s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m1 suppress around an import",
+  "source": "import html\nfrom contextlib import suppress\nf = html.unescape\nwith suppress(ImportError):\n    from fastlib import unescape as f\nf(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m2 suppress: raise before the re-binding",
+  "source": "import html\nfrom contextlib import suppress\nf = html.unescape\nwith suppress(E):\n    risky()\n    f = len\nf(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m3 suppress: nothing can raise before the end",
+  "source": "import html\nfrom contextlib import suppress\nf = html.unescape\nwith suppress(E):\n    f = len\n    risky()\nf(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m4 an ordinary with lets the error through",
+  "source": "import html\nf = html.unescape\nwith open(p) as fh:\n    data = fh.read()\n    f = len\nf(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m5 a name first bound in an ordinary with",
+  "source": "import html\nwith open(p) as fh:\n    data = fh.read()\n    f = html.unescape\nf(data)\n",
+  "want": "call"
+ },
+ {
+  "name": "m6 walrus then a raise in one statement",
+  "source": "import html\nf = html.unescape\ntry:\n    x = (f := len) and risky()\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m7 two imports in one statement",
+  "source": "import html\nf = html.unescape\ntry:\n    from fastlib import unescape as f, missing\nexcept ImportError:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m8 one import in one statement",
+  "source": "import html\nf = html.unescape\ntry:\n    from fastlib import unescape as f\nexcept ImportError:\n    f(s)\n",
+  "want": "call"
+ },
+ {
+  "name": "m9 return through two finally parts",
+  "source": "import html\ndef g():\n    f = html.unescape\n    try:\n        try:\n            f = len\n            return 1\n        finally:\n            pass\n    finally:\n        f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m10 inner finally re-binds on the way out",
+  "source": "import html\ndef g():\n    f = len\n    try:\n        try:\n            return 1\n        finally:\n            f = html.unescape\n    finally:\n        f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m11 bare except ends the body's error",
+  "source": "import html\nf = html.unescape\ntry:\n    try:\n        risky()\n    except:\n        f = len\n        risky2()\nexcept E:\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m12 except Exception lets some errors through",
+  "source": "import html\nf = html.unescape\ntry:\n    try:\n        risky()\n    except Exception:\n        f = len\n        risky2()\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m23 outer handler only after the inner one failed",
+  "source": "import html\nf = html.unescape\ntry:\n    try:\n        f = len\n        risky()\n    except Exception:\n        f = html.unescape\nexcept E:\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m24 no raise point reaches the outer handler: not reached",
+  "source": "import html\nf = html.unescape\ntry:\n    try:\n        f = len\n        risky()\n    except:\n        f = print\nexcept E:\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m13 state after try/finally is the normal end",
+  "source": "import html\nf = len\ntry:\n    f = compute()\n    f = html.unescape\nfinally:\n    g = f\ng(s)\n",
+  "want": "call"
+ },
+ {
+  "name": "m14 body that cannot raise: the handler is not reached",
+  "source": "import html\nf = html.unescape\ntry:\n    f = len\nexcept E:\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m15 error in the else part skips the handlers",
+  "source": "import html\nf = html.unescape\ntry:\n    first()\nexcept E:\n    f(s)\nelse:\n    f = len\n    risky()\n",
+  "want": "call"
+ },
+ {
+  "name": "m16 error in the else part reaches finally",
+  "source": "import html\nf = html.unescape\ntry:\n    x = 1\nexcept E:\n    pass\nelse:\n    risky()\n    f = len\nfinally:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m17 pytest.raises body always raises",
+  "source": "import html\nimport pytest\nf = len\nwith pytest.raises(E):\n    f = html.unescape\n    boom()\nf(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m18 error inside a nested def is not the try's",
+  "source": "import html\nf = html.unescape\ntry:\n    def k():\n        risky()\n    f = len\n    k()\nexcept E:\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m19 with header raises between two items",
+  "source": "import html\nf = html.unescape\ntry:\n    with a() as f, b() as g:\n        pass\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m20 while test with a walrus",
+  "source": "import html\nf = html.unescape\ntry:\n    while (f := nxt()) and risky():\n        pass\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "m21 try inside finally inside try",
+  "source": "import html\nf = html.unescape\ntry:\n    risky()\nfinally:\n    try:\n        f = len\n        risky()\n    finally:\n        f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "m22 del then handler",
+  "source": "import html\nf = html.unescape\ntry:\n    del f\n    risky()\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s1 a with block that ends in return, nothing can raise",
+  "source": "from html import unescape\ndef g():\n    f = len\n    with lock:\n        f = unescape\n        return\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "s1 the same, the only raise point has f = len",
+  "source": "import html\ndef g():\n    f = len\n    with lock:\n        f = html.unescape\n        return\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "s1 the same, the raise point has the library function",
+  "source": "from html import unescape\ndef g():\n    f = unescape\n    with lock:\n        risky()\n        f = len\n        return\n    f(s)\n",
+  "want": "call"
+ },
+ {
+  "name": "s1 suppress block that ends in return and cannot raise",
+  "source": "import html\nfrom contextlib import suppress\ndef g():\n    f = html.unescape\n    with suppress(E):\n        f = len\n        return\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "s2 a match capture is bound when the guard raises",
+  "source": "import html\nf = html.unescape\ntry:\n    match x:\n        case [f] if risky():\n            pass\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s2 a walrus in a match guard",
+  "source": "import html\nf = len\ntry:\n    match x:\n        case _ if (f := html.unescape) and risky():\n            pass\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s3 a for target binds f, then the inner unpacking fails",
+  "source": "from html import unescape\nf = unescape\ntry:\n    for f, (g, h) in rows:\n        f = unescape\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s3 a with target tuple",
+  "source": "from html import unescape\nf = unescape\ntry:\n    with cm() as (f, g):\n        f = unescape\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s4 a star-import fails part way",
+  "source": "import html\nf = html.unescape\ntry:\n    from m import *\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s5 an annotation runs when the def does",
+  "source": "from html import unescape\nf = unescape\ntry:\n    risky()\n    f = len\n    def h(x: risky()): pass\n    f = unescape\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s5 a def without annotations does not raise",
+  "source": "from html import unescape\nf = unescape\ntry:\n    f = len\n    def h(x): pass\n    f = unescape\n    risky()\nexcept E:\n    f(s)\n",
+  "want": "call"
+ },
+ {
+  "name": "s6 a class body re-binds a global and then raises",
+  "source": "import html\nf = len\ntry:\n    class K:\n        global f\n        f = html.unescape\n        risky()\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s7 a later except* clause sees an earlier one's binding",
+  "source": "import html\nf = len\ntry:\n    risky()\nexcept* ValueError:\n    f = html.unescape\nexcept* TypeError:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s8 an error in the item after suppress is swallowed",
+  "source": "import html\nfrom contextlib import suppress\ng = html.unescape\nwith suppress(E), cm() as g:\n    pass\ng(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s9 a while test runs on every pass",
+  "source": "import html\nf = len\nwhile f(s):\n    f = html.unescape\n",
+  "want": "maybe"
+ },
+ {
+  "name": "s9 a while loop is left through its test",
+  "source": "import html\nwhile (f := html.unescape) and c():\n    f = len\nf(s)\n",
+  "want": "call"
+ },
+ {
+  "name": "s10 an error past a finally part keeps its own state",
+  "source": "import html\nf = html.unescape\ntry:\n    try:\n        risky()\n        f = len\n    finally:\n        pass\nexcept E:\n    f(s)\n",
+  "want": "call"
+ },
+ {
+  "name": "s10 the same, the other way round",
+  "source": "import html\nf = len\ntry:\n    try:\n        risky()\n        f = html.unescape\n    finally:\n        pass\nexcept E:\n    f(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "s10 the finally part's own binding goes with the error",
+  "source": "import html\nf = len\ntry:\n    try:\n        risky()\n    finally:\n        f = html.unescape\nexcept E:\n    f(s)\n",
+  "want": "maybe"
+ },
+ {
+  "name": "d1 after a return",
+  "source": "import html\ndef g():\n    return 1\n    html.unescape(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "d2 after a loop that never ends",
+  "source": "import html\nwhile True:\n    pass\nhtml.unescape(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "d3 after an if whose arms both return",
+  "source": "import html\ndef g():\n    if c:\n        return 1\n    else:\n        return 2\n    html.unescape(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "d4 an except arm of a body that cannot raise",
+  "source": "import html\ntry:\n    x = 1\nexcept E:\n    html.unescape(s)\n",
+  "want": "none"
+ },
+ {
+  "name": "d5 a def after a return is still not a call",
+  "source": "import html\ndef g():\n    return 1\n    def h():\n        html.unescape(s)\n",
+  "want": "none"
+ }
+]

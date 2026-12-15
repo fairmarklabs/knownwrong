@@ -1,0 +1,1027 @@
+{
+ "k_03_median_overflow": {
+  "busy": true,
+  "calls": [
+   "statistics.median"
+  ],
+  "needs": "an even number of values whose middle two are near 1.7e308 in size"
+ },
+ "k_04_fmean_overflow": {
+  "busy": true,
+  "calls": [
+   "statistics.fmean"
+  ],
+  "effect": "raises",
+  "label": "known fault (an error on valid input; with weights, inf instead of the mean)",
+  "needs": "floats near 1.7e308 whose sum overflows but whose mean does not"
+ },
+ "k_05_correlation_tiny_inputs": {
+  "calls": [
+   "statistics.correlation"
+  ],
+  "needs": "extremely small values (spread around 1e-78 or smaller)",
+  "when_not": {
+   "method": [
+    "ranked"
+   ]
+  }
+ },
+ "k_06_punycode_incremental": {
+  "calls": [
+   "codecs.getincrementaldecoder",
+   "codecs.getincrementalencoder",
+   "codecs.iterdecode",
+   "codecs.iterencode"
+  ],
+  "literal_only": true,
+  "norm": {
+   "encoding": "codec"
+  },
+  "pos": {
+   "encoding": {
+    "*": 0,
+    "codecs.iterdecode": 1,
+    "codecs.iterencode": 1
+   }
+  },
+  "when": {
+   "encoding": [
+    "punycode"
+   ]
+  }
+ },
+ "k_07_urljoin_dot_segments": {
+  "busy": true,
+  "calls": [
+   "urllib.parse.urljoin"
+  ],
+  "needs": "a reference starting with // that contains . or .. segments, or a base path with an empty segment (//)"
+ },
+ "k_08_motzkin_index_shift": {
+  "calls": [
+   "sympy.motzkin",
+   "sympy.functions.combinatorial.numbers.motzkin"
+  ]
+ },
+ "k_09_resultant_sign": {
+  "calls": [
+   "sympy.resultant",
+   "sympy.polys.resultant",
+   "sympy.polys.polytools.resultant"
+  ],
+  "methods": [
+   [
+    "sympy.Poly",
+    "resultant"
+   ],
+   [
+    "sympy.polys.polytools.Poly",
+    "resultant"
+   ]
+  ]
+ },
+ "k_10_matrix_pow_singular": {
+  "less": {
+   "exp": 0
+  },
+  "methods": [
+   [
+    "sympy.Matrix",
+    "pow"
+   ],
+   [
+    "sympy.MutableDenseMatrix",
+    "pow"
+   ],
+   [
+    "sympy.ImmutableMatrix",
+    "pow"
+   ],
+   [
+    "sympy.ImmutableDenseMatrix",
+    "pow"
+   ],
+   [
+    "sympy.SparseMatrix",
+    "pow"
+   ],
+   [
+    "sympy.MutableSparseMatrix",
+    "pow"
+   ],
+   [
+    "sympy.ImmutableSparseMatrix",
+    "pow"
+   ],
+   [
+    "sympy.matrices.Matrix",
+    "pow"
+   ],
+   [
+    "sympy.matrices.MutableDenseMatrix",
+    "pow"
+   ],
+   [
+    "sympy.matrices.ImmutableMatrix",
+    "pow"
+   ],
+   [
+    "sympy.matrices.ImmutableDenseMatrix",
+    "pow"
+   ],
+   [
+    "sympy.matrices.SparseMatrix",
+    "pow"
+   ],
+   [
+    "sympy.matrices.MutableSparseMatrix",
+    "pow"
+   ],
+   [
+    "sympy.matrices.ImmutableSparseMatrix",
+    "pow"
+   ]
+  ],
+  "op_right": "negative",
+  "ops": [
+   [
+    "sympy.Matrix",
+    "**"
+   ],
+   [
+    "sympy.MutableDenseMatrix",
+    "**"
+   ],
+   [
+    "sympy.ImmutableMatrix",
+    "**"
+   ],
+   [
+    "sympy.ImmutableDenseMatrix",
+    "**"
+   ],
+   [
+    "sympy.SparseMatrix",
+    "**"
+   ],
+   [
+    "sympy.MutableSparseMatrix",
+    "**"
+   ],
+   [
+    "sympy.ImmutableSparseMatrix",
+    "**"
+   ],
+   [
+    "sympy.matrices.Matrix",
+    "**"
+   ],
+   [
+    "sympy.matrices.MutableDenseMatrix",
+    "**"
+   ],
+   [
+    "sympy.matrices.ImmutableMatrix",
+    "**"
+   ],
+   [
+    "sympy.matrices.ImmutableDenseMatrix",
+    "**"
+   ],
+   [
+    "sympy.matrices.SparseMatrix",
+    "**"
+   ],
+   [
+    "sympy.matrices.MutableSparseMatrix",
+    "**"
+   ],
+   [
+    "sympy.matrices.ImmutableSparseMatrix",
+    "**"
+   ]
+  ],
+  "pos": {
+   "exp": 0
+  }
+ },
+ "k_12_hyperu_accuracy": {
+  "calls": [
+   "scipy.special.hyperu"
+  ]
+ },
+ "k_13_hyp2f1_eval_chebyt": {
+  "busy": true,
+  "calls": [
+   "scipy.special.hyp2f1",
+   "scipy.special.eval_chebyt",
+   "scipy.special.eval_legendre"
+  ],
+  "needs": "large parameters (absolute value above 10) or a non-integer order of about 15 or more, with x strictly between -1 and 1",
+  "relatives": [
+   "scipy.special.eval_legendre"
+  ]
+ },
+ "k_13_hyp2f1_eval_chebyt:siblings": {
+  "busy": true,
+  "calls": [
+   "scipy.special.eval_chebyu",
+   "scipy.special.eval_chebys",
+   "scipy.special.eval_chebyc",
+   "scipy.special.eval_sh_chebyt",
+   "scipy.special.eval_sh_legendre",
+   "scipy.special.eval_gegenbauer",
+   "scipy.special.eval_jacobi",
+   "scipy.special.eval_sh_chebyu",
+   "scipy.special.eval_sh_jacobi"
+  ],
+  "needs": "a non-integer degree of about 15 or more, with x inside the function's own interval and away from its ends ((-1, 1); (-2, 2) for chebys and chebyc; (0, 1) for the sh_ functions)",
+  "related": "the check runs eval_chebyt and hyp2f1; for a non-integer degree these functions lose digits in the same way"
+ },
+ "k_14_betaln_small_a_large_b": {
+  "calls": [
+   "scipy.special.betaln"
+  ],
+  "needs": "one argument below 1 with the other of 1e5 to 1e6"
+ },
+ "k_14_betaln_small_a_large_b:beta": {
+  "busy": true,
+  "calls": [
+   "scipy.special.beta"
+  ],
+  "needs": "one argument below 1 with the other of 1e5 to 1e6",
+  "related": "the check runs betaln; beta at the same arguments is off by more than the check allows (relative error 2.3e-10 at a=0.153, b=1e5)"
+ },
+ "k_15_burr_fisk_sf_underflow": {
+  "calls": [
+   "scipy.stats.burr.sf",
+   "scipy.stats.burr.logsf",
+   "scipy.stats.fisk.sf",
+   "scipy.stats.fisk.logsf"
+  ],
+  "needs": "x so large that the true tail probability is small: sf loses digits from about 1e-10 down and is 0 below about 1e-16",
+  "relatives": [
+   "scipy.stats.fisk.logsf"
+  ]
+ },
+ "k_16_truncnorm_isf_small_q": {
+  "calls": [
+   "scipy.stats.truncnorm.isf"
+  ],
+  "needs": "isf of a truncated normal at a small probability: it loses digits from about 1e-10 down and stops moving below about 1e-17"
+ },
+ "k_17_f_betaprime_isf_small_q": {
+  "calls": [
+   "scipy.stats.f.isf",
+   "scipy.stats.betaprime.isf"
+  ],
+  "needs": "isf at a very small probability, below about 1e-10"
+ },
+ "k_18_skewnorm_ppf_lower_tail": {
+  "calls": [
+   "scipy.stats.skewnorm.ppf"
+  ],
+  "needs": "for example ppf at 1e-12 with shape a = 1.4: the lower tail of a positive shape, below about 1e-10"
+ },
+ "k_20_nonlinsolve_constant_eq": {
+  "calls": [
+   "sympy.nonlinsolve",
+   "sympy.solvers.solveset.nonlinsolve",
+   "sympy.solvers.nonlinsolve"
+  ],
+  "needs": "a system that contains an equation which is a plain constant such as 1 or 0"
+ },
+ "k_21_nroots_multiple_root": {
+  "calls": [
+   "sympy.nroots",
+   "sympy.polys.polytools.nroots"
+  ],
+  "effect": "raises",
+  "methods": [
+   [
+    "sympy.Poly",
+    "nroots"
+   ],
+   [
+    "sympy.polys.polytools.Poly",
+    "nroots"
+   ]
+  ],
+  "needs": "a polynomial with a root of multiplicity 3 or more, such as 2*(x-2)**3"
+ },
+ "k_22_limit_piecewise_jump": {
+  "busy": true,
+  "calls": [
+   "sympy.limit",
+   "sympy.series.limit",
+   "sympy.series.limits.limit"
+  ],
+  "needs": "a Piecewise expression with a jump at the limit point",
+  "needs_name": [
+   "Piecewise"
+  ]
+ },
+ "k_22_limit_piecewise_jump:Limit": {
+  "busy": true,
+  "calls": [
+   "sympy.Limit",
+   "sympy.series.Limit",
+   "sympy.series.limits.Limit"
+  ],
+  "needs": "a Piecewise expression with a jump at the limit point",
+  "needs_name": [
+   "Piecewise"
+  ],
+  "related": "limit(...) builds this object and calls its doit(): the fault shows when doit() runs on it"
+ },
+ "k_23_refine_pow_odd": {
+  "calls": [
+   "sympy.refine",
+   "sympy.assumptions.refine.refine"
+  ],
+  "needs": "a power of an odd power such as sqrt(x**3) with x real"
+ },
+ "k_24_minmax_frac": {
+  "busy": true,
+  "calls": [
+   "sympy.Min",
+   "sympy.Max",
+   "sympy.functions.Min",
+   "sympy.functions.Max",
+   "sympy.functions.elementary.miscellaneous.Min",
+   "sympy.functions.elementary.miscellaneous.Max"
+  ],
+  "effect": "raises",
+  "needs": "Min or Max with a frac(x) argument of a real symbol",
+  "needs_name": [
+   "frac"
+  ]
+ },
+ "k_25_limit_max_left": {
+  "busy": true,
+  "calls": [
+   "sympy.limit",
+   "sympy.series.limit",
+   "sympy.series.limits.limit"
+  ],
+  "effect": "raises",
+  "needs": "an expression containing Max or Min; whether it fails, and in which direction, depends on the expression and the point",
+  "needs_name": [
+   "Max",
+   "Min"
+  ]
+ },
+ "k_25_limit_max_left:Limit": {
+  "busy": true,
+  "calls": [
+   "sympy.Limit",
+   "sympy.series.Limit",
+   "sympy.series.limits.Limit"
+  ],
+  "effect": "raises",
+  "needs": "an expression containing Max or Min; whether it fails, and in which direction, depends on the expression and the point",
+  "needs_name": [
+   "Max",
+   "Min"
+  ],
+  "related": "limit(...) builds this object and calls its doit(): the fault shows when doit() runs on it"
+ },
+ "k_26_bandwidth_nonsquare": {
+  "calls": [
+   "scipy.linalg.bandwidth"
+  ],
+  "needs": "a non-square matrix whose only band entry sits in the last row or last column"
+ },
+ "k_27_eig_banded_1x1": {
+  "calls": [
+   "scipy.linalg.eig_banded",
+   "scipy.linalg.eigvals_banded"
+  ],
+  "default": {
+   "lower": false
+  },
+  "needs": "a 1x1 matrix in upper band form with two or more band rows",
+  "pos": {
+   "lower": 1
+  },
+  "when": {
+   "lower": [
+    false
+   ]
+  }
+ },
+ "k_29_sparse_inv_1x1": {
+  "calls": [
+   "scipy.sparse.linalg.inv"
+  ],
+  "needs": "a sparse matrix of size 1x1"
+ },
+ "k_30_triangle_excenters": {
+  "attributes": [
+   [
+    "sympy.Triangle",
+    "excenters"
+   ],
+   [
+    "sympy.geometry.Triangle",
+    "excenters"
+   ],
+   [
+    "sympy.geometry.polygon.Triangle",
+    "excenters"
+   ]
+  ]
+ },
+ "k_31_satisfiable_ite_dpll2": {
+  "calls": [
+   "sympy.satisfiable",
+   "sympy.logic.satisfiable",
+   "sympy.logic.inference.satisfiable"
+  ],
+  "default": {
+   "algorithm": null
+  },
+  "needs": "a formula containing ITE with a constant True or False branch",
+  "pos": {
+   "algorithm": 1
+  },
+  "when": {
+   "algorithm": [
+    null,
+    "dpll2",
+    "minisat22",
+    "z3"
+   ]
+  }
+ },
+ "k_31_satisfiable_ite_dpll2:inference": {
+  "calls": [
+   "sympy.logic.inference.valid",
+   "sympy.logic.inference.entails"
+  ],
+  "needs": "a formula containing ITE with a constant True or False branch",
+  "related": "the check runs satisfiable; valid and entails call it with its default algorithm"
+ },
+ "k_32_bool_map_wrong_mapping": {
+  "calls": [
+   "sympy.logic.boolalg.bool_map",
+   "sympy.bool_map",
+   "sympy.logic.bool_map"
+  ]
+ },
+ "k_33_sopform_not_minimal": {
+  "calls": [
+   "sympy.logic.boolalg.SOPform",
+   "sympy.SOPform",
+   "sympy.logic.SOPform"
+  ],
+  "needs": "a function with don't-care terms where the covering needs a non-greedy choice of prime implicants"
+ },
+ "k_33_sopform_not_minimal:simplify_logic": {
+  "calls": [
+   "sympy.simplify_logic",
+   "sympy.logic.simplify_logic",
+   "sympy.logic.boolalg.simplify_logic"
+  ],
+  "needs": "a function with don't-care terms where the covering needs a non-greedy choice of prime implicants",
+  "pos": {
+   "dontcare": 4,
+   "form": 1
+  },
+  "present": [
+   "dontcare"
+  ],
+  "related": "the check runs SOPform; simplify_logic with form 'dnf' and don't-care terms gives the same result",
+  "when": {
+   "form": [
+    "dnf"
+   ]
+  }
+ },
+ "k_34_to_anf_keeps_ite": {
+  "calls": [
+   "sympy.logic.boolalg.to_anf"
+  ],
+  "needs": "an expression that contains ITE (if-then-else)"
+ },
+ "k_34_to_anf_keeps_ite:method": {
+  "methods": [
+   [
+    "sympy.ITE",
+    "to_anf"
+   ],
+   [
+    "sympy.logic.boolalg.ITE",
+    "to_anf"
+   ],
+   [
+    "sympy.And",
+    "to_anf"
+   ],
+   [
+    "sympy.logic.boolalg.And",
+    "to_anf"
+   ],
+   [
+    "sympy.Or",
+    "to_anf"
+   ],
+   [
+    "sympy.logic.boolalg.Or",
+    "to_anf"
+   ],
+   [
+    "sympy.Xor",
+    "to_anf"
+   ],
+   [
+    "sympy.logic.boolalg.Xor",
+    "to_anf"
+   ],
+   [
+    "sympy.Not",
+    "to_anf"
+   ],
+   [
+    "sympy.logic.boolalg.Not",
+    "to_anf"
+   ],
+   [
+    "sympy.Nand",
+    "to_anf"
+   ],
+   [
+    "sympy.logic.boolalg.Nand",
+    "to_anf"
+   ],
+   [
+    "sympy.Nor",
+    "to_anf"
+   ],
+   [
+    "sympy.logic.boolalg.Nor",
+    "to_anf"
+   ],
+   [
+    "sympy.Implies",
+    "to_anf"
+   ],
+   [
+    "sympy.logic.boolalg.Implies",
+    "to_anf"
+   ],
+   [
+    "sympy.Equivalent",
+    "to_anf"
+   ],
+   [
+    "sympy.logic.boolalg.Equivalent",
+    "to_anf"
+   ]
+  ],
+  "needs": "an expression that contains ITE (if-then-else)",
+  "related": "the check calls to_anf(e), which calls e.to_anf(): the method of a boolean expression gives the same result"
+ },
+ "k_35_dia_add_mixed_dtype": {
+  "needs": "two dia matrices of different dtypes added or subtracted, for example an int32 one with one diagonal and an int8 one with two (the result then has the smaller dtype)",
+  "ops": [
+   [
+    "scipy.sparse.dia_array",
+    "+"
+   ],
+   [
+    "scipy.sparse.dia_array",
+    "-"
+   ],
+   [
+    "scipy.sparse.dia_matrix",
+    "+"
+   ],
+   [
+    "scipy.sparse.dia_matrix",
+    "-"
+   ]
+  ]
+ },
+ "k_36_lil_dok_true_division": {
+  "needs": "a lil or dok matrix with integer or bool dtype divided by a whole number",
+  "op_right": "whole number",
+  "ops": [
+   [
+    "scipy.sparse.lil_array",
+    "/"
+   ],
+   [
+    "scipy.sparse.dok_array",
+    "/"
+   ],
+   [
+    "scipy.sparse.lil_matrix",
+    "/"
+   ],
+   [
+    "scipy.sparse.dok_matrix",
+    "/"
+   ]
+  ]
+ },
+ "k_37_coo_vector_matmul_shape": {
+  "needs": "a coo_array with a single row or a single column multiplied with a 1-D vector",
+  "ops": [
+   [
+    "scipy.sparse.coo_array",
+    "@"
+   ]
+  ]
+ },
+ "k_38_strings_replace_truncates": {
+  "calls": [
+   "numpy.strings.replace",
+   "numpy.char.replace"
+  ],
+  "needs": "a Python str old or new that is longer than the longest string in the array"
+ },
+ "k_39_timedelta_floor_divide_negative": {
+  "busy": true,
+  "calls": [
+   "numpy.floor_divide"
+  ],
+  "needs": "a timedelta64 divided by an integer with a negative, inexact quotient",
+  "ops": [
+   [
+    "numpy.timedelta64",
+    "//"
+   ]
+  ]
+ },
+ "k_40_polydiv_leading_zero": {
+  "calls": [
+   "numpy.polydiv"
+  ],
+  "needs": "a divisor whose first (highest-degree) coefficient is 0, such as [0, 4]"
+ },
+ "k_41_rgi_cubic_node_values": {
+  "calls": [
+   "scipy.interpolate.RegularGridInterpolator",
+   "scipy.interpolate.interpn"
+  ],
+  "default": {
+   "method": "linear"
+  },
+  "pos": {
+   "method": {
+    "*": 2,
+    "scipy.interpolate.interpn": 3
+   }
+  },
+  "relatives": [
+   "scipy.interpolate.interpn"
+  ],
+  "when": {
+   "method": [
+    "cubic"
+   ]
+  }
+ },
+ "k_43_correlation_lags_same": {
+  "calls": [
+   "scipy.signal.correlation_lags"
+  ],
+  "default": {
+   "mode": "full"
+  },
+  "pos": {
+   "mode": 2
+  },
+  "when": {
+   "mode": [
+    "same"
+   ]
+  }
+ },
+ "k_44_savgol_even_window": {
+  "calls": [
+   "scipy.signal.savgol_filter"
+  ],
+  "even": [
+   "window_length"
+  ],
+  "needs": "an even window_length such as 10",
+  "pos": {
+   "window_length": 1
+  }
+ },
+ "k_45_lfilter_empty_zi": {
+  "calls": [
+   "scipy.signal.lfilter",
+   "scipy.signal.sosfilt"
+  ],
+  "needs": "an input array with zero samples"
+ },
+ "k_46_buffer_single_sided_closed": {
+  "calls": [
+   "shapely.buffer"
+  ],
+  "default": {
+   "single_sided": false
+  },
+  "methods": [
+   [
+    "shapely.LineString",
+    "buffer"
+   ],
+   [
+    "shapely.LinearRing",
+    "buffer"
+   ],
+   [
+    "shapely.MultiLineString",
+    "buffer"
+   ],
+   [
+    "shapely.geometry.LineString",
+    "buffer"
+   ],
+   [
+    "shapely.geometry.LinearRing",
+    "buffer"
+   ],
+   [
+    "shapely.geometry.MultiLineString",
+    "buffer"
+   ]
+  ],
+  "pos": {
+   "single_sided": {
+    "*": 5,
+    "shapely.buffer": 6
+   }
+  },
+  "when": {
+   "single_sided": [
+    true
+   ]
+  }
+ },
+ "k_48_buffer_single_sided_exception": {
+  "calls": [
+   "shapely.buffer"
+  ],
+  "default": {
+   "single_sided": false
+  },
+  "effect": "raises",
+  "methods": [
+   [
+    "shapely.LineString",
+    "buffer"
+   ],
+   [
+    "shapely.MultiLineString",
+    "buffer"
+   ],
+   [
+    "shapely.geometry.LineString",
+    "buffer"
+   ],
+   [
+    "shapely.geometry.MultiLineString",
+    "buffer"
+   ]
+  ],
+  "pos": {
+   "single_sided": {
+    "*": 5,
+    "shapely.buffer": 6
+   }
+  },
+  "when": {
+   "single_sided": [
+    true
+   ]
+  }
+ },
+ "k_49_r2_score_constant_float": {
+  "busy": true,
+  "calls": [
+   "sklearn.metrics.r2_score",
+   "sklearn.metrics.explained_variance_score",
+   "sklearn.metrics._regression.r2_score",
+   "sklearn.metrics._regression.explained_variance_score"
+  ],
+  "needs": "a constant y_true made of non-integer floats such as 0.1"
+ },
+ "k_50_sag_saga_sample_weight": {
+  "calls": [
+   "sklearn.linear_model.Ridge",
+   "sklearn.linear_model.RidgeClassifier"
+  ],
+  "default": {
+   "solver": "auto"
+  },
+  "max_level": "maybe",
+  "maybe_why": "the fault needs the model to be fitted with sample_weight",
+  "needs": "the model is then fitted with sample_weight",
+  "relatives": [
+   "sklearn.linear_model.RidgeClassifier"
+  ],
+  "when": {
+   "solver": [
+    "sag",
+    "saga"
+   ]
+  }
+ },
+ "k_50_sag_saga_sample_weight:function": {
+  "calls": [
+   "sklearn.linear_model.ridge_regression"
+  ],
+  "default": {
+   "solver": "auto"
+  },
+  "present": [
+   "sample_weight"
+  ],
+  "related": "the check fits Ridge; ridge_regression is the function behind it",
+  "when": {
+   "solver": [
+    "sag",
+    "saga"
+   ]
+  }
+ },
+ "k_50_sag_saga_sample_weight:function_auto": {
+  "calls": [
+   "sklearn.linear_model.ridge_regression"
+  ],
+  "default": {
+   "return_intercept": false,
+   "solver": "auto"
+  },
+  "present": [
+   "sample_weight"
+  ],
+  "related": "the check fits Ridge with the sag solver; ridge_regression with solver 'auto' uses sag when return_intercept is True",
+  "when": {
+   "return_intercept": [
+    true
+   ],
+   "solver": [
+    "auto"
+   ]
+  }
+ },
+ "k_52_lda_log_proba_binary": {
+  "methods": [
+   [
+    "sklearn.discriminant_analysis.LinearDiscriminantAnalysis",
+    "predict_log_proba"
+   ]
+  ],
+  "needs": "two classes and a point so confident that the log odds pass about 700"
+ },
+ "k_53_cut_tree_centroid_inversion": {
+  "calls": [
+   "scipy.cluster.hierarchy.cut_tree"
+  ],
+  "needs": "a linkage matrix from centroid or median linkage that has inversions"
+ },
+ "k_56_barnard_wald_ties": {
+  "calls": [
+   "scipy.stats.barnard_exact"
+  ]
+ },
+ "k_59_binary_erosion_iterations_origin": {
+  "calls": [
+   "scipy.ndimage.binary_erosion",
+   "scipy.ndimage.binary_dilation"
+  ],
+  "default": {
+   "brute_force": false,
+   "iterations": 1,
+   "origin": 0
+  },
+  "needs": "iterations of 2 or more together with a non-zero origin, and brute_force left False",
+  "pos": {
+   "brute_force": 7,
+   "iterations": 2,
+   "origin": 6
+  },
+  "relatives": [
+   "scipy.ndimage.binary_dilation"
+  ],
+  "when": {
+   "brute_force": [
+    false
+   ]
+  },
+  "when_not": {
+   "iterations": [
+    1
+   ],
+   "origin": [
+    0
+   ]
+  }
+ },
+ "k_60_rank_filter_1d_footprint_holes": {
+  "calls": [
+   "scipy.ndimage.rank_filter",
+   "scipy.ndimage.median_filter",
+   "scipy.ndimage.percentile_filter",
+   "scipy.signal.order_filter"
+  ],
+  "needs": "a 1-D input with a footprint that contains zeros",
+  "relatives": [
+   "scipy.ndimage.median_filter",
+   "scipy.ndimage.percentile_filter",
+   "scipy.signal.order_filter"
+  ]
+ },
+ "k_61_rank_filter_1d_long_window": {
+  "calls": [
+   "scipy.ndimage.rank_filter",
+   "scipy.ndimage.median_filter",
+   "scipy.ndimage.percentile_filter"
+  ],
+  "needs": "a 1-D input shorter than the window, with mode mirror, reflect or wrap"
+ },
+ "k_62_kbins_tiny_range_zero_bins": {
+  "calls": [
+   "sklearn.preprocessing.KBinsDiscretizer"
+  ],
+  "default": {
+   "strategy": "quantile"
+  },
+  "effect": "raises",
+  "needs": "a feature whose whole range is below about 1e-8",
+  "when": {
+   "strategy": [
+    "quantile",
+    "kmeans"
+   ]
+  }
+ },
+ "k_63_minmax_maxabs_float32_tiny": {
+  "busy": true,
+  "calls": [
+   "sklearn.preprocessing.minmax_scale",
+   "sklearn.preprocessing.maxabs_scale"
+  ],
+  "methods": [
+   [
+    "sklearn.preprocessing.MaxAbsScaler",
+    "fit"
+   ],
+   [
+    "sklearn.preprocessing.MaxAbsScaler",
+    "fit_transform"
+   ],
+   [
+    "sklearn.preprocessing.MaxAbsScaler",
+    "partial_fit"
+   ],
+   [
+    "sklearn.preprocessing.MinMaxScaler",
+    "fit"
+   ],
+   [
+    "sklearn.preprocessing.MinMaxScaler",
+    "fit_transform"
+   ],
+   [
+    "sklearn.preprocessing.MinMaxScaler",
+    "partial_fit"
+   ]
+  ],
+  "needs": "float32 data whose magnitude is below about 1e-6"
+ },
+ "k_64_quantile_infinite_values_nan": {
+  "busy": true,
+  "calls": [
+   "numpy.quantile",
+   "numpy.percentile",
+   "numpy.nanquantile",
+   "numpy.nanpercentile"
+  ],
+  "default": {
+   "method": "linear"
+  },
+  "needs": "data containing +inf or -inf",
+  "pos": {
+   "method": 5
+  },
+  "when": {
+   "method": [
+    "linear",
+    "hazen",
+    "weibull",
+    "median_unbiased",
+    "normal_unbiased",
+    "interpolated_inverted_cdf",
+    "averaged_inverted_cdf",
+    "midpoint"
+   ]
+  }
+ }
+}

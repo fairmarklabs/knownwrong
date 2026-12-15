@@ -1,0 +1,572 @@
+{
+ "made_with": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "sympy": "1.14.0",
+  "shapely": "2.1.2"
+ },
+ "calls": {
+  "numpy.core.defchararray.array": "numpy.char.array",
+  "numpy.core.defchararray.asarray": "numpy.char.asarray",
+  "numpy.core.defchararray.capitalize": "numpy.char.capitalize",
+  "numpy.core.defchararray.lower": "numpy.char.lower",
+  "numpy.core.defchararray.partition": "numpy.char.partition",
+  "numpy.core.defchararray.replace": "numpy.char.replace",
+  "numpy.core.defchararray.rpartition": "numpy.char.rpartition",
+  "numpy.core.defchararray.swapcase": "numpy.char.swapcase",
+  "numpy.core.defchararray.title": "numpy.char.title",
+  "numpy.core.defchararray.upper": "numpy.char.upper",
+  "numpy.core.numeric.allclose": "numpy.allclose",
+  "numpy.core.numeric.floor_divide": "numpy.floor_divide",
+  "numpy.core.numeric.isclose": "numpy.isclose",
+  "numpy.core.umath.floor_divide": "numpy.floor_divide",
+  "numpy.ma.testutils.assert_allclose": "numpy.testing.assert_allclose",
+  "numpy.matlib.allclose": "numpy.allclose",
+  "numpy.matlib.floor_divide": "numpy.floor_divide",
+  "numpy.matlib.isclose": "numpy.isclose",
+  "numpy.matlib.nanpercentile": "numpy.nanpercentile",
+  "numpy.matlib.nanquantile": "numpy.nanquantile",
+  "numpy.matlib.percentile": "numpy.percentile",
+  "numpy.matlib.polyder": "numpy.polyder",
+  "numpy.matlib.polydiv": "numpy.polydiv",
+  "numpy.matlib.quantile": "numpy.quantile",
+  "scipy.interpolate.interpolate.RegularGridInterpolator": "scipy.interpolate.RegularGridInterpolator",
+  "scipy.interpolate.interpolate.interpn": "scipy.interpolate.interpn",
+  "scipy.linalg.basic.solveh_banded": "scipy.linalg.solveh_banded",
+  "scipy.linalg.decomp.eig_banded": "scipy.linalg.eig_banded",
+  "scipy.linalg.decomp.eigvals_banded": "scipy.linalg.eigvals_banded",
+  "scipy.ndimage.filters.median_filter": "scipy.ndimage.median_filter",
+  "scipy.ndimage.filters.percentile_filter": "scipy.ndimage.percentile_filter",
+  "scipy.ndimage.filters.rank_filter": "scipy.ndimage.rank_filter",
+  "scipy.ndimage.morphology.binary_dilation": "scipy.ndimage.binary_dilation",
+  "scipy.ndimage.morphology.binary_erosion": "scipy.ndimage.binary_erosion",
+  "scipy.signal.signaltools.correlate2d": "scipy.signal.correlate2d",
+  "scipy.signal.signaltools.correlation_lags": "scipy.signal.correlation_lags",
+  "scipy.signal.signaltools.lfilter": "scipy.signal.lfilter",
+  "scipy.signal.signaltools.order_filter": "scipy.signal.order_filter",
+  "scipy.signal.signaltools.sosfilt": "scipy.signal.sosfilt",
+  "scipy.sparse.construct.diags": "scipy.sparse.diags",
+  "scipy.sparse.linalg.matfuncs.inv": "scipy.sparse.linalg.inv",
+  "scipy.spatial.qhull.ConvexHull": "scipy.spatial.ConvexHull",
+  "scipy.special.basic.hankel1": "scipy.special.hankel1",
+  "scipy.special.basic.hankel2": "scipy.special.hankel2",
+  "scipy.special.basic.zeta": "scipy.special.zeta",
+  "scipy.special.l_roots": "scipy.special.roots_laguerre",
+  "scipy.special.orthogonal.l_roots": "scipy.special.roots_laguerre",
+  "scipy.special.orthogonal.la_roots": "scipy.special.la_roots",
+  "scipy.special.orthogonal.roots_genlaguerre": "scipy.special.la_roots",
+  "scipy.special.orthogonal.roots_laguerre": "scipy.special.roots_laguerre",
+  "scipy.stats.distributions.betaprime.isf": "scipy.stats.betaprime.isf",
+  "scipy.stats.distributions.boltzmann.logsf": "scipy.stats.boltzmann.logsf",
+  "scipy.stats.distributions.boltzmann.sf": "scipy.stats.boltzmann.sf",
+  "scipy.stats.distributions.burr.logsf": "scipy.stats.burr.logsf",
+  "scipy.stats.distributions.burr.sf": "scipy.stats.burr.sf",
+  "scipy.stats.distributions.f.isf": "scipy.stats.f.isf",
+  "scipy.stats.distributions.fisk.logsf": "scipy.stats.fisk.logsf",
+  "scipy.stats.distributions.fisk.sf": "scipy.stats.fisk.sf",
+  "scipy.stats.distributions.geom.isf": "scipy.stats.geom.isf",
+  "scipy.stats.distributions.kappa3.ppf": "scipy.stats.kappa3.ppf",
+  "scipy.stats.distributions.skewnorm.ppf": "scipy.stats.skewnorm.ppf",
+  "scipy.stats.distributions.triang.logsf": "scipy.stats.triang.logsf",
+  "scipy.stats.distributions.triang.sf": "scipy.stats.triang.sf",
+  "scipy.stats.distributions.truncnorm.isf": "scipy.stats.truncnorm.isf",
+  "scipy.stats.distributions.zipf.isf": "scipy.stats.zipf.isf",
+  "scipy.stats.distributions.zipf.median": "scipy.stats.zipf.median",
+  "scipy.stats.distributions.zipf.ppf": "scipy.stats.zipf.ppf",
+  "shapely.constructive.buffer": "shapely.buffer",
+  "shapely.constructive.concave_hull": "shapely.concave_hull",
+  "shapely.constructive.make_valid": "shapely.make_valid",
+  "shapely.constructive.normalize": "shapely.normalize",
+  "shapely.constructive.segmentize": "shapely.segmentize",
+  "shapely.constructive.simplify": "shapely.simplify",
+  "sklearn.metrics.cluster.davies_bouldin_score": "sklearn.metrics.davies_bouldin_score",
+  "sympy.assumptions.refine": "sympy.assumptions.refine.refine",
+  "sympy.core.backend.diag": "sympy.diag",
+  "sympy.core.backend.eye": "sympy.eye",
+  "sympy.core.backend.ones": "sympy.ones",
+  "sympy.core.backend.zeros": "sympy.zeros",
+  "sympy.functions.motzkin": "sympy.functions.combinatorial.numbers.motzkin",
+  "sympy.geometry.Polygon": "sympy.Polygon",
+  "sympy.geometry.polygon.Polygon": "sympy.Polygon",
+  "sympy.matrices.dense.diag": "sympy.diag",
+  "sympy.matrices.dense.eye": "sympy.eye",
+  "sympy.matrices.dense.ones": "sympy.ones",
+  "sympy.matrices.dense.zeros": "sympy.zeros",
+  "sympy.matrices.diag": "sympy.diag",
+  "sympy.matrices.eye": "sympy.eye",
+  "sympy.matrices.ones": "sympy.ones",
+  "sympy.matrices.zeros": "sympy.zeros",
+  "sympy.polys.nroots": "sympy.nroots"
+ },
+ "classes": {
+  "numpy.core.defchararray.chararray": "numpy.char.chararray",
+  "numpy.core.numeric.timedelta64": "numpy.timedelta64",
+  "numpy.core.numerictypes.timedelta64": "numpy.timedelta64",
+  "numpy.matlib.poly1d": "numpy.poly1d",
+  "numpy.matlib.timedelta64": "numpy.timedelta64",
+  "scipy.interpolate.polyint.BarycentricInterpolator": "scipy.interpolate.BarycentricInterpolator",
+  "scipy.sparse.construct.dia_matrix": "scipy.sparse.dia_matrix",
+  "scipy.sparse.dia.dia_matrix": "scipy.sparse.dia_matrix",
+  "scipy.sparse.dok.dok_matrix": "scipy.sparse.dok_matrix",
+  "scipy.sparse.lil.lil_array": "scipy.sparse.lil_array",
+  "scipy.sparse.lil.lil_matrix": "scipy.sparse.lil_matrix",
+  "scipy.spatial.ckdtree.cKDTree": "scipy.spatial.cKDTree",
+  "scipy.spatial.kdtree.KDTree": "scipy.spatial.KDTree",
+  "scipy.spatial.kdtree.cKDTree": "scipy.spatial.cKDTree",
+  "shapely.geometry.collection.GeometryCollection": "shapely.GeometryCollection",
+  "shapely.geometry.linestring.LineString": "shapely.LineString",
+  "shapely.geometry.multilinestring.MultiLineString": "shapely.MultiLineString",
+  "shapely.geometry.multipolygon.MultiPolygon": "shapely.MultiPolygon",
+  "shapely.geometry.polygon.LinearRing": "shapely.LinearRing",
+  "shapely.geometry.polygon.Polygon": "shapely.Polygon",
+  "sympy.MutableMatrix": "sympy.Matrix",
+  "sympy.core.backend.ImmutableMatrix": "sympy.ImmutableDenseMatrix",
+  "sympy.core.backend.Matrix": "sympy.Matrix",
+  "sympy.logic.And": "sympy.And",
+  "sympy.logic.Equivalent": "sympy.Equivalent",
+  "sympy.logic.ITE": "sympy.ITE",
+  "sympy.logic.Implies": "sympy.Implies",
+  "sympy.logic.Nand": "sympy.Nand",
+  "sympy.logic.Nor": "sympy.Nor",
+  "sympy.logic.Not": "sympy.Not",
+  "sympy.logic.Or": "sympy.Or",
+  "sympy.logic.Xor": "sympy.Xor",
+  "sympy.matrices.MutableMatrix": "sympy.Matrix",
+  "sympy.matrices.dense.MutableDenseMatrix": "sympy.Matrix",
+  "sympy.matrices.immutable.ImmutableDenseMatrix": "sympy.ImmutableDenseMatrix",
+  "sympy.matrices.immutable.ImmutableSparseMatrix": "sympy.ImmutableSparseMatrix",
+  "sympy.matrices.sparse.MutableSparseMatrix": "sympy.MutableSparseMatrix",
+  "sympy.polys.Poly": "sympy.Poly"
+ },
+ "extra_classes": {
+  "k_09_resultant_sign": [
+   "sympy.PurePoly",
+   "sympy.polys.PurePoly",
+   "sympy.polys.polytools.PurePoly"
+  ],
+  "k_10_matrix_pow_singular": [
+   "sympy.MatrixBase",
+   "sympy.core.backend.MatrixBase",
+   "sympy.matrices.MatrixBase",
+   "sympy.matrices.matrixbase.MatrixBase",
+   "sympy.physics.optics.CurvedMirror",
+   "sympy.physics.optics.CurvedRefraction",
+   "sympy.physics.optics.FlatMirror",
+   "sympy.physics.optics.FlatRefraction",
+   "sympy.physics.optics.FreeSpace",
+   "sympy.physics.optics.GeometricRay",
+   "sympy.physics.optics.RayTransferMatrix",
+   "sympy.physics.optics.ThinLens",
+   "sympy.physics.optics.gaussopt.CurvedMirror",
+   "sympy.physics.optics.gaussopt.CurvedRefraction",
+   "sympy.physics.optics.gaussopt.FlatMirror",
+   "sympy.physics.optics.gaussopt.FlatRefraction",
+   "sympy.physics.optics.gaussopt.FreeSpace",
+   "sympy.physics.optics.gaussopt.GeometricRay",
+   "sympy.physics.optics.gaussopt.RayTransferMatrix",
+   "sympy.physics.optics.gaussopt.ThinLens"
+  ],
+  "k_21_nroots_multiple_root": [
+   "sympy.PurePoly",
+   "sympy.polys.PurePoly",
+   "sympy.polys.polytools.PurePoly"
+  ],
+  "r2_14_sympy_charpoly_typeerror": [
+   "sympy.MatrixBase",
+   "sympy.core.backend.MatrixBase",
+   "sympy.matrices.MatrixBase",
+   "sympy.matrices.matrixbase.MatrixBase",
+   "sympy.physics.optics.CurvedMirror",
+   "sympy.physics.optics.CurvedRefraction",
+   "sympy.physics.optics.FlatMirror",
+   "sympy.physics.optics.FlatRefraction",
+   "sympy.physics.optics.FreeSpace",
+   "sympy.physics.optics.GeometricRay",
+   "sympy.physics.optics.RayTransferMatrix",
+   "sympy.physics.optics.ThinLens",
+   "sympy.physics.optics.gaussopt.CurvedMirror",
+   "sympy.physics.optics.gaussopt.CurvedRefraction",
+   "sympy.physics.optics.gaussopt.FlatMirror",
+   "sympy.physics.optics.gaussopt.FlatRefraction",
+   "sympy.physics.optics.gaussopt.FreeSpace",
+   "sympy.physics.optics.gaussopt.GeometricRay",
+   "sympy.physics.optics.gaussopt.RayTransferMatrix",
+   "sympy.physics.optics.gaussopt.ThinLens"
+  ]
+ },
+ "kwonly": {
+  "k_05_correlation_tiny_inputs": {
+   "method": [
+    "statistics.correlation"
+   ]
+  },
+  "k_50_sag_saga_sample_weight": {
+   "solver": [
+    "sklearn.linear_model.Ridge",
+    "sklearn.linear_model.RidgeClassifier"
+   ]
+  },
+  "k_50_sag_saga_sample_weight:function": {
+   "sample_weight": [
+    "sklearn.linear_model.ridge_regression"
+   ],
+   "solver": [
+    "sklearn.linear_model.ridge_regression"
+   ]
+  },
+  "k_50_sag_saga_sample_weight:function_auto": {
+   "return_intercept": [
+    "sklearn.linear_model.ridge_regression"
+   ],
+   "sample_weight": [
+    "sklearn.linear_model.ridge_regression"
+   ],
+   "solver": [
+    "sklearn.linear_model.ridge_regression"
+   ]
+  },
+  "k_62_kbins_tiny_range_zero_bins": {
+   "strategy": [
+    "sklearn.preprocessing.KBinsDiscretizer"
+   ]
+  },
+  "r1_csgraph_laplacian_function_form": {
+   "form": [
+    "scipy.sparse.csgraph.laplacian"
+   ]
+  },
+  "r1_optimize_milp_status": {
+   "integrality": [
+    "scipy.optimize.milp"
+   ]
+  },
+  "r1_shapely_make_valid_structure": {
+   "method": [
+    "shapely.make_valid"
+   ]
+  },
+  "r2_01_pca_covariance_eigh": {
+   "svd_solver": [
+    "sklearn.decomposition.PCA"
+   ]
+  },
+  "r2_02_logreg_saga_intercept": {
+   "l1_ratio": [
+    "sklearn.linear_model.LogisticRegression"
+   ],
+   "solver": [
+    "sklearn.linear_model.LogisticRegression"
+   ]
+  },
+  "r2_02_logreg_saga_intercept:cv": {
+   "l1_ratios": [
+    "sklearn.linear_model.LogisticRegressionCV"
+   ],
+   "solver": [
+    "sklearn.linear_model.LogisticRegressionCV"
+   ]
+  },
+  "r2_02_logreg_saga_intercept:cv_penalty": {
+   "penalty": [
+    "sklearn.linear_model.LogisticRegressionCV"
+   ],
+   "solver": [
+    "sklearn.linear_model.LogisticRegressionCV"
+   ]
+  },
+  "r2_02_logreg_saga_intercept:penalty": {
+   "solver": [
+    "sklearn.linear_model.LogisticRegression"
+   ]
+  },
+  "r2_10_statistics_correlation_overflow": {
+   "method": [
+    "statistics.correlation"
+   ]
+  },
+  "r2_29_spline_transformer_degree0": {
+   "extrapolation": [
+    "sklearn.preprocessing.SplineTransformer"
+   ]
+  },
+  "r2_31_kmeans_weighted_more_clusters": {
+   "sample_weight": [
+    "sklearn.cluster.k_means"
+   ]
+  },
+  "r2_32_agglomerative_connectivity_complete": {
+   "connectivity": [
+    "sklearn.cluster.AgglomerativeClustering",
+    "sklearn.cluster.FeatureAgglomeration"
+   ],
+   "linkage": [
+    "sklearn.cluster.AgglomerativeClustering",
+    "sklearn.cluster.FeatureAgglomeration"
+   ]
+  },
+  "r2_41_zoom_fft_m1_endpoint": {
+   "endpoint": [
+    "scipy.signal.zoom_fft"
+   ]
+  },
+  "r2_41_zoom_fft_m1_endpoint:class": {
+   "endpoint": [
+    "scipy.signal.ZoomFFT"
+   ]
+  },
+  "r2_44_pca_arpack_constant": {
+   "svd_solver": [
+    "sklearn.decomposition.PCA"
+   ]
+  },
+  "r2_44_pca_arpack_constant:isomap": {
+   "eigen_solver": [
+    "sklearn.manifold.Isomap"
+   ]
+  },
+  "r2_44_pca_arpack_constant:isomap_auto": {
+   "eigen_solver": [
+    "sklearn.manifold.Isomap"
+   ],
+   "n_components": [
+    "sklearn.manifold.Isomap"
+   ]
+  },
+  "r2_44_pca_arpack_constant:kernel": {
+   "eigen_solver": [
+    "sklearn.decomposition.KernelPCA"
+   ]
+  },
+  "r2_44_pca_arpack_constant:kernel_auto": {
+   "eigen_solver": [
+    "sklearn.decomposition.KernelPCA"
+   ]
+  },
+  "factory:scipy.sparse.diags_array": {
+   "format": [
+    "scipy.sparse.diags_array"
+   ]
+  },
+  "factory:sympy.Polygon": {
+   "n": [
+    "sympy.Polygon"
+   ]
+  }
+ },
+ "same": {
+  "builtins.open": "io.open",
+  "numpy.core.defchararray.array": "numpy.char.array",
+  "numpy.core.defchararray.asarray": "numpy.char.asarray",
+  "numpy.core.defchararray.capitalize": "numpy.char.capitalize",
+  "numpy.core.defchararray.chararray": "numpy.char.chararray",
+  "numpy.core.defchararray.lower": "numpy.char.lower",
+  "numpy.core.defchararray.partition": "numpy.char.partition",
+  "numpy.core.defchararray.replace": "numpy.char.replace",
+  "numpy.core.defchararray.rpartition": "numpy.char.rpartition",
+  "numpy.core.defchararray.swapcase": "numpy.char.swapcase",
+  "numpy.core.defchararray.title": "numpy.char.title",
+  "numpy.core.defchararray.upper": "numpy.char.upper",
+  "numpy.core.numeric.allclose": "numpy.allclose",
+  "numpy.core.numeric.floor_divide": "numpy.floor_divide",
+  "numpy.core.numeric.isclose": "numpy.isclose",
+  "numpy.core.numeric.timedelta64": "numpy.timedelta64",
+  "numpy.core.numerictypes.timedelta64": "numpy.timedelta64",
+  "numpy.core.umath.floor_divide": "numpy.floor_divide",
+  "numpy.ma.testutils.assert_allclose": "numpy.testing.assert_allclose",
+  "numpy.matlib.allclose": "numpy.allclose",
+  "numpy.matlib.floor_divide": "numpy.floor_divide",
+  "numpy.matlib.isclose": "numpy.isclose",
+  "numpy.matlib.nanpercentile": "numpy.nanpercentile",
+  "numpy.matlib.nanquantile": "numpy.nanquantile",
+  "numpy.matlib.percentile": "numpy.percentile",
+  "numpy.matlib.poly1d": "numpy.poly1d",
+  "numpy.matlib.polyder": "numpy.polyder",
+  "numpy.matlib.polydiv": "numpy.polydiv",
+  "numpy.matlib.quantile": "numpy.quantile",
+  "numpy.matlib.timedelta64": "numpy.timedelta64",
+  "numpy.polynomial.chebyshev.Chebyshev.fromroots": "numpy.polynomial.Chebyshev.fromroots",
+  "numpy.polynomial.hermite.Hermite.fromroots": "numpy.polynomial.Hermite.fromroots",
+  "numpy.polynomial.hermite_e.HermiteE.fromroots": "numpy.polynomial.HermiteE.fromroots",
+  "numpy.polynomial.laguerre.Laguerre.fromroots": "numpy.polynomial.Laguerre.fromroots",
+  "numpy.polynomial.legendre.Legendre.fromroots": "numpy.polynomial.Legendre.fromroots",
+  "numpy.polynomial.polynomial.Polynomial.fromroots": "numpy.polynomial.Polynomial.fromroots",
+  "numpy.strings.capitalize": "numpy.char.capitalize",
+  "numpy.strings.lower": "numpy.char.lower",
+  "numpy.strings.replace": "numpy.char.replace",
+  "numpy.strings.swapcase": "numpy.char.swapcase",
+  "numpy.strings.title": "numpy.char.title",
+  "numpy.strings.upper": "numpy.char.upper",
+  "scipy.interpolate.interpolate.RegularGridInterpolator": "scipy.interpolate.RegularGridInterpolator",
+  "scipy.interpolate.interpolate.interpn": "scipy.interpolate.interpn",
+  "scipy.interpolate.polyint.BarycentricInterpolator": "scipy.interpolate.BarycentricInterpolator",
+  "scipy.linalg.basic.solveh_banded": "scipy.linalg.solveh_banded",
+  "scipy.linalg.decomp.eig_banded": "scipy.linalg.eig_banded",
+  "scipy.linalg.decomp.eigvals_banded": "scipy.linalg.eigvals_banded",
+  "scipy.ndimage.filters.median_filter": "scipy.ndimage.median_filter",
+  "scipy.ndimage.filters.percentile_filter": "scipy.ndimage.percentile_filter",
+  "scipy.ndimage.filters.rank_filter": "scipy.ndimage.rank_filter",
+  "scipy.ndimage.morphology.binary_dilation": "scipy.ndimage.binary_dilation",
+  "scipy.ndimage.morphology.binary_erosion": "scipy.ndimage.binary_erosion",
+  "scipy.signal.signaltools.correlate2d": "scipy.signal.correlate2d",
+  "scipy.signal.signaltools.correlation_lags": "scipy.signal.correlation_lags",
+  "scipy.signal.signaltools.lfilter": "scipy.signal.lfilter",
+  "scipy.signal.signaltools.order_filter": "scipy.signal.order_filter",
+  "scipy.signal.signaltools.sosfilt": "scipy.signal.sosfilt",
+  "scipy.sparse.construct.dia_matrix": "scipy.sparse.dia_matrix",
+  "scipy.sparse.construct.diags": "scipy.sparse.diags",
+  "scipy.sparse.dia.dia_matrix": "scipy.sparse.dia_matrix",
+  "scipy.sparse.dok.dok_matrix": "scipy.sparse.dok_matrix",
+  "scipy.sparse.lil.lil_array": "scipy.sparse.lil_array",
+  "scipy.sparse.lil.lil_matrix": "scipy.sparse.lil_matrix",
+  "scipy.sparse.linalg.matfuncs.inv": "scipy.sparse.linalg.inv",
+  "scipy.spatial.ckdtree.cKDTree": "scipy.spatial.cKDTree",
+  "scipy.spatial.kdtree.KDTree": "scipy.spatial.KDTree",
+  "scipy.spatial.kdtree.cKDTree": "scipy.spatial.cKDTree",
+  "scipy.spatial.qhull.ConvexHull": "scipy.spatial.ConvexHull",
+  "scipy.special.basic.hankel1": "scipy.special.hankel1",
+  "scipy.special.basic.hankel2": "scipy.special.hankel2",
+  "scipy.special.basic.zeta": "scipy.special.zeta",
+  "scipy.special.orthogonal.l_roots": "scipy.special.l_roots",
+  "scipy.special.orthogonal.la_roots": "scipy.special.la_roots",
+  "scipy.special.orthogonal.roots_genlaguerre": "scipy.special.la_roots",
+  "scipy.special.orthogonal.roots_laguerre": "scipy.special.l_roots",
+  "scipy.special.roots_genlaguerre": "scipy.special.la_roots",
+  "scipy.special.roots_laguerre": "scipy.special.l_roots",
+  "scipy.stats.distributions.betaprime.isf": "scipy.stats.betaprime.isf",
+  "scipy.stats.distributions.boltzmann.logsf": "scipy.stats.boltzmann.logsf",
+  "scipy.stats.distributions.boltzmann.sf": "scipy.stats.boltzmann.sf",
+  "scipy.stats.distributions.burr.logsf": "scipy.stats.burr.logsf",
+  "scipy.stats.distributions.burr.sf": "scipy.stats.burr.sf",
+  "scipy.stats.distributions.f.isf": "scipy.stats.f.isf",
+  "scipy.stats.distributions.fisk.logsf": "scipy.stats.fisk.logsf",
+  "scipy.stats.distributions.fisk.sf": "scipy.stats.fisk.sf",
+  "scipy.stats.distributions.geom.isf": "scipy.stats.geom.isf",
+  "scipy.stats.distributions.kappa3.ppf": "scipy.stats.kappa3.ppf",
+  "scipy.stats.distributions.skewnorm.ppf": "scipy.stats.skewnorm.ppf",
+  "scipy.stats.distributions.triang.logsf": "scipy.stats.triang.logsf",
+  "scipy.stats.distributions.triang.sf": "scipy.stats.triang.sf",
+  "scipy.stats.distributions.truncnorm.isf": "scipy.stats.truncnorm.isf",
+  "scipy.stats.distributions.zipf.isf": "scipy.stats.zipf.isf",
+  "scipy.stats.distributions.zipf.median": "scipy.stats.zipf.median",
+  "scipy.stats.distributions.zipf.ppf": "scipy.stats.zipf.ppf",
+  "shapely.constructive.buffer": "shapely.buffer",
+  "shapely.constructive.concave_hull": "shapely.concave_hull",
+  "shapely.constructive.make_valid": "shapely.make_valid",
+  "shapely.constructive.normalize": "shapely.normalize",
+  "shapely.constructive.segmentize": "shapely.segmentize",
+  "shapely.constructive.simplify": "shapely.simplify",
+  "shapely.geometry.GeometryCollection": "shapely.GeometryCollection",
+  "shapely.geometry.LineString": "shapely.LineString",
+  "shapely.geometry.LinearRing": "shapely.LinearRing",
+  "shapely.geometry.MultiLineString": "shapely.MultiLineString",
+  "shapely.geometry.MultiPolygon": "shapely.MultiPolygon",
+  "shapely.geometry.Polygon": "shapely.Polygon",
+  "shapely.geometry.collection.GeometryCollection": "shapely.GeometryCollection",
+  "shapely.geometry.linestring.LineString": "shapely.LineString",
+  "shapely.geometry.multilinestring.MultiLineString": "shapely.MultiLineString",
+  "shapely.geometry.multipolygon.MultiPolygon": "shapely.MultiPolygon",
+  "shapely.geometry.polygon.LinearRing": "shapely.LinearRing",
+  "shapely.geometry.polygon.Polygon": "shapely.Polygon",
+  "sklearn.metrics._regression.explained_variance_score": "sklearn.metrics.explained_variance_score",
+  "sklearn.metrics._regression.r2_score": "sklearn.metrics.r2_score",
+  "sklearn.metrics.cluster.davies_bouldin_score": "sklearn.metrics.davies_bouldin_score",
+  "sympy.ImmutableDenseMatrix": "sympy.ImmutableMatrix",
+  "sympy.MutableDenseMatrix": "sympy.Matrix",
+  "sympy.MutableMatrix": "sympy.Matrix",
+  "sympy.MutableSparseMatrix": "sympy.SparseMatrix",
+  "sympy.assumptions.refine": "sympy.refine",
+  "sympy.assumptions.refine.refine": "sympy.refine",
+  "sympy.core.backend.ImmutableMatrix": "sympy.ImmutableMatrix",
+  "sympy.core.backend.Matrix": "sympy.Matrix",
+  "sympy.core.backend.MatrixBase": "sympy.MatrixBase",
+  "sympy.core.backend.diag": "sympy.diag",
+  "sympy.core.backend.eye": "sympy.eye",
+  "sympy.core.backend.ones": "sympy.ones",
+  "sympy.core.backend.zeros": "sympy.zeros",
+  "sympy.functions.Max": "sympy.Max",
+  "sympy.functions.Min": "sympy.Min",
+  "sympy.functions.combinatorial.numbers.motzkin": "sympy.motzkin",
+  "sympy.functions.elementary.miscellaneous.Max": "sympy.Max",
+  "sympy.functions.elementary.miscellaneous.Min": "sympy.Min",
+  "sympy.functions.motzkin": "sympy.motzkin",
+  "sympy.geometry.Polygon": "sympy.Polygon",
+  "sympy.geometry.Triangle": "sympy.Triangle",
+  "sympy.geometry.polygon.Polygon": "sympy.Polygon",
+  "sympy.geometry.polygon.Triangle": "sympy.Triangle",
+  "sympy.logic.And": "sympy.And",
+  "sympy.logic.Equivalent": "sympy.Equivalent",
+  "sympy.logic.ITE": "sympy.ITE",
+  "sympy.logic.Implies": "sympy.Implies",
+  "sympy.logic.Nand": "sympy.Nand",
+  "sympy.logic.Nor": "sympy.Nor",
+  "sympy.logic.Not": "sympy.Not",
+  "sympy.logic.Or": "sympy.Or",
+  "sympy.logic.SOPform": "sympy.SOPform",
+  "sympy.logic.Xor": "sympy.Xor",
+  "sympy.logic.bool_map": "sympy.bool_map",
+  "sympy.logic.boolalg.And": "sympy.And",
+  "sympy.logic.boolalg.Equivalent": "sympy.Equivalent",
+  "sympy.logic.boolalg.ITE": "sympy.ITE",
+  "sympy.logic.boolalg.Implies": "sympy.Implies",
+  "sympy.logic.boolalg.Nand": "sympy.Nand",
+  "sympy.logic.boolalg.Nor": "sympy.Nor",
+  "sympy.logic.boolalg.Not": "sympy.Not",
+  "sympy.logic.boolalg.Or": "sympy.Or",
+  "sympy.logic.boolalg.SOPform": "sympy.SOPform",
+  "sympy.logic.boolalg.Xor": "sympy.Xor",
+  "sympy.logic.boolalg.bool_map": "sympy.bool_map",
+  "sympy.logic.boolalg.simplify_logic": "sympy.simplify_logic",
+  "sympy.logic.inference.satisfiable": "sympy.satisfiable",
+  "sympy.logic.satisfiable": "sympy.satisfiable",
+  "sympy.logic.simplify_logic": "sympy.simplify_logic",
+  "sympy.matrices.ImmutableDenseMatrix": "sympy.ImmutableMatrix",
+  "sympy.matrices.ImmutableMatrix": "sympy.ImmutableMatrix",
+  "sympy.matrices.ImmutableSparseMatrix": "sympy.ImmutableSparseMatrix",
+  "sympy.matrices.Matrix": "sympy.Matrix",
+  "sympy.matrices.MatrixBase": "sympy.MatrixBase",
+  "sympy.matrices.MutableDenseMatrix": "sympy.Matrix",
+  "sympy.matrices.MutableMatrix": "sympy.Matrix",
+  "sympy.matrices.MutableSparseMatrix": "sympy.SparseMatrix",
+  "sympy.matrices.SparseMatrix": "sympy.SparseMatrix",
+  "sympy.matrices.dense.MutableDenseMatrix": "sympy.Matrix",
+  "sympy.matrices.dense.diag": "sympy.diag",
+  "sympy.matrices.dense.eye": "sympy.eye",
+  "sympy.matrices.dense.ones": "sympy.ones",
+  "sympy.matrices.dense.zeros": "sympy.zeros",
+  "sympy.matrices.diag": "sympy.diag",
+  "sympy.matrices.eye": "sympy.eye",
+  "sympy.matrices.immutable.ImmutableDenseMatrix": "sympy.ImmutableMatrix",
+  "sympy.matrices.immutable.ImmutableSparseMatrix": "sympy.ImmutableSparseMatrix",
+  "sympy.matrices.matrixbase.MatrixBase": "sympy.MatrixBase",
+  "sympy.matrices.ones": "sympy.ones",
+  "sympy.matrices.sparse.MutableSparseMatrix": "sympy.SparseMatrix",
+  "sympy.matrices.zeros": "sympy.zeros",
+  "sympy.physics.optics.gaussopt.CurvedMirror": "sympy.physics.optics.CurvedMirror",
+  "sympy.physics.optics.gaussopt.CurvedRefraction": "sympy.physics.optics.CurvedRefraction",
+  "sympy.physics.optics.gaussopt.FlatMirror": "sympy.physics.optics.FlatMirror",
+  "sympy.physics.optics.gaussopt.FlatRefraction": "sympy.physics.optics.FlatRefraction",
+  "sympy.physics.optics.gaussopt.FreeSpace": "sympy.physics.optics.FreeSpace",
+  "sympy.physics.optics.gaussopt.GeometricRay": "sympy.physics.optics.GeometricRay",
+  "sympy.physics.optics.gaussopt.RayTransferMatrix": "sympy.physics.optics.RayTransferMatrix",
+  "sympy.physics.optics.gaussopt.ThinLens": "sympy.physics.optics.ThinLens",
+  "sympy.polys.Poly": "sympy.Poly",
+  "sympy.polys.PurePoly": "sympy.PurePoly",
+  "sympy.polys.nroots": "sympy.nroots",
+  "sympy.polys.polytools.Poly": "sympy.Poly",
+  "sympy.polys.polytools.PurePoly": "sympy.PurePoly",
+  "sympy.polys.polytools.nroots": "sympy.nroots",
+  "sympy.polys.polytools.resultant": "sympy.resultant",
+  "sympy.polys.resultant": "sympy.resultant",
+  "sympy.series.Limit": "sympy.Limit",
+  "sympy.series.limit": "sympy.limit",
+  "sympy.series.limits.Limit": "sympy.Limit",
+  "sympy.series.limits.limit": "sympy.limit",
+  "sympy.sets.Range": "sympy.Range",
+  "sympy.sets.fancysets.Range": "sympy.Range",
+  "sympy.solvers.nonlinsolve": "sympy.nonlinsolve",
+  "sympy.solvers.recurr.rsolve": "sympy.rsolve",
+  "sympy.solvers.rsolve": "sympy.rsolve",
+  "sympy.solvers.solveset.nonlinsolve": "sympy.nonlinsolve"
+ }
+}

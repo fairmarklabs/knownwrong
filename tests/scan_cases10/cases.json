@@ -1,0 +1,2559 @@
+{
+ "no": {
+  "c000_other_lib_k_03_median_overflow": "from mylib.statistics import median\nr = median(a, b)\n",
+  "c001_other_lib_k_04_fmean_overflow": "from mylib.statistics import fmean\nr = fmean(a, b)\n",
+  "c002_other_lib_k_05_correlation_tin": "from mylib.statistics import correlation\nr = correlation(a, b)\n",
+  "c003_other_lib_k_07_urljoin_dot_seg": "from mylib.parse import urljoin\nr = urljoin(a, b)\n",
+  "c004_other_lib_k_08_motzkin_index_s": "from mylib.sympy import motzkin\nr = motzkin(a, b)\n",
+  "c005_other_lib_k_09_resultant_sign": "from mylib.sympy import resultant\nr = resultant(a, b)\n",
+  "c006_other_lib_k_12_hyperu_accuracy": "from mylib.special import hyperu\nr = hyperu(a, b)\n",
+  "c007_other_lib_k_13_hyp2f1_eval_che": "from mylib.special import eval_legendre\nr = eval_legendre(a, b)\n",
+  "c008_other_lib_k_14_betaln_small_a_": "from mylib.special import betaln\nr = betaln(a, b)\n",
+  "c009_other_lib_k_15_burr_fisk_sf_un": "from mylib.fisk import logsf\nr = logsf(a, b)\n",
+  "c010_other_lib_k_16_truncnorm_isf_s": "from mylib.truncnorm import isf\nr = isf(a, b)\n",
+  "c011_other_lib_k_17_f_betaprime_isf": "from mylib.betaprime import isf\nr = isf(a, b)\n",
+  "c012_other_lib_k_18_skewnorm_ppf_lo": "from mylib.skewnorm import ppf\nr = ppf(a, b)\n",
+  "c013_other_lib_k_20_nonlinsolve_con": "from mylib.sympy import nonlinsolve\nr = nonlinsolve(a, b)\n",
+  "c014_other_lib_k_21_nroots_multiple": "from mylib.sympy import nroots\nr = nroots(a, b)\n",
+  "c015_other_lib_k_23_refine_pow_odd": "from mylib.sympy import refine\nr = refine(a, b)\n",
+  "c016_other_lib_k_26_bandwidth_nonsq": "from mylib.linalg import bandwidth\nr = bandwidth(a, b)\n",
+  "c017_other_lib_k_29_sparse_inv_1x1": "from mylib.linalg import inv\nr = inv(a, b)\n",
+  "c018_other_lib_k_32_bool_map_wrong_": "from mylib.logic import bool_map\nr = bool_map(a, b)\n",
+  "c019_other_lib_k_33_sopform_not_min": "from mylib.sympy import SOPform\nr = SOPform(a, b)\n",
+  "c020_other_lib_k_34_to_anf_keeps_it": "from mylib.boolalg import to_anf\nr = to_anf(a, b)\n",
+  "c021_other_lib_k_38_strings_replace": "from mylib.strings import replace\nr = replace(a, b)\n",
+  "c022_other_lib_k_39_timedelta_floor": "from mylib.numpy import floor_divide\nr = floor_divide(a, b)\n",
+  "c023_other_lib_k_40_polydiv_leading": "from mylib.numpy import polydiv\nr = polydiv(a, b)\n",
+  "c024_other_lib_k_45_lfilter_empty_z": "from mylib.signal import lfilter\nr = lfilter(a, b)\n",
+  "c025_other_lib_k_53_cut_tree_centro": "from mylib.hierarchy import cut_tree\nr = cut_tree(a, b)\n",
+  "c026_other_lib_k_56_barnard_wald_ti": "from mylib.stats import barnard_exact\nr = barnard_exact(a, b)\n",
+  "c027_other_lib_k_60_rank_filter_1d_": "from mylib.signal import order_filter\nr = order_filter(a, b)\n",
+  "c028_other_lib_k_61_rank_filter_1d_": "from mylib.ndimage import percentile_filter\nr = percentile_filter(a, b)\n",
+  "c029_other_lib_k_63_minmax_maxabs_f": "from mylib.preprocessing import maxabs_scale\nr = maxabs_scale(a, b)\n",
+  "c030_other_lib_patch": "from mylib.high_level import extract_pages\nr = extract_pages(a, b)\n",
+  "c031_other_lib_patch": "from mylib.hierarchy import optimal_leaf_ordering\nr = optimal_leaf_ordering(a, b)\n",
+  "c032_other_lib_r1_cluster_is_isomor": "from mylib.hierarchy import is_isomorphic\nr = is_isomorphic(a, b)\n",
+  "c033_other_lib_r1_optimize_milp_sta": "from mylib.optimize import milp\nr = milp(a, b)\n",
+  "c034_other_lib_r2_07_np_strings_par": "from mylib.strings import rpartition\nr = rpartition(a, b)\n",
+  "c035_other_lib_r2_10_statistics_cor": "from mylib.statistics import linear_regression\nr = linear_regression(a, b)\n",
+  "c036_other_lib_r2_11_html_unescape_": "from mylib.html import unescape\nr = unescape(a, b)\n",
+  "c037_other_lib_r2_16_boltzmann_sf": "from mylib.boltzmann import sf\nr = sf(a, b)\n",
+  "c038_other_lib_r2_17_triang_sf": "from mylib.triang import sf\nr = sf(a, b)\n",
+  "c039_other_lib_r2_18_zipf_ppf_hang": "from mylib.zipf import median\nr = median(a, b)\n",
+  "c040_other_lib_r2_19_rsolve_hang": "from mylib.sympy import rsolve\nr = rsolve(a, b)\n",
+  "c041_other_lib_r2_20_solveh_banded_": "from mylib.linalg import solveh_banded\nr = solveh_banded(a, b)\n",
+  "c042_other_lib_r2_24_np_strings_upp": "from mylib.char import lower\nr = lower(a, b)\n",
+  "c043_other_lib_r2_25_isclose_int64": "from mylib.testing import assert_allclose\nr = assert_allclose(a, b)\n",
+  "c044_other_lib_r2_27_lfilter_intege": "from mylib.signal import sosfilt\nr = sosfilt(a, b)\n",
+  "c045_other_lib_r2_28_concave_hull_n": "from mylib.shapely import concave_hull\nr = concave_hull(a, b)\n",
+  "c046_other_lib_r2_30_davies_bouldin": "from mylib.metrics import davies_bouldin_score\nr = davies_bouldin_score(a, b)\n",
+  "c047_other_lib_r2_34_hankel1_real_p": "from mylib.special import hankel1\nr = hankel1(a, b)\n",
+  "c048_other_lib_r2_35_geom_isf": "from mylib.geom import isf\nr = isf(a, b)\n",
+  "c049_other_lib_r2_36_kappa3_ppf": "from mylib.kappa3 import ppf\nr = ppf(a, b)\n",
+  "c050_other_lib_r2_38_polynomial_fro": "from mylib.Chebyshev import fromroots\nr = fromroots(a, b)\n",
+  "c051_other_lib_r2_40_polyder_high_o": "from mylib.numpy import polyder\nr = polyder(a, b)\n",
+  "c052_other_lib_r2_42_segmentize_zer": "from mylib.shapely import segmentize\nr = segmentize(a, b)\n",
+  "c053_other_lib_r2_43_normalize_drop": "from mylib.shapely import normalize\nr = normalize(a, b)\n",
+  "c054_other_lib_r2_44_pca_arpack_con": "from mylib.neighbors import NearestCentroid\nr = NearestCentroid(a, b)\n",
+  "c201_fcluster_default": "from scipy.cluster.hierarchy import fcluster\nr = fcluster(Z, 3)\n",
+  "c203_kmeans2_pp": "from scipy.cluster.vq import kmeans2\nc, l = kmeans2(X, 2, 10, 1e-5, '++')\n",
+  "c205_laplacian_array": "from scipy.sparse.csgraph import laplacian\nL = laplacian(A, normed=True)\n",
+  "c207_make_valid_default": "import shapely\nr = shapely.make_valid(g)\n",
+  "c209_simplify_false": "import shapely\nr = shapely.simplify(g, 1, False)\n",
+  "c211_corr2d_default": "from scipy import signal\nr = signal.correlate2d(a, b)\n",
+  "c213_hull_plain": "from scipy.spatial import ConvexHull\nh = ConvexHull(p)\n",
+  "c215_query_pairs_p2": "from scipy.spatial import cKDTree\nt = cKDTree(X)\nr = t.query_pairs(0.5, p=2.0, eps=0.5)\n",
+  "c216_query_pairs_eps0": "from scipy.spatial import cKDTree\nt = cKDTree(X)\nr = t.query_pairs(0.5, p=1)\n",
+  "c218_bary_add_xi_unknown": "from scipy.interpolate import KroghInterpolator\nb = KroghInterpolator(x, y)\nb.add_xi(x2, y2)\n",
+  "c220_pca_full": "from sklearn.decomposition import PCA\nm = PCA(2, svd_solver='full')\n",
+  "c222_laguerre_363": "from scipy.special import roots_laguerre\nx, w = roots_laguerre(363)\n",
+  "c224_limit_sin": "from sympy import limit, sin\nr = limit(sin(x) / x, x, 0)\n",
+  "c226_area": "from sympy import Triangle\nt = Triangle(a, b, c)\nr = t.area\n",
+  "c228_dia_times_number": "import scipy.sparse as sp\nD = sp.dia_matrix(z)\nr = D * 2\n",
+  "c230_poly1d_div_number": "import numpy as np\np = np.poly1d([1, 2])\nr = p / 2\n",
+  "c232_percent_old": "r = '%.1f%%' % x\n",
+  "c234_partitions_plain": "from sympy.utilities.iterables import partitions\nr = list(partitions(10))\n",
+  "c236_det": "import sympy\nM = sympy.Matrix(a)\nr = M.det()\n",
+  "c238_zeta_riemann": "from scipy.special import zeta\nr = zeta(24.3)\n",
+  "c240_finiteset_disjoint": "from sympy import FiniteSet\nr = FiniteSet().is_disjoint(b)\n",
+  "c242_csr_setitem": "from scipy.sparse import csr_array\nA = csr_array((2, 3))\nA[:, [1, 1]] = 0\n",
+  "c244_coo_getitem": "from scipy.sparse import coo_array\nA = coo_array((2, 3))\nv = A[0, 1]\n",
+  "c246_spline_deg0_linear": "from sklearn.preprocessing import SplineTransformer\nt = SplineTransformer(5, 0, extrapolation='linear')\n",
+  "c248_kmeans_noweight": "from sklearn.cluster import KMeans\nm = KMeans(3).fit(X)\n",
+  "c250_agglo_ward": "from sklearn.cluster import AgglomerativeClustering\nm = AgglomerativeClustering(2, connectivity=A)\n",
+  "c252_utf16_write": "f = open(p, 'w', encoding='utf-16')\n",
+  "c254_lil_add": "from scipy.sparse import lil_array\nA = lil_array(a)\nr = A + 100\n",
+  "c256_zoom_m1_noep": "from scipy.signal import zoom_fft\nr = zoom_fft(x, fn, 1)\n",
+  "c258_pca_rand": "from sklearn.decomposition import PCA\nm = PCA(1, svd_solver='randomized')\n",
+  "c260_linkage_plain": "from scipy.cluster.hierarchy import linkage\nZ = linkage(y, 'single')\n",
+  "c262_to_fp_nolap": "from pdfminer.high_level import extract_text_to_fp\nextract_text_to_fp(i, o)\n",
+  "c264_utf8_incr": "import codecs\nd = codecs.getincrementaldecoder('utf-8')()\n",
+  "c266_matpow_pos": "import sympy\nM = sympy.Matrix(a)\nr = M ** 2\n",
+  "c268_limit_pw_right": "from sympy import limit, Piecewise\nr = limit(Piecewise((1, x < 0), (2, True)), x, 0, '+')\n",
+  "c270_limit_max_right": "from sympy import limit, Max\nr = limit(Max(x, 1), x, 0)\n",
+  "c272_eig_banded_lower": "from scipy.linalg import eig_banded\nw, v = eig_banded(a, True)\n",
+  "c274_satisfiable_pycosat": "from sympy import satisfiable\nr = satisfiable(f, 'pycosat')\n",
+  "c276_incenter": "from sympy import Triangle\nt = Triangle(a, b, c)\nr = t.incenter\n",
+  "c278_csr_add": "import scipy.sparse as sp\nA = sp.csr_array(a)\nr = A + b\n",
+  "c280_csr_div": "import scipy.sparse as sp\nA = sp.csr_array(a)\nr = A / 2\n",
+  "c282_coo_matrix_matmul": "import scipy.sparse as sp\nA = sp.csr_array(a)\nr = A @ v\n",
+  "c284_dt_add": "import numpy as np\nt = np.timedelta64(-7, 's')\nr = t + 2\n",
+  "c286_rgi_linear": "from scipy.interpolate import RegularGridInterpolator\nf = RegularGridInterpolator((x,), y)\n",
+  "c288_interpn_cubic_pos2": "from scipy.interpolate import interpn\nr = interpn(p, v, 'cubic')\n",
+  "c290_lags_valid": "from scipy.signal import correlation_lags\nr = correlation_lags(5, 3, 'valid')\n",
+  "c292_savgol_11": "from scipy.signal import savgol_filter\nr = savgol_filter(x, 11, 1)\n",
+  "c294_buffer_plain": "import shapely\nr = shapely.buffer(g, 0.3)\n",
+  "c296_point_buffer_ss": "from shapely import Point\nr = Point(0, 0).buffer(2, single_sided=True)\n",
+  "c298_r2_score_nf": "from sklearn.metrics import r2_score\ns = r2_score(y, p, force_finite=False)\n",
+  "c300_ridge_auto": "from sklearn.linear_model import Ridge\nm = Ridge()\n",
+  "c302_ridge_fn_nosw": "from sklearn.linear_model import ridge_regression\nc = ridge_regression(X, y, 1.0, solver='saga')\n",
+  "c304_lda_proba": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as L\nm = L().fit(X, y)\nr = m.predict(Z)\n",
+  "c306_erosion_origin0": "from scipy import ndimage\nr = ndimage.binary_erosion(a, s, 2)\n",
+  "c308_kbins_uniform": "from sklearn.preprocessing import KBinsDiscretizer\nk = KBinsDiscretizer(3, strategy='uniform')\n",
+  "c310_standard_fit": "from sklearn.preprocessing import StandardScaler\ns = StandardScaler()\nr = s.fit_transform(x)\n",
+  "c312_quantile_lower": "import numpy as np\nr = np.quantile(a, 0.5, method='lower')\n",
+  "c314_poly_gcd": "from sympy import Poly\np = Poly(x - 1, x)\nr = p.gcd(q)\n",
+  "c316_poly_all_roots": "from sympy import Poly\np = Poly(e, x)\nr = p.all_roots()\n",
+  "c318_logreg_lbfgs": "from sklearn.linear_model import LogisticRegression\nm = LogisticRegression(l1_ratio=1)\n",
+  "c320_kneighbors": "from sklearn.neighbors import KNeighborsClassifier\nm = KNeighborsClassifier()\n",
+  "c322_limit_noname": "import sympy.series.limits\nr = sympy.series.limits.limit(f, x, 0)\n",
+  "m01_correlation_ranked_tiny": "import statistics\nr = statistics.correlation(x, y, method='ranked')\n",
+  "m02_linreg_ok": "import statistics\nr = statistics.correlation(x, y, method='ranked')\nq = 1\n",
+  "m17_polygon_simplify_false": "from shapely import Polygon\nr = Polygon(c).simplify(1, False)\n",
+  "m25_corr_ranked_overflow": "import statistics\nr = statistics.correlation([1e200, 2e200, 3e200], [1, 2, 3], method='ranked')\n",
+  "m26_concave_ratio1": "import shapely\nh = shapely.concave_hull(g, ratio=1)\n",
+  "m27_saga_elasticnet_l1r0": "from sklearn.linear_model import LogisticRegression\nm = LogisticRegression(solver='saga', penalty='elasticnet', l1_ratio=0)\n",
+  "m28_saga_elasticnet_only": "from sklearn.linear_model import LogisticRegression\nm = LogisticRegression(solver='saga', penalty='elasticnet')\n",
+  "e02": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga')\n",
+  "e03": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', l1_ratio=0)\n",
+  "e07": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='lbfgs', l1_ratio=0.5)\n",
+  "e08": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(l1_ratio=0.5)\n",
+  "e13": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', penalty='l2')\n",
+  "e14": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', penalty=None)\n",
+  "e17": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', l1_ratio=0.5, penalty='l2')\n",
+  "e20": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga')\n",
+  "e21": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', l1_ratios=None)\n",
+  "e25": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(l1_ratios=[1])\n",
+  "e26": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='liblinear', penalty='l1')\n",
+  "e32": "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', l1_ratios=[0])\n",
+  "f03": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = FeatureAgglomeration(connectivity=A)\n",
+  "f04": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = FeatureAgglomeration(linkage='complete')\n",
+  "f05": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = FeatureAgglomeration(linkage='complete', connectivity=None)\n",
+  "f06": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = FeatureAgglomeration(linkage='single', connectivity=A)\n",
+  "f11": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X)\n",
+  "f13": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X, A, None, 'single')\n",
+  "f15": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X, None)\n",
+  "f16": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X, connectivity=A, linkage='single')\n",
+  "f18": "from sklearn.cluster._agglomerative import linkage_tree\nch = linkage_tree(X, A)\n",
+  "f22": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = AgglomerativeClustering(2, connectivity=[[0, 1], [1, 0]])\n",
+  "f24": "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X, None, 2, 'complete')\n",
+  "p02": "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=5, k=5))\n",
+  "p04": "from sympy.utilities.iterables import partitions\nr = list(partitions(10, 5, 5))\n",
+  "p08": "from sympy.utilities.iterables import partitions\nr = list(partitions(-5, m=2, k=2))\n",
+  "p12": "from sympy.utilities.iterables import partitions\nr = list(partitions(10, k=1))\n",
+  "p17": "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=2, k=None))\n",
+  "p21": "from sympy.utilities.iterables import partitions\nr = list(partitions(4, m=2, k=2))\n",
+  "p26": "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=4, k=3.0))\n",
+  "p28": "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=3))\n",
+  "d02": "from scipy.special import zeta\nr = zeta(2, None)\n",
+  "d03": "from scipy.special import zeta\nr = zeta(2, q=None)\n",
+  "d06": "from sklearn.cluster import KMeans\nm = KMeans(3).fit(X, None, None)\n",
+  "d08": "from sklearn.cluster import k_means\nr = k_means(X, 3, [1, 2, 3])\n",
+  "d10": "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=[2], k=0))\n",
+  "g01": "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental=None)\n",
+  "g02": "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental=0)\n",
+  "g03": "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental=0.0)\n",
+  "g04": "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental='')\n",
+  "g09": "from scipy.spatial import ConvexHull\nh = ConvexHull(p, False)\n",
+  "g10": "import shapely\nr = shapely.simplify(g, 1, 0.0)\n",
+  "g12": "from scipy.linalg import eig_banded\nw = eig_banded(a, lower=1)\n",
+  "g15": "from scipy.signal import zoom_fft\nr = zoom_fft(x, fn, 1, endpoint=None)\n",
+  "g18": "from scipy.cluster.hierarchy import linkage\nZ = linkage(y, optimal_ordering=0)\n",
+  "g19": "from sklearn.metrics import r2_score\ns = r2_score(y, p, force_finite=0)\n",
+  "g20": "from sklearn.metrics import r2_score\ns = r2_score(y, p, force_finite=None)\n",
+  "g24": "from scipy.signal import zoom_fft\nr = zoom_fft(x, fn, 2, endpoint=True)\n",
+  "g26": "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental=[])\n",
+  "h05": "from scipy.sparse import diags\ny = diags(v, format='csr') @ x\n",
+  "h07": "from scipy.sparse import diags\ny = diags(v, 0, None, 'csr') @ x\n",
+  "h10": "import scipy.sparse\ny = scipy.sparse.diags_array(v, format='csr') @ x\n",
+  "h13": "import sympy\nr = sympy.eye(2) ** 2\n",
+  "h18": "from scipy.sparse.construct import diags\ny = diags(v) * 3\n",
+  "h22": "import sympy\nM = sympy.zeros(2)\nr = M ** 0\n",
+  "h25": "from sympy import simplify_logic\nr = simplify_logic(a)\n",
+  "x03": "from scipy.signal import correlate2d\nr = correlate2d(a, b, ['same'])\n",
+  "x04": "import functools\nfrom scipy.signal import savgol_filter\nf = functools.partial(savgol_filter, window_length=11)\nr = f(x, polyorder=1)\n",
+  "x05": "from scipy import ndimage\nr = ndimage.binary_dilation(a, s, True, origin=1)\n",
+  "x06": "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental=0j)\n",
+  "x08": "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=2, k=5))\n",
+  "x11": "from sympy.utilities.iterables import partitions\nr = list(partitions(10, 2, 3, True, 9))\n",
+  "x13": "import sklearn.linear_model as L\nm = L.LogisticRegression(solver='saga', l1_ratio=-0.5)\n"
+ },
+ "yes": {
+  "c000_plain_k_03_median_overflow": [
+   "import statistics\nr = statistics.median(a, b)\n",
+   "k_03_median_overflow"
+  ],
+  "c001_plain_k_04_fmean_overflow": [
+   "import statistics\nr = statistics.fmean(a, b)\n",
+   "k_04_fmean_overflow"
+  ],
+  "c002_plain_k_05_correlation_tin": [
+   "import statistics\nr = statistics.correlation(a, b)\n",
+   "k_05_correlation_tiny_inputs"
+  ],
+  "c003_plain_k_07_urljoin_dot_seg": [
+   "import urllib.parse\nr = urllib.parse.urljoin(a, b)\n",
+   "k_07_urljoin_dot_segments"
+  ],
+  "c004_plain_k_08_motzkin_index_s": [
+   "import sympy\nr = sympy.motzkin(a, b)\n",
+   "k_08_motzkin_index_shift"
+  ],
+  "c005_plain_k_09_resultant_sign": [
+   "import sympy\nr = sympy.resultant(a, b)\n",
+   "k_09_resultant_sign"
+  ],
+  "c006_plain_k_12_hyperu_accuracy": [
+   "import scipy.special\nr = scipy.special.hyperu(a, b)\n",
+   "k_12_hyperu_accuracy"
+  ],
+  "c007_plain_k_13_hyp2f1_eval_che": [
+   "import scipy.special\nr = scipy.special.eval_legendre(a, b)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "c008_plain_k_14_betaln_small_a_": [
+   "import scipy.special\nr = scipy.special.betaln(a, b)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "c009_plain_k_15_burr_fisk_sf_un": [
+   "import scipy.stats\nr = scipy.stats.fisk.logsf(a, b)\n",
+   "k_15_burr_fisk_sf_underflow"
+  ],
+  "c010_plain_k_16_truncnorm_isf_s": [
+   "import scipy.stats\nr = scipy.stats.truncnorm.isf(a, b)\n",
+   "k_16_truncnorm_isf_small_q"
+  ],
+  "c011_plain_k_17_f_betaprime_isf": [
+   "import scipy.stats\nr = scipy.stats.betaprime.isf(a, b)\n",
+   "k_17_f_betaprime_isf_small_q"
+  ],
+  "c012_plain_k_18_skewnorm_ppf_lo": [
+   "import scipy.stats\nr = scipy.stats.skewnorm.ppf(a, b)\n",
+   "k_18_skewnorm_ppf_lower_tail"
+  ],
+  "c013_plain_k_20_nonlinsolve_con": [
+   "import sympy\nr = sympy.nonlinsolve(a, b)\n",
+   "k_20_nonlinsolve_constant_eq"
+  ],
+  "c014_plain_k_21_nroots_multiple": [
+   "import sympy\nr = sympy.nroots(a, b)\n",
+   "k_21_nroots_multiple_root"
+  ],
+  "c015_plain_k_23_refine_pow_odd": [
+   "import sympy\nr = sympy.refine(a, b)\n",
+   "k_23_refine_pow_odd"
+  ],
+  "c016_plain_k_26_bandwidth_nonsq": [
+   "import scipy.linalg\nr = scipy.linalg.bandwidth(a, b)\n",
+   "k_26_bandwidth_nonsquare"
+  ],
+  "c017_plain_k_29_sparse_inv_1x1": [
+   "import scipy.sparse\nr = scipy.sparse.linalg.inv(a, b)\n",
+   "k_29_sparse_inv_1x1"
+  ],
+  "c018_plain_k_32_bool_map_wrong_": [
+   "import sympy.logic\nr = sympy.logic.bool_map(a, b)\n",
+   "k_32_bool_map_wrong_mapping"
+  ],
+  "c019_plain_k_33_sopform_not_min": [
+   "import sympy\nr = sympy.SOPform(a, b)\n",
+   "k_33_sopform_not_minimal"
+  ],
+  "c020_plain_k_34_to_anf_keeps_it": [
+   "import sympy.logic\nr = sympy.logic.boolalg.to_anf(a, b)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "c021_plain_k_38_strings_replace": [
+   "import numpy.strings\nr = numpy.strings.replace(a, b)\n",
+   "k_38_strings_replace_truncates"
+  ],
+  "c022_plain_k_39_timedelta_floor": [
+   "import numpy\nr = numpy.floor_divide(a, b)\n",
+   "k_39_timedelta_floor_divide_negative"
+  ],
+  "c023_plain_k_40_polydiv_leading": [
+   "import numpy\nr = numpy.polydiv(a, b)\n",
+   "k_40_polydiv_leading_zero"
+  ],
+  "c024_plain_k_45_lfilter_empty_z": [
+   "import scipy.signal\nr = scipy.signal.lfilter(a, b)\n",
+   "k_45_lfilter_empty_zi"
+  ],
+  "c025_plain_k_53_cut_tree_centro": [
+   "import scipy.cluster\nr = scipy.cluster.hierarchy.cut_tree(a, b)\n",
+   "k_53_cut_tree_centroid_inversion"
+  ],
+  "c026_plain_k_56_barnard_wald_ti": [
+   "import scipy.stats\nr = scipy.stats.barnard_exact(a, b)\n",
+   "k_56_barnard_wald_ties"
+  ],
+  "c027_plain_k_60_rank_filter_1d_": [
+   "import scipy.signal\nr = scipy.signal.order_filter(a, b)\n",
+   "k_60_rank_filter_1d_footprint_holes"
+  ],
+  "c028_plain_k_61_rank_filter_1d_": [
+   "import scipy.ndimage\nr = scipy.ndimage.percentile_filter(a, b)\n",
+   "k_61_rank_filter_1d_long_window"
+  ],
+  "c029_plain_k_63_minmax_maxabs_f": [
+   "import sklearn.preprocessing\nr = sklearn.preprocessing.maxabs_scale(a, b)\n",
+   "k_63_minmax_maxabs_float32_tiny"
+  ],
+  "c030_plain_patch": [
+   "import pdfminer.high_level\nr = pdfminer.high_level.extract_pages(a, b)\n",
+   "patch:pdfminer-textboxes"
+  ],
+  "c031_plain_patch": [
+   "import scipy.cluster\nr = scipy.cluster.hierarchy.optimal_leaf_ordering(a, b)\n",
+   "patch:scipy-olo"
+  ],
+  "c032_plain_r1_cluster_is_isomor": [
+   "import scipy.cluster\nr = scipy.cluster.hierarchy.is_isomorphic(a, b)\n",
+   "r1_cluster_is_isomorphic"
+  ],
+  "c033_plain_r1_optimize_milp_sta": [
+   "import scipy.optimize\nr = scipy.optimize.milp(a, b)\n",
+   "r1_optimize_milp_status"
+  ],
+  "c034_plain_r2_07_np_strings_par": [
+   "import numpy.strings\nr = numpy.strings.rpartition(a, b)\n",
+   "r2_07_np_strings_partition"
+  ],
+  "c035_plain_r2_10_statistics_cor": [
+   "import statistics\nr = statistics.linear_regression(a, b)\n",
+   "r2_10_statistics_correlation_overflow"
+  ],
+  "c036_plain_r2_11_html_unescape_": [
+   "import html\nr = html.unescape(a, b)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "c037_plain_r2_16_boltzmann_sf": [
+   "import scipy.stats\nr = scipy.stats.boltzmann.sf(a, b)\n",
+   "r2_16_boltzmann_sf"
+  ],
+  "c038_plain_r2_17_triang_sf": [
+   "import scipy.stats\nr = scipy.stats.triang.sf(a, b)\n",
+   "r2_17_triang_sf"
+  ],
+  "c039_plain_r2_18_zipf_ppf_hang": [
+   "import scipy.stats\nr = scipy.stats.zipf.median(a, b)\n",
+   "r2_18_zipf_ppf_hang"
+  ],
+  "c040_plain_r2_19_rsolve_hang": [
+   "import sympy\nr = sympy.rsolve(a, b)\n",
+   "r2_19_rsolve_hang"
+  ],
+  "c041_plain_r2_20_solveh_banded_": [
+   "import scipy.linalg\nr = scipy.linalg.solveh_banded(a, b)\n",
+   "r2_20_solveh_banded_n1"
+  ],
+  "c042_plain_r2_24_np_strings_upp": [
+   "import numpy.char\nr = numpy.char.lower(a, b)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "c043_plain_r2_25_isclose_int64": [
+   "import numpy.testing\nr = numpy.testing.assert_allclose(a, b)\n",
+   "r2_25_isclose_int64"
+  ],
+  "c044_plain_r2_27_lfilter_intege": [
+   "import scipy.signal\nr = scipy.signal.sosfilt(a, b)\n",
+   "r2_27_lfilter_integer"
+  ],
+  "c045_plain_r2_28_concave_hull_n": [
+   "import shapely\nr = shapely.concave_hull(a, b)\n",
+   "r2_28_concave_hull_not_covering"
+  ],
+  "c046_plain_r2_30_davies_bouldin": [
+   "import sklearn.metrics\nr = sklearn.metrics.davies_bouldin_score(a, b)\n",
+   "r2_30_davies_bouldin_same_centroid"
+  ],
+  "c047_plain_r2_34_hankel1_real_p": [
+   "import scipy.special\nr = scipy.special.hankel1(a, b)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "c048_plain_r2_35_geom_isf": [
+   "import scipy.stats\nr = scipy.stats.geom.isf(a, b)\n",
+   "r2_35_geom_isf"
+  ],
+  "c049_plain_r2_36_kappa3_ppf": [
+   "import scipy.stats\nr = scipy.stats.kappa3.ppf(a, b)\n",
+   "r2_36_kappa3_ppf"
+  ],
+  "c050_plain_r2_38_polynomial_fro": [
+   "import numpy.polynomial\nr = numpy.polynomial.Chebyshev.fromroots(a, b)\n",
+   "r2_38_polynomial_fromroots_empty"
+  ],
+  "c051_plain_r2_40_polyder_high_o": [
+   "import numpy\nr = numpy.polyder(a, b)\n",
+   "r2_40_polyder_high_order"
+  ],
+  "c052_plain_r2_42_segmentize_zer": [
+   "import shapely\nr = shapely.segmentize(a, b)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "c053_plain_r2_43_normalize_drop": [
+   "import shapely\nr = shapely.normalize(a, b)\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "c054_plain_r2_44_pca_arpack_con": [
+   "import sklearn.neighbors\nr = sklearn.neighbors.NearestCentroid(a, b)\n",
+   "r2_44_pca_arpack_constant:nearest_centroid"
+  ],
+  "c200_fcluster_mm": [
+   "from scipy.cluster.hierarchy import fcluster\nr = fcluster(Z, 3, 'maxclust_monocrit', monocrit=m)\n",
+   "r1_cluster_fcluster_maxclust_monocrit"
+  ],
+  "c202_kmeans2_default": [
+   "from scipy.cluster.vq import kmeans2\nc, l = kmeans2(X, 2)\n",
+   "r1_cluster_kmeans2_crash"
+  ],
+  "c204_laplacian_lo": [
+   "from scipy.sparse.csgraph import laplacian\nL = laplacian(A, form='lo')\n",
+   "r1_csgraph_laplacian_function_form"
+  ],
+  "c206_make_valid_structure": [
+   "import shapely\nr = shapely.make_valid(g, method='structure')\n",
+   "r1_shapely_make_valid_structure"
+  ],
+  "c208_simplify_default": [
+   "import shapely\nr = shapely.simplify(g, 1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "c210_corr2d_same_pos": [
+   "from scipy import signal\nr = signal.correlate2d(a, b, 'same')\n",
+   "r1_signal_correlate2d_same"
+  ],
+  "c212_hull_inc": [
+   "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental=True)\n",
+   "r1_spatial_convexhull_incremental"
+  ],
+  "c214_query_pairs_p1": [
+   "from scipy.spatial import KDTree\nt = KDTree(X)\nr = t.query_pairs(0.5, 1, 0.5)\n",
+   "r1_spatial_query_pairs_eps"
+  ],
+  "c217_bary_add_xi": [
+   "from scipy.interpolate import BarycentricInterpolator\nb = BarycentricInterpolator(x, y)\nb.add_xi(x2, y2)\n",
+   "r2_00_barycentric_add_xi"
+  ],
+  "c219_pca_default": [
+   "from sklearn.decomposition import PCA\nm = PCA(2)\n",
+   "r2_01_pca_covariance_eigh"
+  ],
+  "c221_laguerre_400": [
+   "from scipy.special import roots_laguerre\nx, w = roots_laguerre(400)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "c223_limit_besselj": [
+   "from sympy import limit, besselj\nr = limit(besselj(0, x) - 1, x, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "c225_inradius": [
+   "from sympy import Triangle\nt = Triangle(a, b, c)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "c227_dia_matmul": [
+   "import scipy.sparse as sp\nD = sp.dia_array(z)\nr = D @ E\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "c229_poly1d_div": [
+   "import numpy as np\np = np.poly1d([1, 2])\nr = p / q\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "c231_percent_fstring": [
+   "r = f'{x:.1%}'\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "c233_partitions": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=2, k=3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "c235_charpoly": [
+   "import sympy\nM = sympy.ImmutableMatrix(a)\nr = M.charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "c237_zeta_q": [
+   "from scipy.special import zeta\nr = zeta(24.3, 277.28)\n",
+   "r2_15_hurwitz_zeta_accuracy"
+  ],
+  "c239_range_disjoint": [
+   "from sympy import Range\nr = Range(0, 0).is_disjoint(b)\n",
+   "r2_21_sympy_range_disjoint"
+  ],
+  "c241_dok_setitem": [
+   "from scipy.sparse import dok_array\nA = dok_array((2, 3))\nA[:, [1, 1]] = 0\n",
+   "r2_22_dok_setitem_repeat"
+  ],
+  "c243_coo_setitem": [
+   "from scipy.sparse import coo_array\nA = coo_array((2, 3))\nA[0, 1] = 5\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "c245_spline_deg0": [
+   "from sklearn.preprocessing import SplineTransformer\nt = SplineTransformer(5, 0)\n",
+   "r2_29_spline_transformer_degree0"
+  ],
+  "c247_kmeans_weight": [
+   "from sklearn.cluster import KMeans\nm = KMeans(3).fit(X, sample_weight=w)\n",
+   "r2_31_kmeans_weighted_more_clusters"
+  ],
+  "c249_agglo": [
+   "from sklearn.cluster import AgglomerativeClustering\nm = AgglomerativeClustering(2, linkage='average', connectivity=A)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "c251_utf16_open": [
+   "f = open(p, 'r', -1, 'utf-16')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "c253_lil_mul": [
+   "from scipy.sparse import lil_array\nA = lil_array(a)\nr = A * 100\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "c255_zoom_m1": [
+   "from scipy.signal import zoom_fft\nr = zoom_fft(x, fn, 1, endpoint=True)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "c257_pca_arpack": [
+   "from sklearn.decomposition import PCA\nm = PCA(1, svd_solver='arpack')\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "c259_linkage_olo": [
+   "from scipy.cluster.hierarchy import linkage\nZ = linkage(y, 'single', 'euclidean', True)\n",
+   "patch:scipy-olo:linkage"
+  ],
+  "c261_to_fp": [
+   "from pdfminer.high_level import extract_text_to_fp\nextract_text_to_fp(i, o, 'text', 'utf-8', lp)\n",
+   "patch:pdfminer-textboxes:to_fp"
+  ],
+  "c263_punycode": [
+   "import codecs\nd = codecs.getincrementaldecoder('punycode')()\n",
+   "k_06_punycode_incremental"
+  ],
+  "c265_matpow_neg": [
+   "import sympy\nM = sympy.Matrix(a)\nr = M ** -1\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "c267_limit_pw_left": [
+   "from sympy import limit, Piecewise\nr = limit(Piecewise((1, x < 0), (2, True)), x, 0, '-')\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "c269_limit_max_left": [
+   "from sympy import limit, Max\nr = limit(Max(x, 1), x, 0, dir='-')\n",
+   "k_25_limit_max_left"
+  ],
+  "c271_eig_banded": [
+   "from scipy.linalg import eig_banded\nw, v = eig_banded(a)\n",
+   "k_27_eig_banded_1x1"
+  ],
+  "c273_satisfiable": [
+   "from sympy import satisfiable\nr = satisfiable(f)\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "c275_excenters": [
+   "from sympy import Triangle\nt = Triangle(a, b, c)\nr = t.excenters\n",
+   "k_30_triangle_excenters"
+  ],
+  "c277_dia_add": [
+   "import scipy.sparse as sp\nA = sp.dia_array(a)\nr = A + b\n",
+   "k_35_dia_add_mixed_dtype"
+  ],
+  "c279_dok_div": [
+   "import scipy.sparse as sp\nA = sp.dok_array(a)\nr = A / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "c281_coo_matmul": [
+   "import scipy.sparse as sp\nA = sp.coo_array(a)\nr = A @ v\n",
+   "k_37_coo_vector_matmul_shape"
+  ],
+  "c283_td_floordiv": [
+   "import numpy as np\nt = np.timedelta64(-7, 's')\nr = t // 2\n",
+   "k_39_timedelta_floor_divide_negative"
+  ],
+  "c285_rgi_cubic": [
+   "from scipy.interpolate import RegularGridInterpolator\nf = RegularGridInterpolator((x,), y, 'cubic')\n",
+   "k_41_rgi_cubic_node_values"
+  ],
+  "c287_interpn_cubic": [
+   "from scipy.interpolate import interpn\nr = interpn(p, v, xi, 'cubic')\n",
+   "k_41_rgi_cubic_node_values"
+  ],
+  "c289_lags_same": [
+   "from scipy.signal import correlation_lags\nr = correlation_lags(5, 3, 'same')\n",
+   "k_43_correlation_lags_same"
+  ],
+  "c291_savgol_10": [
+   "from scipy.signal import savgol_filter\nr = savgol_filter(x, 10, 1)\n",
+   "k_44_savgol_even_window"
+  ],
+  "c293_buffer_ss": [
+   "import shapely\nr = shapely.buffer(g, 0.3, single_sided=True)\n",
+   "k_46_buffer_single_sided_closed"
+  ],
+  "c295_line_buffer_ss": [
+   "from shapely import LineString\nr = LineString(c).buffer(2, 16, 'round', 'round', 5.0, True)\n",
+   "k_48_buffer_single_sided_exception"
+  ],
+  "c297_r2_score": [
+   "from sklearn.metrics import r2_score\ns = r2_score(y, p)\n",
+   "k_49_r2_score_constant_float"
+  ],
+  "c299_ridge_sag": [
+   "from sklearn.linear_model import Ridge\nm = Ridge(solver='sag')\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "c301_ridge_fn": [
+   "from sklearn.linear_model import ridge_regression\nc = ridge_regression(X, y, 1.0, sample_weight=[1, 2], solver='saga')\n",
+   "k_50_sag_saga_sample_weight:function"
+  ],
+  "c303_lda_logproba": [
+   "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as L\nm = L().fit(X, y)\nr = m.predict_log_proba(Z)\n",
+   "k_52_lda_log_proba_binary"
+  ],
+  "c305_erosion": [
+   "from scipy import ndimage\nr = ndimage.binary_erosion(a, s, 2, origin=1)\n",
+   "k_59_binary_erosion_iterations_origin"
+  ],
+  "c305b_erosion_tuple": [
+   "from scipy import ndimage\nr = ndimage.binary_erosion(a, s, 2, origin=(0, 1))\n",
+   "k_59_binary_erosion_iterations_origin"
+  ],
+  "c307_kbins": [
+   "from sklearn.preprocessing import KBinsDiscretizer\nk = KBinsDiscretizer(3)\n",
+   "k_62_kbins_tiny_range_zero_bins"
+  ],
+  "c309_minmax_fit": [
+   "from sklearn.preprocessing import MinMaxScaler\ns = MinMaxScaler()\nr = s.fit_transform(x)\n",
+   "k_63_minmax_maxabs_float32_tiny"
+  ],
+  "c311_quantile": [
+   "import numpy as np\nr = np.quantile(a, 0.5)\n",
+   "k_64_quantile_infinite_values_nan"
+  ],
+  "c313_poly_resultant": [
+   "from sympy import Poly\np = Poly(x - 1, x)\nr = p.resultant(q)\n",
+   "k_09_resultant_sign"
+  ],
+  "c315_poly_nroots": [
+   "from sympy import Poly\np = Poly(e, x)\nr = p.nroots()\n",
+   "k_21_nroots_multiple_root"
+  ],
+  "c317_logreg_saga": [
+   "from sklearn.linear_model import LogisticRegression\nm = LogisticRegression(solver='saga', l1_ratio=1)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "c319_nearest_centroid": [
+   "from sklearn.neighbors import NearestCentroid\nm = NearestCentroid()\n",
+   "r2_44_pca_arpack_constant:nearest_centroid"
+  ],
+  "c321_limit_series_path": [
+   "import sympy.series.limits\nr = sympy.series.limits.limit(besselj(0, x) - 1, x, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "m03_swapcase": [
+   "import numpy as np\nr = np.strings.swapcase(a)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "m04_char_capitalize": [
+   "import numpy as np\nr = np.char.capitalize(a)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "m05_title": [
+   "import numpy as np\nr = np.strings.title(a)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "m06_hankel2": [
+   "from scipy.special import hankel2\nr = hankel2(10, x).real\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "m07_boltzmann_logsf": [
+   "from scipy import stats\nr = stats.boltzmann.logsf(k, lam, N)\n",
+   "r2_16_boltzmann_sf"
+  ],
+  "m08_triang_logsf": [
+   "from scipy import stats\nr = stats.triang.logsf(x, c)\n",
+   "r2_17_triang_sf"
+  ],
+  "m09_zipf_isf": [
+   "from scipy import stats\nr = stats.zipf.isf(0.5, a)\n",
+   "r2_18_zipf_ppf_hang"
+  ],
+  "m10_eval_chebyu": [
+   "from scipy.special import eval_chebyu\nr = eval_chebyu(v, x)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "m11_eval_jacobi": [
+   "from scipy import special\nr = special.eval_jacobi(v, a, b, x)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "m12_eval_gegenbauer": [
+   "from scipy import special\nr = special.eval_gegenbauer(v, a, x)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "m13_beta": [
+   "from scipy.special import beta\nr = beta(a, b)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "m14_linestring_segmentize": [
+   "from shapely import LineString\nr = LineString(c).segmentize(1)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "m15_polygon_normalize": [
+   "from shapely import Polygon\nr = Polygon(c).normalize()\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "m16_polygon_simplify": [
+   "from shapely import Polygon\nr = Polygon(c).simplify(1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "m18_limit_class_besselj": [
+   "from sympy import Limit, besselj\nr = Limit(besselj(0, x) - 1, x, 0).doit()\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "m19_limit_class_pw": [
+   "from sympy import Limit, Piecewise\nr = Limit(Piecewise((1, x < 0), (2, True)), x, 0, '-').doit()\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "m20_lil_multiply": [
+   "from scipy.sparse import lil_array\nA = lil_array(a)\nr = A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "m21_kernelpca_arpack": [
+   "from sklearn.decomposition import KernelPCA\nm = KernelPCA(1, eigen_solver='arpack')\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "m22_zoomfft_class": [
+   "from scipy.signal import ZoomFFT\nt = ZoomFFT(n, fn, 1, endpoint=True)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "m23_berkowitz": [
+   "import sympy\nM = sympy.Matrix(a)\nr = M.berkowitz_charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "m24_logreg_penalty_positional": [
+   "from sklearn.linear_model import LogisticRegression\nm = LogisticRegression('l1', solver='saga')\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "m29_lil_rmul": [
+   "from scipy.sparse import lil_array\nA = lil_array(a)\nr = 100 * A\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "m30_lil_imul": [
+   "from scipy.sparse import lil_array\nA = lil_array(a)\nA *= 100\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "e01": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', l1_ratio=0.5)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e04": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', l1_ratio=1)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e05": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', l1_ratio=r)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e06": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver=s, l1_ratio=0.5)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e10": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', penalty='l1')\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e11": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', penalty='elasticnet', l1_ratio=0.5)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e15": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', penalty=p)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e16": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', penalty='l1', l1_ratio=0)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e18": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', l1_ratios=[0.5, 1])\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e19": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', l1_ratios=(1,))\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e22": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', l1_ratios=ratios)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e23": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', penalty='l1')\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e24": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', penalty='elasticnet', l1_ratios=[0.5])\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e27": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nimport numpy as np\nm = LogisticRegressionCV(solver='saga', l1_ratios=np.linspace(0, 1, 5))\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e28": [
+   "from sklearn.linear_model import LogisticRegression as LR\nm = LR(solver=\"saga\", l1_ratio=.5)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e29": [
+   "import sklearn.linear_model as lm\nm = lm.LogisticRegressionCV(solver='saga', l1_ratios=[1])\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e30": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nkw = dict(solver='saga')\nm = LogisticRegression(**kw, l1_ratio=0.5)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e31": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', l1_ratio=True)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e33": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegressionCV(solver='saga', penalty='l1', l1_ratios=[1])\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "e34": [
+   "from sklearn.linear_model import LogisticRegression, LogisticRegressionCV\nm = LogisticRegression(solver='saga', penalty='l1', l1_ratio=0.5)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "f01": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = FeatureAgglomeration(2, linkage='complete', connectivity=A)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f02": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = FeatureAgglomeration(linkage='average', connectivity=A)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f07": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = FeatureAgglomeration(linkage=lk, connectivity=A)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f09": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X, connectivity=A)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f10": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X, [[0, 1], [1, 0]])\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f12": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X, [[0, 1], [1, 0]], None, 'average')\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f17": [
+   "from sklearn.cluster import linkage_tree as lt\nch = lt(X, A)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f19": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X, [[0, 1], [1, 0]], linkage=lk)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f20": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = AgglomerativeClustering(2, linkage='complete', connectivity=[[0, 1], [1, 0]])\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f21": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nm = FeatureAgglomeration(linkage='complete', connectivity={0: 1})\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f23": [
+   "import sklearn.cluster\nch = sklearn.cluster.linkage_tree(X, connectivity=(A,))\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "f25": [
+   "from sklearn.cluster import FeatureAgglomeration, AgglomerativeClustering, linkage_tree\nch = linkage_tree(X, A, 2, 'complete')\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "p01": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=2, k=3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p03": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, 2, 3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p05": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(n, 2, 3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p06": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m, 3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p07": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=-1, k=3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p09": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=0, k=0))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p10": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, k=0))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p11": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, k=-2))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p13": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=0))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p14": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=0.5))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p15": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, None, 0))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p16": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, 0, None))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p18": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, size=True, m=1, k=2))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p19": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=2.5, k=3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p20": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=kk, k=kk))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p22": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(5, m=2, k=2))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p23": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(n=10, m=2, k=3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p24": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=2, k=-1))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p25": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, *args))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p27": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=3, k=3.0))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p29": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=3, k=kk))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "p30": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, k=1, m=1.5))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "d01": [
+   "from scipy.special import zeta\nr = zeta(2, [1, 2])\n",
+   "r2_15_hurwitz_zeta_accuracy"
+  ],
+  "d04": [
+   "from scipy.special import zeta\nr = zeta(2, q=(1.5, 2.5))\n",
+   "r2_15_hurwitz_zeta_accuracy"
+  ],
+  "d05": [
+   "from sklearn.cluster import KMeans\nm = KMeans(3).fit(X, None, [1, 2, 3])\n",
+   "r2_31_kmeans_weighted_more_clusters"
+  ],
+  "d07": [
+   "from sklearn.cluster import k_means\nr = k_means(X, 3, sample_weight={0: 1})\n",
+   "r2_31_kmeans_weighted_more_clusters"
+  ],
+  "d09": [
+   "from pdfminer.high_level import extract_text_to_fp\nextract_text_to_fp(i, o, laparams={})\n",
+   "patch:pdfminer-textboxes:to_fp"
+  ],
+  "g05": [
+   "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental=1)\n",
+   "r1_spatial_convexhull_incremental"
+  ],
+  "g06": [
+   "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental=2)\n",
+   "r1_spatial_convexhull_incremental"
+  ],
+  "g07": [
+   "from scipy.spatial import ConvexHull\nh = ConvexHull(p, incremental=inc)\n",
+   "r1_spatial_convexhull_incremental"
+  ],
+  "g08": [
+   "from scipy.spatial import ConvexHull\nh = ConvexHull(p, True)\n",
+   "r1_spatial_convexhull_incremental"
+  ],
+  "g11": [
+   "from scipy.linalg import eig_banded\nw = eig_banded(a, lower=0)\n",
+   "k_27_eig_banded_1x1"
+  ],
+  "g13": [
+   "from scipy.linalg import eig_banded\nw = eig_banded(a, lower=None)\n",
+   "k_27_eig_banded_1x1"
+  ],
+  "g14": [
+   "from scipy.signal import zoom_fft\nr = zoom_fft(x, fn, 1, endpoint=1)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "g16": [
+   "from scipy.signal import zoom_fft\nr = zoom_fft(x, fn, m=1, endpoint=ep)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "g17": [
+   "from scipy.cluster.hierarchy import linkage\nZ = linkage(y, 'single', 'euclidean', 1)\n",
+   "patch:scipy-olo:linkage"
+  ],
+  "g21": [
+   "import shapely\nr = shapely.buffer(g, 1, single_sided=1)\n",
+   "k_46_buffer_single_sided_closed"
+  ],
+  "g22": [
+   "from scipy.signal import zoom_fft\nr = zoom_fft(x, fn, endpoint=True)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "g23": [
+   "from scipy.signal import zoom_fft\nr = zoom_fft(x, fn, None, endpoint=True)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "g25": [
+   "from scipy.linalg import eig_banded\nw = eig_banded(a, lower=lw)\n",
+   "k_27_eig_banded_1x1"
+  ],
+  "h01": [
+   "from sympy.matrices import eye\nc = eye(3).charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "h02": [
+   "from sympy.matrices import diag\nc = diag(1, 2).charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "h03": [
+   "import sympy.matrices as M\nc = M.zeros(2).charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "h04": [
+   "from scipy.sparse.construct import diags\ny = diags(v) @ x\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "h06": [
+   "from scipy.sparse import diags\ny = diags(v, 0, None, 'dia') @ x\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "h08": [
+   "from scipy.sparse import diags\ny = diags(v, format=f) @ x\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "h09": [
+   "import scipy.sparse\ny = scipy.sparse.diags_array(v) @ x\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "h11": [
+   "from scipy.sparse import diags_array as da\ny = da(v, offsets=0, format='dia') @ x\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "h12": [
+   "import sympy\nr = sympy.eye(2) ** -1\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "h14": [
+   "import sympy\nr = sympy.eye(2).pow(-1)\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "h15": [
+   "from sympy.matrices import ones\nr = ones(2).pow(n)\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "h16": [
+   "from scipy.sparse.construct import diags\ny = diags(v).dot(x)\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "h17": [
+   "from scipy.sparse.construct import diags\ny = diags(v) * x\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "h19": [
+   "from sympy import diag, sqrt, I\nc = diag(sqrt(2) * I, 2).charpoly(x)\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "h20": [
+   "from sympy.matrices import Matrix\nc = Matrix(a).charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "h21": [
+   "import sympy\nM = sympy.zeros(2)\nr = M ** -2\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "h23": [
+   "from sympy import bool_map\nr = bool_map(a, b)\n",
+   "k_32_bool_map_wrong_mapping"
+  ],
+  "h24": [
+   "import sympy.logic.boolalg as B\nr = B.bool_map(a, b)\n",
+   "k_32_bool_map_wrong_mapping"
+  ],
+  "h26": [
+   "from sympy.matrices import SparseMatrix\nc = SparseMatrix(a).charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "h27": [
+   "from scipy.sparse.construct import diags\nD = diags(v)\ny = D + E\n",
+   "k_35_dia_add_mixed_dtype"
+  ],
+  "x01": [
+   "import shapely\nr = shapely.simplify(g, 1, 'yes')\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "x02": [
+   "from scipy.linalg import eig_banded\nw = eig_banded(a, lower='')\n",
+   "k_27_eig_banded_1x1"
+  ],
+  "x07": [
+   "from sklearn.linear_model import Ridge\nm = Ridge(solver='sag' if fast else 'auto')\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "x09": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(10, m=2, k=4.9))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "x10": [
+   "from sympy.utilities.iterables import partitions\nr = list(partitions(1e1, 2, 3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "x12": [
+   "import sklearn.linear_model as L\nm = L.LogisticRegression(solver='saga', l1_ratio=+0.5)\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "x14": [
+   "from sympy.utilities.iterables import partitions as P\nfor m in (1, 2):\n    r = list(P(10, m, 3))\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "x15": [
+   "from sklearn.cluster import FeatureAgglomeration as F\nm = F(2, linkage='average', connectivity=A, pooling_func=max)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ]
+ },
+ "levels": {
+  "c000_plain_k_03_median_overflow": [
+   [
+    "k_03_median_overflow",
+    "call"
+   ]
+  ],
+  "c001_plain_k_04_fmean_overflow": [
+   [
+    "k_04_fmean_overflow",
+    "call"
+   ]
+  ],
+  "c002_plain_k_05_correlation_tin": [
+   [
+    "k_05_correlation_tiny_inputs",
+    "call"
+   ]
+  ],
+  "c003_plain_k_07_urljoin_dot_seg": [
+   [
+    "k_07_urljoin_dot_segments",
+    "call"
+   ]
+  ],
+  "c004_plain_k_08_motzkin_index_s": [
+   [
+    "k_08_motzkin_index_shift",
+    "call"
+   ]
+  ],
+  "c005_plain_k_09_resultant_sign": [
+   [
+    "k_09_resultant_sign",
+    "call"
+   ]
+  ],
+  "c006_plain_k_12_hyperu_accuracy": [
+   [
+    "k_12_hyperu_accuracy",
+    "call"
+   ]
+  ],
+  "c007_plain_k_13_hyp2f1_eval_che": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "c008_plain_k_14_betaln_small_a_": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "c009_plain_k_15_burr_fisk_sf_un": [
+   [
+    "k_15_burr_fisk_sf_underflow",
+    "call"
+   ]
+  ],
+  "c010_plain_k_16_truncnorm_isf_s": [
+   [
+    "k_16_truncnorm_isf_small_q",
+    "call"
+   ]
+  ],
+  "c011_plain_k_17_f_betaprime_isf": [
+   [
+    "k_17_f_betaprime_isf_small_q",
+    "call"
+   ]
+  ],
+  "c012_plain_k_18_skewnorm_ppf_lo": [
+   [
+    "k_18_skewnorm_ppf_lower_tail",
+    "call"
+   ]
+  ],
+  "c013_plain_k_20_nonlinsolve_con": [
+   [
+    "k_20_nonlinsolve_constant_eq",
+    "call"
+   ]
+  ],
+  "c014_plain_k_21_nroots_multiple": [
+   [
+    "k_21_nroots_multiple_root",
+    "call"
+   ]
+  ],
+  "c015_plain_k_23_refine_pow_odd": [
+   [
+    "k_23_refine_pow_odd",
+    "call"
+   ]
+  ],
+  "c016_plain_k_26_bandwidth_nonsq": [
+   [
+    "k_26_bandwidth_nonsquare",
+    "call"
+   ]
+  ],
+  "c017_plain_k_29_sparse_inv_1x1": [
+   [
+    "k_29_sparse_inv_1x1",
+    "call"
+   ]
+  ],
+  "c018_plain_k_32_bool_map_wrong_": [
+   [
+    "k_32_bool_map_wrong_mapping",
+    "call"
+   ]
+  ],
+  "c019_plain_k_33_sopform_not_min": [
+   [
+    "k_33_sopform_not_minimal",
+    "call"
+   ]
+  ],
+  "c020_plain_k_34_to_anf_keeps_it": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "c021_plain_k_38_strings_replace": [
+   [
+    "k_38_strings_replace_truncates",
+    "call"
+   ]
+  ],
+  "c022_plain_k_39_timedelta_floor": [
+   [
+    "k_39_timedelta_floor_divide_negative",
+    "call"
+   ]
+  ],
+  "c023_plain_k_40_polydiv_leading": [
+   [
+    "k_40_polydiv_leading_zero",
+    "call"
+   ]
+  ],
+  "c024_plain_k_45_lfilter_empty_z": [
+   [
+    "k_45_lfilter_empty_zi",
+    "call"
+   ]
+  ],
+  "c025_plain_k_53_cut_tree_centro": [
+   [
+    "k_53_cut_tree_centroid_inversion",
+    "call"
+   ]
+  ],
+  "c026_plain_k_56_barnard_wald_ti": [
+   [
+    "k_56_barnard_wald_ties",
+    "call"
+   ]
+  ],
+  "c027_plain_k_60_rank_filter_1d_": [
+   [
+    "k_60_rank_filter_1d_footprint_holes",
+    "call"
+   ]
+  ],
+  "c028_plain_k_61_rank_filter_1d_": [
+   [
+    "k_61_rank_filter_1d_long_window",
+    "call"
+   ]
+  ],
+  "c029_plain_k_63_minmax_maxabs_f": [
+   [
+    "k_63_minmax_maxabs_float32_tiny",
+    "call"
+   ]
+  ],
+  "c030_plain_patch": [
+   [
+    "patch:pdfminer-textboxes",
+    "call"
+   ]
+  ],
+  "c031_plain_patch": [
+   [
+    "patch:scipy-olo",
+    "call"
+   ]
+  ],
+  "c032_plain_r1_cluster_is_isomor": [
+   [
+    "r1_cluster_is_isomorphic",
+    "call"
+   ]
+  ],
+  "c033_plain_r1_optimize_milp_sta": [
+   [
+    "r1_optimize_milp_status",
+    "call"
+   ]
+  ],
+  "c034_plain_r2_07_np_strings_par": [
+   [
+    "r2_07_np_strings_partition",
+    "call"
+   ]
+  ],
+  "c035_plain_r2_10_statistics_cor": [
+   [
+    "r2_10_statistics_correlation_overflow",
+    "call"
+   ]
+  ],
+  "c036_plain_r2_11_html_unescape_": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "c037_plain_r2_16_boltzmann_sf": [
+   [
+    "r2_16_boltzmann_sf",
+    "call"
+   ]
+  ],
+  "c038_plain_r2_17_triang_sf": [
+   [
+    "r2_17_triang_sf",
+    "call"
+   ]
+  ],
+  "c039_plain_r2_18_zipf_ppf_hang": [
+   [
+    "r2_18_zipf_ppf_hang",
+    "call"
+   ]
+  ],
+  "c040_plain_r2_19_rsolve_hang": [
+   [
+    "r2_19_rsolve_hang",
+    "call"
+   ]
+  ],
+  "c041_plain_r2_20_solveh_banded_": [
+   [
+    "r2_20_solveh_banded_n1",
+    "call"
+   ]
+  ],
+  "c042_plain_r2_24_np_strings_upp": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "c043_plain_r2_25_isclose_int64": [
+   [
+    "r2_25_isclose_int64",
+    "call"
+   ]
+  ],
+  "c044_plain_r2_27_lfilter_intege": [
+   [
+    "r2_27_lfilter_integer",
+    "call"
+   ]
+  ],
+  "c045_plain_r2_28_concave_hull_n": [
+   [
+    "r2_28_concave_hull_not_covering",
+    "call"
+   ]
+  ],
+  "c046_plain_r2_30_davies_bouldin": [
+   [
+    "r2_30_davies_bouldin_same_centroid",
+    "call"
+   ]
+  ],
+  "c047_plain_r2_34_hankel1_real_p": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "c048_plain_r2_35_geom_isf": [
+   [
+    "r2_35_geom_isf",
+    "call"
+   ]
+  ],
+  "c049_plain_r2_36_kappa3_ppf": [
+   [
+    "r2_36_kappa3_ppf",
+    "call"
+   ]
+  ],
+  "c050_plain_r2_38_polynomial_fro": [
+   [
+    "r2_38_polynomial_fromroots_empty",
+    "call"
+   ]
+  ],
+  "c051_plain_r2_40_polyder_high_o": [
+   [
+    "r2_40_polyder_high_order",
+    "call"
+   ]
+  ],
+  "c052_plain_r2_42_segmentize_zer": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "c053_plain_r2_43_normalize_drop": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "c054_plain_r2_44_pca_arpack_con": [
+   [
+    "r2_44_pca_arpack_constant:nearest_centroid",
+    "call"
+   ]
+  ],
+  "c200_fcluster_mm": [
+   [
+    "r1_cluster_fcluster_maxclust_monocrit",
+    "call"
+   ]
+  ],
+  "c202_kmeans2_default": [
+   [
+    "r1_cluster_kmeans2_crash",
+    "call"
+   ]
+  ],
+  "c204_laplacian_lo": [
+   [
+    "r1_csgraph_laplacian_function_form",
+    "call"
+   ]
+  ],
+  "c206_make_valid_structure": [
+   [
+    "r1_shapely_make_valid_structure",
+    "call"
+   ]
+  ],
+  "c208_simplify_default": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "c210_corr2d_same_pos": [
+   [
+    "r1_signal_correlate2d_same",
+    "call"
+   ]
+  ],
+  "c212_hull_inc": [
+   [
+    "r1_spatial_convexhull_incremental",
+    "call"
+   ]
+  ],
+  "c214_query_pairs_p1": [
+   [
+    "r1_spatial_query_pairs_eps",
+    "call"
+   ]
+  ],
+  "c217_bary_add_xi": [
+   [
+    "r2_00_barycentric_add_xi",
+    "call"
+   ]
+  ],
+  "c219_pca_default": [
+   [
+    "r2_01_pca_covariance_eigh",
+    "call"
+   ]
+  ],
+  "c221_laguerre_400": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "c223_limit_besselj": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "call"
+   ]
+  ],
+  "c225_inradius": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "c231_percent_fstring": [
+   [
+    "r2_12_format_percent_double_rounding",
+    "call"
+   ]
+  ],
+  "c233_partitions": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "c235_charpoly": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "c237_zeta_q": [
+   [
+    "r2_15_hurwitz_zeta_accuracy",
+    "call"
+   ]
+  ],
+  "c239_range_disjoint": [
+   [
+    "r2_21_sympy_range_disjoint",
+    "call"
+   ]
+  ],
+  "c241_dok_setitem": [
+   [
+    "r2_22_dok_setitem_repeat",
+    "maybe"
+   ]
+  ],
+  "c243_coo_setitem": [
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ]
+  ],
+  "c245_spline_deg0": [
+   [
+    "r2_29_spline_transformer_degree0",
+    "call"
+   ]
+  ],
+  "c247_kmeans_weight": [
+   [
+    "r2_31_kmeans_weighted_more_clusters",
+    "maybe"
+   ]
+  ],
+  "c249_agglo": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "c251_utf16_open": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "call"
+   ]
+  ],
+  "c253_lil_mul": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "c255_zoom_m1": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "call"
+   ]
+  ],
+  "c257_pca_arpack": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "c259_linkage_olo": [
+   [
+    "patch:scipy-olo:linkage",
+    "call"
+   ]
+  ],
+  "c261_to_fp": [
+   [
+    "patch:pdfminer-textboxes:to_fp",
+    "maybe"
+   ]
+  ],
+  "c263_punycode": [
+   [
+    "k_06_punycode_incremental",
+    "call"
+   ]
+  ],
+  "c265_matpow_neg": [
+   [
+    "k_10_matrix_pow_singular",
+    "maybe"
+   ]
+  ],
+  "c267_limit_pw_left": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "c269_limit_max_left": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "c271_eig_banded": [
+   [
+    "k_27_eig_banded_1x1",
+    "call"
+   ]
+  ],
+  "c273_satisfiable": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "c275_excenters": [
+   [
+    "k_30_triangle_excenters",
+    "call"
+   ]
+  ],
+  "c277_dia_add": [
+   [
+    "k_35_dia_add_mixed_dtype",
+    "maybe"
+   ]
+  ],
+  "c279_dok_div": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "c281_coo_matmul": [
+   [
+    "k_37_coo_vector_matmul_shape",
+    "maybe"
+   ]
+  ],
+  "c283_td_floordiv": [
+   [
+    "k_39_timedelta_floor_divide_negative",
+    "maybe"
+   ]
+  ],
+  "c285_rgi_cubic": [
+   [
+    "k_41_rgi_cubic_node_values",
+    "call"
+   ]
+  ],
+  "c287_interpn_cubic": [
+   [
+    "k_41_rgi_cubic_node_values",
+    "call"
+   ]
+  ],
+  "c289_lags_same": [
+   [
+    "k_43_correlation_lags_same",
+    "call"
+   ]
+  ],
+  "c291_savgol_10": [
+   [
+    "k_44_savgol_even_window",
+    "call"
+   ]
+  ],
+  "c293_buffer_ss": [
+   [
+    "k_46_buffer_single_sided_closed",
+    "call"
+   ]
+  ],
+  "c295_line_buffer_ss": [
+   [
+    "k_48_buffer_single_sided_exception",
+    "call"
+   ]
+  ],
+  "c297_r2_score": [
+   [
+    "k_49_r2_score_constant_float",
+    "call"
+   ]
+  ],
+  "c299_ridge_sag": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "maybe"
+   ]
+  ],
+  "c301_ridge_fn": [
+   [
+    "k_50_sag_saga_sample_weight:function",
+    "call"
+   ]
+  ],
+  "c303_lda_logproba": [
+   [
+    "k_52_lda_log_proba_binary",
+    "call"
+   ]
+  ],
+  "c305_erosion": [
+   [
+    "k_59_binary_erosion_iterations_origin",
+    "call"
+   ]
+  ],
+  "c305b_erosion_tuple": [
+   [
+    "k_59_binary_erosion_iterations_origin",
+    "maybe"
+   ]
+  ],
+  "c307_kbins": [
+   [
+    "k_62_kbins_tiny_range_zero_bins",
+    "call"
+   ]
+  ],
+  "c309_minmax_fit": [
+   [
+    "k_63_minmax_maxabs_float32_tiny",
+    "call"
+   ]
+  ],
+  "c311_quantile": [
+   [
+    "k_64_quantile_infinite_values_nan",
+    "call"
+   ]
+  ],
+  "c313_poly_resultant": [
+   [
+    "k_09_resultant_sign",
+    "call"
+   ]
+  ],
+  "c315_poly_nroots": [
+   [
+    "k_21_nroots_multiple_root",
+    "call"
+   ]
+  ],
+  "c317_logreg_saga": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "c319_nearest_centroid": [
+   [
+    "r2_44_pca_arpack_constant:nearest_centroid",
+    "call"
+   ]
+  ],
+  "c321_limit_series_path": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "call"
+   ]
+  ],
+  "m03_swapcase": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "m04_char_capitalize": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "m05_title": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "m06_hankel2": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "m07_boltzmann_logsf": [
+   [
+    "r2_16_boltzmann_sf",
+    "call"
+   ]
+  ],
+  "m08_triang_logsf": [
+   [
+    "r2_17_triang_sf",
+    "call"
+   ]
+  ],
+  "m09_zipf_isf": [
+   [
+    "r2_18_zipf_ppf_hang",
+    "call"
+   ]
+  ],
+  "m10_eval_chebyu": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "m11_eval_jacobi": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "m12_eval_gegenbauer": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "m13_beta": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "m14_linestring_segmentize": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "m15_polygon_normalize": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "m16_polygon_simplify": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "m18_limit_class_besselj": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "call"
+   ]
+  ],
+  "m19_limit_class_pw": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "m20_lil_multiply": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "m21_kernelpca_arpack": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "m22_zoomfft_class": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "call"
+   ]
+  ],
+  "m23_berkowitz": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "m24_logreg_penalty_positional": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "m29_lil_rmul": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "m30_lil_imul": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "e01": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e04": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e05": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "maybe"
+   ]
+  ],
+  "e06": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "maybe"
+   ]
+  ],
+  "e10": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e11": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e15": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "maybe"
+   ]
+  ],
+  "e16": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e18": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e19": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e22": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "maybe"
+   ]
+  ],
+  "e23": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e24": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e27": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "maybe"
+   ]
+  ],
+  "e28": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e29": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e30": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "maybe"
+   ]
+  ],
+  "e31": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e33": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "e34": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "f01": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "f02": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "f07": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "f09": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "f10": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "call"
+   ]
+  ],
+  "f12": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "call"
+   ]
+  ],
+  "f17": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "f19": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "f20": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "call"
+   ]
+  ],
+  "f21": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "call"
+   ]
+  ],
+  "f23": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "call"
+   ]
+  ],
+  "f25": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ],
+  "p01": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p03": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p05": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p06": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "maybe"
+   ]
+  ],
+  "p07": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p09": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p10": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p11": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p13": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p14": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p15": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p16": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p18": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p19": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p20": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "maybe"
+   ]
+  ],
+  "p22": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p23": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p24": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p25": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "maybe"
+   ]
+  ],
+  "p27": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "p29": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "maybe"
+   ]
+  ],
+  "p30": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "d01": [
+   [
+    "r2_15_hurwitz_zeta_accuracy",
+    "call"
+   ]
+  ],
+  "d04": [
+   [
+    "r2_15_hurwitz_zeta_accuracy",
+    "call"
+   ]
+  ],
+  "d05": [
+   [
+    "r2_31_kmeans_weighted_more_clusters",
+    "call"
+   ]
+  ],
+  "d07": [
+   [
+    "r2_31_kmeans_weighted_more_clusters",
+    "call"
+   ]
+  ],
+  "d09": [
+   [
+    "patch:pdfminer-textboxes:to_fp",
+    "call"
+   ]
+  ],
+  "g05": [
+   [
+    "r1_spatial_convexhull_incremental",
+    "call"
+   ]
+  ],
+  "g06": [
+   [
+    "r1_spatial_convexhull_incremental",
+    "call"
+   ]
+  ],
+  "g07": [
+   [
+    "r1_spatial_convexhull_incremental",
+    "maybe"
+   ]
+  ],
+  "g08": [
+   [
+    "r1_spatial_convexhull_incremental",
+    "call"
+   ]
+  ],
+  "g11": [
+   [
+    "k_27_eig_banded_1x1",
+    "call"
+   ]
+  ],
+  "g13": [
+   [
+    "k_27_eig_banded_1x1",
+    "call"
+   ]
+  ],
+  "g14": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "call"
+   ]
+  ],
+  "g16": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "maybe"
+   ]
+  ],
+  "g17": [
+   [
+    "patch:scipy-olo:linkage",
+    "call"
+   ]
+  ],
+  "g21": [
+   [
+    "k_46_buffer_single_sided_closed",
+    "call"
+   ]
+  ],
+  "g22": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "maybe"
+   ]
+  ],
+  "g23": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "maybe"
+   ]
+  ],
+  "g25": [
+   [
+    "k_27_eig_banded_1x1",
+    "maybe"
+   ]
+  ],
+  "h01": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "h02": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "h03": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "h08": [
+   [
+    "r2_06_dia_matmul_zero",
+    "maybe"
+   ]
+  ],
+  "h12": [
+   [
+    "k_10_matrix_pow_singular",
+    "maybe"
+   ]
+  ],
+  "h14": [
+   [
+    "k_10_matrix_pow_singular",
+    "maybe"
+   ]
+  ],
+  "h15": [
+   [
+    "k_10_matrix_pow_singular",
+    "maybe"
+   ]
+  ],
+  "h19": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "h20": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "h21": [
+   [
+    "k_10_matrix_pow_singular",
+    "maybe"
+   ]
+  ],
+  "h23": [
+   [
+    "k_32_bool_map_wrong_mapping",
+    "call"
+   ]
+  ],
+  "h24": [
+   [
+    "k_32_bool_map_wrong_mapping",
+    "call"
+   ]
+  ],
+  "h26": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "h27": [
+   [
+    "k_35_dia_add_mixed_dtype",
+    "maybe"
+   ]
+  ],
+  "x01": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "x02": [
+   [
+    "k_27_eig_banded_1x1",
+    "call"
+   ]
+  ],
+  "x07": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "maybe"
+   ]
+  ],
+  "x09": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "x10": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "x12": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "x14": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "maybe"
+   ]
+  ],
+  "x15": [
+   [
+    "r2_32_agglomerative_connectivity_complete",
+    "maybe"
+   ]
+  ]
+ },
+ "wish": [
+  "d10",
+  "e17",
+  "e31",
+  "e32",
+  "g26",
+  "x01",
+  "x02",
+  "x03",
+  "x11",
+  "x12"
+ ]
+}

@@ -1,0 +1,1151 @@
+{
+ "no": {
+  "pn01_while_true_rebind_break": "\nimport numpy as np\nwhile True:\n    np = mylib\n    break\nnp.polydiv(u, v)\n",
+  "pn02_match_wildcard_all_rebind": "\nimport numpy as np\nmatch k:\n    case 1:\n        np = lib_a\n    case _:\n        np = lib_b\nnp.polydiv(u, v)\n",
+  "pn03_both_arms_rebind": "\nfrom numpy import polydiv\nif a:\n    polydiv = mine\nelse:\n    polydiv = theirs\npolydiv(u, v)\n",
+  "pn04_try_both_paths_other_lib": "\nimport numpy as np\ntry:\n    import cupy as np\nexcept ImportError:\n    import mylib as np\nnp.polydiv(u, v)\n",
+  "pn05_function_locals_both_arms": "\nfrom html import unescape\ndef clean(s):\n    if fast:\n        from mylib import unescape\n    else:\n        from mylib2 import unescape\n    return unescape(s)\n",
+  "pn06_type_checking_annotation_only": "\nfrom typing import TYPE_CHECKING\nif TYPE_CHECKING:\n    from html import unescape\ndef f(conv: \"unescape\") -> str:\n    return conv(\"x\")\n",
+  "pn07_del_and_rebind_both_arms": "\nimport numpy as np\nif a:\n    del np\n    np = mylib\nelse:\n    np = mylib\nnp.polydiv(u, v)\n",
+  "pn08_return_in_one_arm_rebind_other": "\ndef g(u, v):\n    import numpy as np\n    if a:\n        return 0\n    else:\n        np = mylib\n    return np.polydiv(u, v)\n",
+  "pn09_except_rebinds_body_rebinds": "\nfrom html import unescape\ntry:\n    from fast import unescape\nexcept ImportError:\n    from slow import unescape\nunescape(s)\n",
+  "pn10_class_arms_other": "\nimport html\nclass C:\n    if a:\n        html = mine\n    else:\n        html = theirs\n    v = html.unescape(s)\n",
+  "pn11_loop_rebind_then_continue_only_path": "\nimport numpy as np\nfor x in xs:\n    np = mylib\n    np.polydiv(u, v)\n",
+  "pn12_comp_var_in_arm": "\nimport html\nif a:\n    out = [html.strip() for html in rows]\n",
+  "hn01_print": "import html\nprint(html.unescape)\n",
+  "hn02_assert_is": "import html\nself.assertIs(conv, html.unescape)\n",
+  "hn03_compare": "import html\nif conv is html.unescape:\n    pass\n",
+  "hn04_wraps": "import functools, html\n@functools.wraps(html.unescape)\ndef unescape2(s):\n    return s\n",
+  "hn05_signature": "import inspect\nimport numpy as np\nsig = inspect.signature(np.polydiv)\n",
+  "hn06_repr_id": "import numpy as np\nlog(repr(np.polyder), id(np.polyder))\n",
+  "hn07_mock_patch": "import html\nfrom unittest import mock\nwith mock.patch.object(html, 'unescape'):\n    pass\n",
+  "hn08_callable_check": "import html\nassert callable(html.unescape)\n",
+  "hn09_dict_key": "import html\nNAMES = {html.unescape: 'unescape'}\n",
+  "hn10_isinstance_getattr": "import html\nname = getattr(html.unescape, '__name__')\n",
+  "hn11_format_map_positional": "s = '{:.1%}'.format_map(values)\n",
+  "hn12_conditioned_rule_handed": "from scipy import signal\nout = list(map(signal.correlate2d, a, b))\n",
+  "n01_percentile_lower": "import numpy as np\nq = np.percentile(a, 90, method='lower')\n",
+  "n02_savgol_odd": "from scipy.signal import savgol_filter\ny2 = savgol_filter(y, 11, 3)\n",
+  "n03_matrix_pow_positive": "from sympy import Matrix\nM = Matrix([[1, 2], [3, 4]])\nM2 = M ** 2\nM3 = M.pow(3)\nM0 = M ** 0\n",
+  "n04_ridge_auto": "from sklearn.linear_model import Ridge\nm = Ridge(alpha=1.0, solver='auto').fit(X, y)\n",
+  "n05_limit_piecewise_default_dir": "from sympy import limit, Piecewise, Symbol\nx = Symbol('x')\nL = limit(Piecewise((1, x < 0), (2, True)), x, 0)\n",
+  "n06_erosion_default": "from scipy import ndimage\nm = ndimage.binary_erosion(img)\nd = ndimage.binary_dilation(img, iterations=1)\n",
+  "n07_eig_banded_lower_true": "from scipy.linalg import eig_banded\nw, v = eig_banded(ab, lower=True)\nw2 = eig_banded(ab, 1)\n",
+  "n08_kbins_uniform": "from sklearn.preprocessing import KBinsDiscretizer\nk = KBinsDiscretizer(n_bins=4, strategy='uniform')\n",
+  "n09_rgi_linear": "from scipy.interpolate import RegularGridInterpolator\nf = RegularGridInterpolator(pts, vals, 'linear')\n",
+  "n10_corr_lags_full": "from scipy import signal\nlags = signal.correlation_lags(n, m)\n",
+  "n11_satisfiable_dpll": "from sympy import satisfiable\nm = satisfiable(expr, algorithm='dpll')\n",
+  "n12_poly1d_div_scalar": "import numpy as np\np = np.poly1d([2, 4, 6])\nmonic = p / 2\n",
+  "n13_poly1d_rdiv_scalar": "import numpy as np\np = np.poly1d([1, 2])\nr = 1.0 / p\n",
+  "n14_open_utf16le": "f = open(path, encoding='utf-16-le')\ng = open(path, encoding='UTF-16BE')\n",
+  "n15_open_append_utf16": "with open(path, 'a', encoding='utf-16') as fh:\n    fh.write(text)\n",
+  "n16_format_map_positional": "s = '{:.1%}'.format_map(values)\n",
+  "n17_ascii_conversion": "s = f'{rate!a:.1%}'\nt = '{0!r:.1%}'.format(rate)\n",
+  "n18_buffer_not_single_sided": "import shapely\nb = shapely.buffer(line, 1.0, single_sided=False)\n",
+  "n19_simplify_no_topology": "import shapely\ns = shapely.simplify(g, 0.1, preserve_topology=False)\n",
+  "n20_quantile_inverted_cdf": "import numpy as np\nq = np.quantile(a, 0.5, method='inverted_cdf')\n",
+  "n21_zoom_fft_m10": "from scipy.signal import zoom_fft\nX = zoom_fft(x, [0, 1], 10, endpoint=True)\n",
+  "n22_query_pairs_p2": "from scipy.spatial import cKDTree\npairs = cKDTree(pts).query_pairs(0.5, p=2.0, eps=0.5)\n",
+  "n23_fcluster_maxclust": "from scipy.cluster.hierarchy import fcluster\nlab = fcluster(Z, 3, 'maxclust')\n",
+  "n24_partitions_k_only": "from sympy.utilities.iterables import partitions\nps = list(partitions(6, k=2))\n",
+  "n25_ridge_from_mylib": "from mylib.linear import Ridge\nm = Ridge(solver='sag')\n",
+  "n26_pow_matrix_rhs": "from sympy import Matrix\nM = Matrix([[1, 0], [0, 1]])\ny = 2 ** M\n",
+  "n27_kmeans_no_weight": "from sklearn.cluster import KMeans\nkm = KMeans(3).fit(X)\n",
+  "n28_agglo_ward": "from sklearn.cluster import AgglomerativeClustering\nm = AgglomerativeClustering(connectivity=C)\n",
+  "n29_spline_degree3": "from sklearn.preprocessing import SplineTransformer\ns = SplineTransformer(degree=3)\n",
+  "n30_laplacian_array": "from scipy.sparse import csgraph\nL = csgraph.laplacian(G, normed=True)\n",
+  "n31_convexhull_default": "from scipy.spatial import ConvexHull\nh = ConvexHull(pts)\n",
+  "n32_logreg_lbfgs": "from sklearn.linear_model import LogisticRegression\nm = LogisticRegression(solver='lbfgs')\n",
+  "n33_roots_laguerre_small": "from scipy.special import roots_laguerre\nx, w = roots_laguerre(50)\n",
+  "n34_zeta_one_arg": "from scipy.special import zeta\nz = zeta(2.0)\n",
+  "n35_pca_full": "from sklearn.decomposition import PCA\np = PCA(2, svd_solver='full')\n",
+  "n36_timedelta_true_div": "import numpy as np\nt = np.timedelta64(-5, 's')\nr = t / np.timedelta64(2, 's')\n",
+  "n37_limit_max_plus": "from sympy import limit, Max, Symbol\nx = Symbol('x')\nL = limit(Max(x, 0) / x, x, 0, '+')\n",
+  "n38_getincrementaldecoder_utf8": "import codecs\nd = codecs.getincrementaldecoder('utf-8')()\n",
+  "n39_r2_score_no_force": "from sklearn.metrics import r2_score\ns = r2_score(y, p, force_finite=False)\n",
+  "n40_kbins_param_shadow": "from sklearn.preprocessing import KBinsDiscretizer\ndef make(KBinsDiscretizer):\n    return KBinsDiscretizer(3)\n",
+  "n41_method_named_like_lib": "class P:\n    def polydiv(self, a, b):\n        return a\nP().polydiv(u, v)\n",
+  "n42_string_mentions": "doc = 'call np.polydiv(u, v) and html.unescape(s)'\n# np.polyder(p)\n",
+  "n43_percent_in_strftime_fstring": "s = f'{when:%d.%m.%Y %H:%M}'\n",
+  "n44_lil_mul_matrix": "from scipy.sparse import lil_array\nL = lil_array((3, 3))\nP = L @ L\n"
+ },
+ "yes": {
+  "p01_if_elif_else_same_import": [
+   "\nif a:\n    import numpy as np\nelif b:\n    import numpy as np\nelse:\n    import numpy as np\nq, r = np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p02_nested_if_same_import": [
+   "\nif a:\n    if b:\n        from numpy import polydiv\n    else:\n        from numpy import polydiv\nelse:\n    from numpy import polydiv\npolydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p03_if_none_else_import": [
+   "\nif no_numpy:\n    np = None\nelse:\n    import numpy as np\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p04_import_used_in_arm": [
+   "\nif use_numpy:\n    import numpy as np\n    q, r = np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p05_except_reraise": [
+   "\ntry:\n    import numpy as np\nexcept ImportError:\n    raise\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p06_except_raise_new": [
+   "\ntry:\n    from html import unescape\nexcept ImportError as e:\n    raise RuntimeError(\"html is missing\") from e\nprint(unescape(s))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p07_except_return_in_function": [
+   "\ndef remainder(u, v):\n    try:\n        import numpy as np\n    except ImportError:\n        return None\n    return np.polydiv(u, v)[1]\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p08_except_continue_in_loop": [
+   "\nfor s in rows:\n    try:\n        from html import unescape\n    except ImportError:\n        continue\n    out.append(unescape(s))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p09_while_true_break": [
+   "\nwhile True:\n    import numpy as np\n    break\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p10_for_else_raise": [
+   "\nfor name in (\"numpy\", \"cupy\"):\n    try:\n        import numpy as np\n        break\n    except ImportError:\n        continue\nelse:\n    raise ImportError(\"no array library\")\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p11_match_wildcard_same": [
+   "\nmatch backend:\n    case \"fast\":\n        import numpy as np\n    case _:\n        import numpy as np\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p12_match_no_wildcard": [
+   "\nmatch backend:\n    case \"fast\":\n        import numpy as np\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p13_with_block_import": [
+   "\nwith warnings.catch_warnings():\n    import numpy as np\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p14_def_in_arm_vs_import": [
+   "\nif pure:\n    def polydiv(u, v):\n        return (u, v)\nelse:\n    from numpy import polydiv\npolydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p15_type_checking_then_local_import": [
+   "\nfrom typing import TYPE_CHECKING\nif TYPE_CHECKING:\n    import numpy as np\ndef rem(u: \"np.ndarray\", v):\n    import numpy as np\n    return np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p16_version_both_arms_same": [
+   "\nimport sys\nif sys.version_info >= (3, 12):\n    from html import unescape\nelse:\n    from html import unescape\nunescape(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p17_version_old_arm_other": [
+   "\nimport sys\nif sys.version_info >= (3, 4):\n    from html import unescape\nelse:\n    from HTMLParser import HTMLParser\n    unescape = HTMLParser().unescape\nunescape(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p18_del_in_one_arm": [
+   "\nimport numpy as np\nif lite:\n    del np\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p19_augassign_one_arm": [
+   "\nfrom html import unescape\nif odd:\n    unescape += suffix\nunescape(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p20_two_lib_functions_two_arms": [
+   "\nif mode == \"div\":\n    from numpy import polydiv as op\nelse:\n    from numpy import polyder as op\nop(p, q)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p21_two_lib_functions_reversed": [
+   "\nif mode == \"der\":\n    from numpy import polyder as op\nelse:\n    from numpy import polydiv as op\nop(p, q)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p22_two_classes_coo_first": [
+   "\nfrom scipy.sparse import coo_array, dia_array\nif fmt == \"coo\":\n    A = coo_array((v, (i, j)), shape=(3, 3))\nelse:\n    A = dia_array((d, [0]), shape=(3, 3))\nA[0, 0] = 1\ny = A.dot(x)\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "p23_two_classes_dia_first": [
+   "\nfrom scipy.sparse import coo_array, dia_array\nif fmt == \"dia\":\n    A = dia_array((d, [0]), shape=(3, 3))\nelse:\n    A = coo_array((v, (i, j)), shape=(3, 3))\nA[0, 0] = 1\ny = A.dot(x)\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "p24_comprehension_in_arm": [
+   "\nimport html\nif clean:\n    titles = [html.unescape(t) for t in raw]\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p25_lambda_in_arm": [
+   "\nimport html\nif clean:\n    conv = lambda t: html.unescape(t)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p26_global_in_function_arms_import_first": [
+   "\ndef setup():\n    global np\n    if have:\n        import numpy as np\n    else:\n        np = None\nsetup()\ndef rem(u, v):\n    return np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p27_global_in_function_arms_none_first": [
+   "\nnp = None\ndef setup():\n    global np\n    if not have:\n        np = None\n    else:\n        import numpy as np\nsetup()\ndef rem(u, v):\n    return np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p28_nonlocal_arms": [
+   "\ndef outer(s):\n    from html import unescape\n    def pick():\n        nonlocal unescape\n        if fast:\n            unescape = str\n    pick()\n    return unescape(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p29_optional_from_two_libs": [
+   "\ntry:\n    from scipy.signal import correlate2d\nexcept ImportError:\n    from mylib.signal import correlate2d\nc = correlate2d(a, b, mode=\"same\")\n",
+   "r1_signal_correlate2d_same"
+  ],
+  "p30_has_flag": [
+   "\ntry:\n    import numpy as np\n    HAS_NUMPY = True\nexcept ImportError:\n    HAS_NUMPY = False\nif HAS_NUMPY:\n    q, r = np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p31_try_else_finally": [
+   "\ntry:\n    cfg = load()\nexcept OSError:\n    cfg = None\nelse:\n    import numpy as np\nfinally:\n    log(\"done\")\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p32_try_in_loop_none": [
+   "\nfor attempt in range(3):\n    try:\n        import numpy as np\n    except ImportError:\n        np = None\n    r = np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p33_reimport_same_in_arm": [
+   "\nimport numpy as np\nif again:\n    import numpy as np\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p34_rebind_other_in_arm": [
+   "\nimport numpy as np\nif gpu:\n    np = cupy_like\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p35_long_elif_same": [
+   "\nif k == 1:\n    import numpy as np\nelif k == 2:\n    import numpy as np\nelif k == 3:\n    import numpy as np\nelif k == 4:\n    import numpy as np\nelse:\n    import numpy as np\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p36_rebind_then_return": [
+   "\ndef rem(u, v):\n    import numpy as np\n    if bad:\n        np = None\n        return None\n    return np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p37_rebind_then_raise": [
+   "\nfrom html import unescape\nif broken:\n    unescape = None\n    raise SystemExit(2)\nunescape(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p38_none_then_guard_raise": [
+   "\ntry:\n    import numpy as np\nexcept ImportError:\n    np = None\nif np is None:\n    raise ImportError(\"numpy is required\")\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p39_while_rebind": [
+   "\nimport numpy as np\nwhile busy:\n    np = other\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p40_star_import_in_arm": [
+   "\nfrom html import unescape\nif compat:\n    from mycompat import *\nunescape(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p41_try_fast_else_html": [
+   "\ntry:\n    from fastunescape import unescape\nexcept ImportError:\n    from html import unescape\nunescape(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p42_try_finally_only": [
+   "\ntry:\n    import numpy as np\nfinally:\n    pass\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p43_class_body_arms": [
+   "\nclass Cleaner:\n    if strict:\n        from html import unescape\n    else:\n        unescape = None\n    title = unescape(raw)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p44_func_in_arm_uses_module_import": [
+   "\nimport numpy as np\nif need:\n    def rem(u, v):\n        return np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p45_builtin_format_shadowed_in_one_arm": [
+   "\nif fancy:\n    from mylib import format\ns = format(0.125, \".1%\")\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "p46_builtin_open_shadowed_in_try": [
+   "\ntry:\n    from atomicfiles import open\nexcept ImportError:\n    pass\ntext = open(path, encoding=\"utf-16\").read()\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "p47_nested_try_fallbacks": [
+   "\ntry:\n    import numpy as np\nexcept ImportError:\n    try:\n        import cupy as np\n    except ImportError:\n        np = None\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p48_same_class_both_arms": [
+   "\nfrom scipy.sparse import dia_array\nif small:\n    A = dia_array((d, [0]), shape=(3, 3))\nelse:\n    A = dia_array((d, [0, 1]), shape=(3, 3))\ny = A.dot(x)\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "p49_thirty_nested_ifs": [
+   "if c0:\n    if c1:\n        if c2:\n            if c3:\n                if c4:\n                    if c5:\n                        if c6:\n                            if c7:\n                                if c8:\n                                    if c9:\n                                        if c10:\n                                            if c11:\n                                                if c12:\n                                                    if c13:\n                                                        if c14:\n                                                            if c15:\n                                                                if c16:\n                                                                    if c17:\n                                                                        if c18:\n                                                                            if c19:\n                                                                                if c20:\n                                                                                    if c21:\n                                                                                        if c22:\n                                                                                            if c23:\n                                                                                                if c24:\n                                                                                                    if c25:\n                                                                                                        if c26:\n                                                                                                            if c27:\n                                                                                                                if c28:\n                                                                                                                    if c29:\n                                                                                                                        import numpy as np\n                                                                                                                        np.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p50_two_hundred_ifs": [
+   "import numpy as np\nif c0:\n    x0 = 0\nif c1:\n    x1 = 1\nif c2:\n    x2 = 2\nif c3:\n    x3 = 3\nif c4:\n    x4 = 4\nif c5:\n    x5 = 5\nif c6:\n    x6 = 6\nif c7:\n    x7 = 7\nif c8:\n    x8 = 8\nif c9:\n    x9 = 9\nif c10:\n    x10 = 10\nif c11:\n    x11 = 11\nif c12:\n    x12 = 12\nif c13:\n    x13 = 13\nif c14:\n    x14 = 14\nif c15:\n    x15 = 15\nif c16:\n    x16 = 16\nif c17:\n    x17 = 17\nif c18:\n    x18 = 18\nif c19:\n    x19 = 19\nif c20:\n    x20 = 20\nif c21:\n    x21 = 21\nif c22:\n    x22 = 22\nif c23:\n    x23 = 23\nif c24:\n    x24 = 24\nif c25:\n    x25 = 25\nif c26:\n    x26 = 26\nif c27:\n    x27 = 27\nif c28:\n    x28 = 28\nif c29:\n    x29 = 29\nif c30:\n    x30 = 30\nif c31:\n    x31 = 31\nif c32:\n    x32 = 32\nif c33:\n    x33 = 33\nif c34:\n    x34 = 34\nif c35:\n    x35 = 35\nif c36:\n    x36 = 36\nif c37:\n    x37 = 37\nif c38:\n    x38 = 38\nif c39:\n    x39 = 39\nif c40:\n    x40 = 40\nif c41:\n    x41 = 41\nif c42:\n    x42 = 42\nif c43:\n    x43 = 43\nif c44:\n    x44 = 44\nif c45:\n    x45 = 45\nif c46:\n    x46 = 46\nif c47:\n    x47 = 47\nif c48:\n    x48 = 48\nif c49:\n    x49 = 49\nif c50:\n    x50 = 50\nif c51:\n    x51 = 51\nif c52:\n    x52 = 52\nif c53:\n    x53 = 53\nif c54:\n    x54 = 54\nif c55:\n    x55 = 55\nif c56:\n    x56 = 56\nif c57:\n    x57 = 57\nif c58:\n    x58 = 58\nif c59:\n    x59 = 59\nif c60:\n    x60 = 60\nif c61:\n    x61 = 61\nif c62:\n    x62 = 62\nif c63:\n    x63 = 63\nif c64:\n    x64 = 64\nif c65:\n    x65 = 65\nif c66:\n    x66 = 66\nif c67:\n    x67 = 67\nif c68:\n    x68 = 68\nif c69:\n    x69 = 69\nif c70:\n    x70 = 70\nif c71:\n    x71 = 71\nif c72:\n    x72 = 72\nif c73:\n    x73 = 73\nif c74:\n    x74 = 74\nif c75:\n    x75 = 75\nif c76:\n    x76 = 76\nif c77:\n    x77 = 77\nif c78:\n    x78 = 78\nif c79:\n    x79 = 79\nif c80:\n    x80 = 80\nif c81:\n    x81 = 81\nif c82:\n    x82 = 82\nif c83:\n    x83 = 83\nif c84:\n    x84 = 84\nif c85:\n    x85 = 85\nif c86:\n    x86 = 86\nif c87:\n    x87 = 87\nif c88:\n    x88 = 88\nif c89:\n    x89 = 89\nif c90:\n    x90 = 90\nif c91:\n    x91 = 91\nif c92:\n    x92 = 92\nif c93:\n    x93 = 93\nif c94:\n    x94 = 94\nif c95:\n    x95 = 95\nif c96:\n    x96 = 96\nif c97:\n    x97 = 97\nif c98:\n    x98 = 98\nif c99:\n    x99 = 99\nif c100:\n    x100 = 100\nif c101:\n    x101 = 101\nif c102:\n    x102 = 102\nif c103:\n    x103 = 103\nif c104:\n    x104 = 104\nif c105:\n    x105 = 105\nif c106:\n    x106 = 106\nif c107:\n    x107 = 107\nif c108:\n    x108 = 108\nif c109:\n    x109 = 109\nif c110:\n    x110 = 110\nif c111:\n    x111 = 111\nif c112:\n    x112 = 112\nif c113:\n    x113 = 113\nif c114:\n    x114 = 114\nif c115:\n    x115 = 115\nif c116:\n    x116 = 116\nif c117:\n    x117 = 117\nif c118:\n    x118 = 118\nif c119:\n    x119 = 119\nif c120:\n    x120 = 120\nif c121:\n    x121 = 121\nif c122:\n    x122 = 122\nif c123:\n    x123 = 123\nif c124:\n    x124 = 124\nif c125:\n    x125 = 125\nif c126:\n    x126 = 126\nif c127:\n    x127 = 127\nif c128:\n    x128 = 128\nif c129:\n    x129 = 129\nif c130:\n    x130 = 130\nif c131:\n    x131 = 131\nif c132:\n    x132 = 132\nif c133:\n    x133 = 133\nif c134:\n    x134 = 134\nif c135:\n    x135 = 135\nif c136:\n    x136 = 136\nif c137:\n    x137 = 137\nif c138:\n    x138 = 138\nif c139:\n    x139 = 139\nif c140:\n    x140 = 140\nif c141:\n    x141 = 141\nif c142:\n    x142 = 142\nif c143:\n    x143 = 143\nif c144:\n    x144 = 144\nif c145:\n    x145 = 145\nif c146:\n    x146 = 146\nif c147:\n    x147 = 147\nif c148:\n    x148 = 148\nif c149:\n    x149 = 149\nif c150:\n    x150 = 150\nif c151:\n    x151 = 151\nif c152:\n    x152 = 152\nif c153:\n    x153 = 153\nif c154:\n    x154 = 154\nif c155:\n    x155 = 155\nif c156:\n    x156 = 156\nif c157:\n    x157 = 157\nif c158:\n    x158 = 158\nif c159:\n    x159 = 159\nif c160:\n    x160 = 160\nif c161:\n    x161 = 161\nif c162:\n    x162 = 162\nif c163:\n    x163 = 163\nif c164:\n    x164 = 164\nif c165:\n    x165 = 165\nif c166:\n    x166 = 166\nif c167:\n    x167 = 167\nif c168:\n    x168 = 168\nif c169:\n    x169 = 169\nif c170:\n    x170 = 170\nif c171:\n    x171 = 171\nif c172:\n    x172 = 172\nif c173:\n    x173 = 173\nif c174:\n    x174 = 174\nif c175:\n    x175 = 175\nif c176:\n    x176 = 176\nif c177:\n    x177 = 177\nif c178:\n    x178 = 178\nif c179:\n    x179 = 179\nif c180:\n    x180 = 180\nif c181:\n    x181 = 181\nif c182:\n    x182 = 182\nif c183:\n    x183 = 183\nif c184:\n    x184 = 184\nif c185:\n    x185 = 185\nif c186:\n    x186 = 186\nif c187:\n    x187 = 187\nif c188:\n    x188 = 188\nif c189:\n    x189 = 189\nif c190:\n    x190 = 190\nif c191:\n    x191 = 191\nif c192:\n    x192 = 192\nif c193:\n    x193 = 193\nif c194:\n    x194 = 194\nif c195:\n    x195 = 195\nif c196:\n    x196 = 196\nif c197:\n    x197 = 197\nif c198:\n    x198 = 198\nif c199:\n    x199 = 199\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p51_dead_if_zero": [
+   "\nimport numpy as np\nif 0:\n    np = None\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p52_match_all_cases_import_guard": [
+   "\nmatch sys.platform:\n    case \"win32\":\n        import numpy as np\n    case \"linux\":\n        import numpy as np\n    case other:\n        import numpy as np\nnp.polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "p53_except_in_handler_after_partial_body": [
+   "\ntry:\n    from html import unescape\n    import optional_extra\nexcept ImportError:\n    print(unescape(s))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "p54_loop_two_classes_tuple": [
+   "\nfrom scipy.sparse import coo_array\nfor A in (coo_array(m1), coo_array(m2)):\n    A[0, 0] = 1\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "h01_map": [
+   "import html\nout = list(map(html.unescape, rows))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h02_partial": [
+   "import functools, html\nconv = functools.partial(html.unescape)\nconv(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h03_key": [
+   "import html\nrows.sort(key=html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h04_default_argument": [
+   "import html\ndef clean(s, conv=html.unescape):\n    return conv(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h05_class_attribute_callback": [
+   "\nimport html\nclass Cleaner:\n    conv = html.unescape\n    def run(self, s):\n        return self.conv(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h06_dict_of_callbacks": [
+   "import html\nCONV = {'html': html.unescape}\nCONV['html'](s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h07_lru_cache_wrap": [
+   "import functools, html\nfast = functools.lru_cache(maxsize=None)(html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h08_polyder_handed": [
+   "import numpy as np\nds = list(map(np.polyder, ps))\n",
+   "r2_40_polyder_high_order"
+  ],
+  "h09_format_method_handed": [
+   "df.to_string(float_format='{:,.2%}'.format)\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "h10_weak_handed": [
+   "try:\n    from html import unescape\nexcept ImportError:\n    unescape = None\nlist(map(unescape, rows))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h11_style_format_template": [
+   "styler = df.style.format('{:.1%}')\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "y01_polynomial_alias_module": [
+   "from numpy import polynomial as P\nc = P.Polynomial.fromroots([])\n",
+   "r2_38_polynomial_fromroots_empty"
+  ],
+  "y02_chebyshev_submodule_class": [
+   "from numpy.polynomial.chebyshev import Chebyshev\nc = Chebyshev.fromroots(roots)\n",
+   "r2_38_polynomial_fromroots_empty"
+  ],
+  "y03_polynomial_submodule_class": [
+   "from numpy.polynomial.polynomial import Polynomial\np = Polynomial.fromroots(rs)\n",
+   "r2_38_polynomial_fromroots_empty"
+  ],
+  "y04_dia_matmul_alias_module": [
+   "import scipy.sparse as sps\nA = sps.dia_array((d, [0, 1]), shape=(4, 4))\ny = A @ x\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "y05_diags_array_builds_dia": [
+   "from scipy.sparse import diags_array\nA = diags_array([1, 2, 3])\ny = A @ x\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "y06_coo_transpose_matmul": [
+   "from scipy.sparse import coo_array\nA = coo_array(M)\nv = A.T @ x\n",
+   "k_37_coo_vector_matmul_shape"
+  ],
+  "y07_coo_copy_setitem": [
+   "from scipy.sparse import coo_array\nA = coo_array(M)\nB = A.copy()\nB[1, 2] = 5\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "y08_unescape_as": [
+   "from html import unescape as unesc\nname = unesc(row['name'])\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "y09_html_module_alias": [
+   "import html as h\ndef title(s):\n    return h.unescape(s).strip()\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "y10_fstring_width_percent": [
+   "print(f'{ratio:>8.2%}')\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "y11_format_thousands_percent": [
+   "label = '{:,.1%}'.format(share)\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "y12_builtin_format_plus": [
+   "s = format(change, '+.0%')\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "y13_indexed_field": [
+   "msg = '{0:.1%} of {1}'.format(r, n)\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "y14_nested_width_fstring": [
+   "s = f'{r:{w}.1%}'\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "y15_polyder_default": [
+   "import numpy as np\ndp = np.polyder(np.poly1d([3, 0, 1]))\n",
+   "r2_40_polyder_high_order"
+  ],
+  "y16_allclose": [
+   "import numpy as np\nassert np.allclose(a, b, rtol=0)\n",
+   "r2_25_isclose_int64"
+  ],
+  "y17_correlation_from": [
+   "from statistics import correlation\nr = correlation(xs, ys)\n",
+   "r2_10_statistics_correlation_overflow"
+  ],
+  "y18_linear_regression": [
+   "import statistics\nslope, icpt = statistics.linear_regression(x, y, proportional=True)\n",
+   "r2_10_statistics_correlation_overflow"
+  ],
+  "y19_incremental_utf_16": [
+   "import codecs\ndec = codecs.getincrementaldecoder('utf_16')()\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "y20_io_open_utf32": [
+   "import io\nwith io.open(p, encoding='utf-32') as fh:\n    t = fh.read()\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "y21_codecs_open_positional": [
+   "import codecs\nfh = codecs.open(p, 'r', 'utf-16')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "y22_open_positional_encoding": [
+   "fh = open(p, 'r', -1, 'utf-16')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "y23_kmeans2_default": [
+   "from scipy.cluster.vq import kmeans2\ncent, lab = kmeans2(X, 3)\n",
+   "r1_cluster_kmeans2_crash"
+  ],
+  "y24_fcluster_positional": [
+   "from scipy.cluster.hierarchy import fcluster\nl = fcluster(Z, 3, 'maxclust_monocrit', monocrit=mc)\n",
+   "r1_cluster_fcluster_maxclust_monocrit"
+  ],
+  "y25_is_isomorphic_module": [
+   "from scipy.cluster import hierarchy\nok = hierarchy.is_isomorphic(a, b)\n",
+   "r1_cluster_is_isomorphic"
+  ],
+  "y26_laplacian_lo": [
+   "from scipy.sparse import csgraph\nL = csgraph.laplacian(G, form='lo')\n",
+   "r1_csgraph_laplacian_function_form"
+  ],
+  "y27_milp": [
+   "from scipy.optimize import milp\nres = milp(c, constraints=cons, integrality=ints)\n",
+   "r1_optimize_milp_status"
+  ],
+  "y28_simplify_default": [
+   "import shapely\ns = shapely.simplify(g, 0.1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "y29_make_valid_structure": [
+   "from shapely import make_valid\nv = make_valid(g, method='structure')\n",
+   "r1_shapely_make_valid_structure"
+  ],
+  "y30_correlate2d_positional_same": [
+   "from scipy import signal\nc = signal.correlate2d(a, b, 'same')\n",
+   "r1_signal_correlate2d_same"
+  ],
+  "y31_convexhull_incremental": [
+   "from scipy.spatial import ConvexHull\nh = ConvexHull(pts, incremental=True)\n",
+   "r1_spatial_convexhull_incremental"
+  ],
+  "y32_kdtree_chain_positional": [
+   "from scipy.spatial import KDTree\npairs = KDTree(pts).query_pairs(0.5, 1.0, 0.2)\n",
+   "r1_spatial_query_pairs_eps"
+  ],
+  "y33_pca_default": [
+   "from sklearn.decomposition import PCA\nZ = PCA(n_components=2).fit_transform(X)\n",
+   "r2_01_pca_covariance_eigh"
+  ],
+  "y34_logreg_saga": [
+   "from sklearn.linear_model import LogisticRegression\nm = LogisticRegression(solver='saga', penalty='l1')\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "y35_roots_laguerre_400": [
+   "from scipy import special\nx, w = special.roots_laguerre(400)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "y36_limit_besselj": [
+   "from sympy import limit, besselj, Symbol\nx = Symbol('x')\nL = limit(besselj(1, x) / x, x, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "y37_triangle_inradius": [
+   "from sympy import Triangle, Point\nt = Triangle(Point(0, 0), Point(4, 0), Point(0, 3))\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "y38_char_rpartition": [
+   "import numpy as np\nparts = np.char.rpartition(arr, '.')\n",
+   "r2_07_np_strings_partition"
+  ],
+  "y39_hurwitz": [
+   "from scipy.special import zeta\nz = zeta(2.0, 1e-3)\n",
+   "r2_15_hurwitz_zeta_accuracy"
+  ],
+  "y40_boltzmann_sf": [
+   "from scipy import stats\np = stats.boltzmann.sf(k, 1.4, 19)\n",
+   "r2_16_boltzmann_sf"
+  ],
+  "y41_rsolve": [
+   "from sympy import rsolve, Function, Symbol\nn = Symbol('n')\nf = Function('f')\ns = rsolve(f(n + 1) - 2 * f(n), f(n))\n",
+   "r2_19_rsolve_hang"
+  ],
+  "y42_solveh_banded": [
+   "from scipy.linalg import solveh_banded\nx = solveh_banded(ab, b)\n",
+   "r2_20_solveh_banded_n1"
+  ],
+  "y43_range_disjoint": [
+   "from sympy import Range\nd = Range(0, 10, 2).is_disjoint(Range(1, 10, 2))\n",
+   "r2_21_sympy_range_disjoint"
+  ],
+  "y44_dok_setitem": [
+   "from scipy.sparse import dok_array\nM = dok_array((3, 3))\nM[0, 0] = 1\n",
+   "r2_22_dok_setitem_repeat"
+  ],
+  "y45_char_upper": [
+   "import numpy as np\nu = np.char.upper(names)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "y46_lfilter": [
+   "from scipy import signal\ny = signal.lfilter(b, a, x)\n",
+   "r2_27_lfilter_integer"
+  ],
+  "y47_concave_hull": [
+   "import shapely\nh = shapely.concave_hull(pts, ratio=0.3)\n",
+   "r2_28_concave_hull_not_covering"
+  ],
+  "y48_spline_degree0": [
+   "from sklearn.preprocessing import SplineTransformer\ns = SplineTransformer(n_knots=4, degree=0)\n",
+   "r2_29_spline_transformer_degree0"
+  ],
+  "y49_davies_bouldin": [
+   "from sklearn import metrics\ns = metrics.davies_bouldin_score(X, labels)\n",
+   "r2_30_davies_bouldin_same_centroid"
+  ],
+  "y50_kmeans_weighted_chain": [
+   "from sklearn.cluster import KMeans\nlab = KMeans(n_clusters=5).fit_predict(X, sample_weight=w)\n",
+   "r2_31_kmeans_weighted_more_clusters"
+  ],
+  "y51_agglo_average": [
+   "from sklearn.cluster import AgglomerativeClustering\nm = AgglomerativeClustering(4, linkage='average', connectivity=C)\n",
+   "r2_32_agglomerative_connectivity_complete"
+  ],
+  "y52_hankel1": [
+   "from scipy.special import hankel1\nh = hankel1(0, z)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "y53_lil_int8_mul": [
+   "import numpy as np\nfrom scipy.sparse import lil_array\nL = lil_array((3, 3), dtype=np.int8)\nL2 = L * 3\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "y54_segmentize": [
+   "import shapely\ns = shapely.segmentize(g, 1.0)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "y55_normalize": [
+   "from shapely import normalize\nn = normalize(g)\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "y56_median": [
+   "import statistics\nm = statistics.median(values)\n",
+   "k_03_median_overflow"
+  ],
+  "y57_urljoin": [
+   "from urllib.parse import urljoin\nu = urljoin(base, '../img/a.png')\n",
+   "k_07_urljoin_dot_segments"
+  ],
+  "y58_poly_resultant": [
+   "from sympy import Poly, Symbol\nx = Symbol('x')\nr = Poly(f, x).resultant(Poly(g, x))\n",
+   "k_09_resultant_sign"
+  ],
+  "y59_matrix_inverse_pow": [
+   "from sympy import Matrix\nM = Matrix(rows)\nMi = M ** -1\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "y60_matrix_pow_method_neg": [
+   "import sympy as sp\nM = sp.Matrix(rows)\nMi = M.pow(-2)\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "y61_hyperu": [
+   "from scipy import special\nu = special.hyperu(a, b, x)\n",
+   "k_12_hyperu_accuracy"
+  ],
+  "y62_truncnorm_isf": [
+   "from scipy.stats import truncnorm\nx = truncnorm.isf(1e-20, -1, 1)\n",
+   "k_16_truncnorm_isf_small_q"
+  ],
+  "y63_nroots": [
+   "from sympy import nroots\nr = nroots(p)\n",
+   "k_21_nroots_multiple_root"
+  ],
+  "y64_limit_piecewise_left": [
+   "from sympy import limit, Piecewise, Symbol\nx = Symbol('x')\nL = limit(Piecewise((1, x < 0), (2, True)), x, 0, dir='-')\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "y65_limit_max_left_positional": [
+   "from sympy import limit, Max, Symbol\nx = Symbol('x')\nL = limit(Max(x, 0) / x, x, 0, '-')\n",
+   "k_25_limit_max_left"
+  ],
+  "y66_eig_banded_lower_zero": [
+   "from scipy.linalg import eig_banded\nw = eig_banded(ab, lower=0)\n",
+   "k_27_eig_banded_1x1"
+  ],
+  "y67_sparse_inv": [
+   "from scipy.sparse.linalg import inv\nAi = inv(A)\n",
+   "k_29_sparse_inv_1x1"
+  ],
+  "y68_satisfiable_z3": [
+   "from sympy.logic.inference import satisfiable\nm = satisfiable(e, algorithm='z3')\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "y69_lil_div": [
+   "from scipy.sparse import lil_array\nL = lil_array(M)\nN = L / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "y70_strings_replace": [
+   "import numpy as np\nr = np.strings.replace(a, 'a', 'bbb')\n",
+   "k_38_strings_replace_truncates"
+  ],
+  "y71_timedelta_floordiv": [
+   "import numpy as np\nt = np.timedelta64(-5, 's')\nd = t // np.timedelta64(2, 's')\n",
+   "k_39_timedelta_floor_divide_negative"
+  ],
+  "y72_interpn_cubic_positional": [
+   "from scipy.interpolate import interpn\nv = interpn(points, values, xi, 'cubic')\n",
+   "k_41_rgi_cubic_node_values"
+  ],
+  "y73_corr_lags_same": [
+   "from scipy.signal import correlation_lags\nl = correlation_lags(n, m, 'same')\n",
+   "k_43_correlation_lags_same"
+  ],
+  "y74_savgol_even": [
+   "from scipy.signal import savgol_filter\nys = savgol_filter(y, 10, 3)\n",
+   "k_44_savgol_even_window"
+  ],
+  "y75_linestring_buffer_single": [
+   "from shapely import LineString\nb = LineString(coords).buffer(1.0, single_sided=True)\n",
+   "k_46_buffer_single_sided_closed"
+  ],
+  "y76_r2_score": [
+   "from sklearn.metrics import r2_score\ns = r2_score(y_true, y_pred)\n",
+   "k_49_r2_score_constant_float"
+  ],
+  "y77_ridge_sag": [
+   "from sklearn.linear_model import Ridge\nm = Ridge(alpha=1.0, solver='sag').fit(X, y, sample_weight=w)\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "y78_ridge_regression_saga": [
+   "from sklearn.linear_model import ridge_regression\nc = ridge_regression(X, y, 1.0, sample_weight=w, solver='saga')\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "y79_lda_log_proba": [
+   "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nlda = LinearDiscriminantAnalysis().fit(X, y)\nlp = lda.predict_log_proba(X)\n",
+   "k_52_lda_log_proba_binary"
+  ],
+  "y80_cut_tree_default": [
+   "from scipy.cluster.hierarchy import cut_tree\nC = cut_tree(Z)\n",
+   "k_53_cut_tree_centroid_inversion"
+  ],
+  "y81_barnard": [
+   "from scipy.stats import barnard_exact\nr = barnard_exact(table)\n",
+   "k_56_barnard_wald_ties"
+  ],
+  "y82_dilation_positional_iter": [
+   "from scipy import ndimage\nd = ndimage.binary_dilation(img, None, 3)\n",
+   "k_59_binary_erosion_iterations_origin"
+  ],
+  "y83_median_filter": [
+   "from scipy.ndimage import median_filter\nm = median_filter(x, size=5)\n",
+   "k_60_rank_filter_1d_footprint_holes"
+  ],
+  "y84_kbins_default": [
+   "from sklearn.preprocessing import KBinsDiscretizer\nk = KBinsDiscretizer(n_bins=3, encode='ordinal')\n",
+   "k_62_kbins_tiny_range_zero_bins"
+  ],
+  "y85_minmax_fit_transform": [
+   "from sklearn.preprocessing import MinMaxScaler\nX2 = MinMaxScaler().fit_transform(X32)\n",
+   "k_63_minmax_maxabs_float32_tiny"
+  ],
+  "y86_percentile": [
+   "import numpy as np\np95 = np.percentile(lat, 95)\n",
+   "k_64_quantile_infinite_values_nan"
+  ],
+  "y87_iterencode_punycode": [
+   "import codecs\nout = b''.join(codecs.iterencode(chunks, 'punycode'))\n",
+   "k_06_punycode_incremental"
+  ],
+  "y88_motzkin": [
+   "from sympy import motzkin\nm = motzkin(5)\n",
+   "k_08_motzkin_index_shift"
+  ],
+  "y89_nonlinsolve": [
+   "from sympy import nonlinsolve\ns = nonlinsolve([x - 1, 2], [x])\n",
+   "k_20_nonlinsolve_constant_eq"
+  ],
+  "y90_refine": [
+   "from sympy import refine, Q\nr = refine(x ** 2, Q.odd(x))\n",
+   "k_23_refine_pow_odd"
+  ],
+  "y91_min_frac": [
+   "from sympy import Min, frac\nm = Min(frac(x), 1)\n",
+   "k_24_minmax_frac"
+  ],
+  "y92_bandwidth": [
+   "from scipy.linalg import bandwidth\nlo, up = bandwidth(A)\n",
+   "k_26_bandwidth_nonsquare"
+  ],
+  "y93_excenters": [
+   "from sympy.geometry import Triangle\nt = Triangle(a, b, c)\ne = t.excenters\n",
+   "k_30_triangle_excenters"
+  ],
+  "y94_bool_map": [
+   "from sympy.logic.boolalg import bool_map\nm = bool_map(e1, e2)\n",
+   "k_32_bool_map_wrong_mapping"
+  ],
+  "y95_sopform": [
+   "from sympy import SOPform\ne = SOPform(vars_, minterms)\n",
+   "k_33_sopform_not_minimal"
+  ],
+  "y96_to_anf": [
+   "from sympy.logic.boolalg import to_anf\na = to_anf(e)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "y97_dia_add": [
+   "from scipy.sparse import dia_array\nA = dia_array((d, [0]), shape=(3, 3))\nB = A + other\n",
+   "k_35_dia_add_mixed_dtype"
+  ],
+  "y98_polydiv_k40": [
+   "from numpy import polydiv\nq, r = polydiv([0, 1, 2], [1, 1])\n",
+   "k_40_polydiv_leading_zero"
+  ],
+  "y99_betaln": [
+   "from scipy.special import betaln\nb = betaln(1e-5, 1e10)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "y100_skewnorm_ppf": [
+   "from scipy.stats import skewnorm\nx = skewnorm.ppf(1e-12, 5)\n",
+   "k_18_skewnorm_ppf_lower_tail"
+  ]
+ },
+ "levels": {
+  "p01_if_elif_else_same_import": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p02_nested_if_same_import": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p03_if_none_else_import": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p04_import_used_in_arm": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p05_except_reraise": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p06_except_raise_new": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "p07_except_return_in_function": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p08_except_continue_in_loop": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "p09_while_true_break": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p10_for_else_raise": [
+   [
+    "r2_08_polydiv_remainder",
+    "any"
+   ]
+  ],
+  "p11_match_wildcard_same": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p12_match_no_wildcard": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p13_with_block_import": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p14_def_in_arm_vs_import": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p15_type_checking_then_local_import": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p16_version_both_arms_same": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "p17_version_old_arm_other": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "p18_del_in_one_arm": [
+   [
+    "r2_08_polydiv_remainder",
+    "any"
+   ]
+  ],
+  "p19_augassign_one_arm": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "p20_two_lib_functions_two_arms": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ],
+   [
+    "r2_40_polyder_high_order",
+    "maybe"
+   ]
+  ],
+  "p21_two_lib_functions_reversed": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ],
+   [
+    "r2_40_polyder_high_order",
+    "maybe"
+   ]
+  ],
+  "p22_two_classes_coo_first": [
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ],
+   [
+    "r2_06_dia_matmul_zero",
+    "maybe"
+   ]
+  ],
+  "p23_two_classes_dia_first": [
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ],
+   [
+    "r2_06_dia_matmul_zero",
+    "maybe"
+   ]
+  ],
+  "p24_comprehension_in_arm": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "p25_lambda_in_arm": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "p26_global_in_function_arms_import_first": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p27_global_in_function_arms_none_first": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p28_nonlocal_arms": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "p29_optional_from_two_libs": [
+   [
+    "r1_signal_correlate2d_same",
+    "maybe"
+   ]
+  ],
+  "p30_has_flag": [
+   [
+    "r2_08_polydiv_remainder",
+    "any"
+   ]
+  ],
+  "p31_try_else_finally": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p32_try_in_loop_none": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p33_reimport_same_in_arm": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p34_rebind_other_in_arm": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p35_long_elif_same": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p36_rebind_then_return": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p37_rebind_then_raise": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "p38_none_then_guard_raise": [
+   [
+    "r2_08_polydiv_remainder",
+    "any"
+   ]
+  ],
+  "p39_while_rebind": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p40_star_import_in_arm": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "p41_try_fast_else_html": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "p42_try_finally_only": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p43_class_body_arms": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "p44_func_in_arm_uses_module_import": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p45_builtin_format_shadowed_in_one_arm": [
+   [
+    "r2_12_format_percent_double_rounding",
+    "maybe"
+   ]
+  ],
+  "p46_builtin_open_shadowed_in_try": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "maybe"
+   ]
+  ],
+  "p47_nested_try_fallbacks": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "p48_same_class_both_arms": [
+   [
+    "r2_06_dia_matmul_zero",
+    "call"
+   ]
+  ],
+  "p49_thirty_nested_ifs": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p50_two_hundred_ifs": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p51_dead_if_zero": [
+   [
+    "r2_08_polydiv_remainder",
+    "any"
+   ]
+  ],
+  "p52_match_all_cases_import_guard": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "p53_except_in_handler_after_partial_body": [
+   [
+    "r2_11_html_unescape_controls",
+    "any"
+   ]
+  ],
+  "p54_loop_two_classes_tuple": [
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ]
+  ],
+  "h01_map": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h02_partial": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h03_key": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h04_default_argument": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h05_class_attribute_callback": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h06_dict_of_callbacks": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h07_lru_cache_wrap": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h08_polyder_handed": [
+   [
+    "r2_40_polyder_high_order",
+    "maybe"
+   ]
+  ],
+  "h09_format_method_handed": [
+   [
+    "r2_12_format_percent_double_rounding",
+    "maybe"
+   ]
+  ],
+  "h10_weak_handed": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h11_style_format_template": [
+   [
+    "r2_12_format_percent_double_rounding",
+    "maybe"
+   ]
+  ]
+ },
+ "wish": {
+  "h04_default_argument": "wider than the docstring promises; keep as a known gap, not a failing test",
+  "h05_class_attribute_callback": "wider than the docstring promises; keep as a known gap, not a failing test",
+  "h06_dict_of_callbacks": "wider than the docstring promises; keep as a known gap, not a failing test",
+  "h11_style_format_template": "wider than the docstring promises; keep as a known gap, not a failing test",
+  "y05_diags_array_builds_dia": "wider than the docstring promises; keep as a known gap, not a failing test",
+  "p53_except_in_handler_after_partial_body": "wider than the docstring promises; keep as a known gap, not a failing test",
+  "p28_nonlocal_arms": "wider than the docstring promises; keep as a known gap, not a failing test"
+ }
+}

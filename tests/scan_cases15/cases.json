@@ -1,0 +1,1269 @@
+{
+ "no": {},
+ "yes": {
+  "D201_np_poly_fallback": [
+   "try:\n    from numpy.polynomial import Chebyshev\nexcept ImportError:\n    from numpy.polynomial.chebyshev import Chebyshev\nc = Chebyshev.fromroots([])\n",
+   "r2_38_polynomial_fromroots_empty"
+  ],
+  "D202_open_fallback": [
+   "try:\n    from io import open\nexcept ImportError:\n    open = open\nf = open(p, encoding='utf-16')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "D203_shapely_polygon_fallback": [
+   "try:\n    from shapely import Polygon\nexcept ImportError:\n    from shapely.geometry import Polygon\ng = Polygon(c)\ns = g.simplify(1.0)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "D204_ndimage_filters_fallback": [
+   "try:\n    from scipy.ndimage import median_filter\nexcept ImportError:\n    from scipy.ndimage.filters import median_filter\nr = median_filter(a, 5)\n",
+   "k_60_rank_filter_1d_footprint_holes"
+  ],
+  "D205_char_strings_upper": [
+   "try:\n    from numpy.strings import upper\nexcept ImportError:\n    from numpy.char import upper\nr = upper(a)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "D206_matlib_polydiv": [
+   "try:\n    from numpy import polydiv\nexcept ImportError:\n    from numpy.matlib import polydiv\nq, r = polydiv(u, v)\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "D207_sympy_refine": [
+   "try:\n    from sympy import refine\nexcept ImportError:\n    from sympy.assumptions import refine\nr = refine(e)\n",
+   "k_23_refine_pow_odd"
+  ],
+  "D208_signaltools_lfilter": [
+   "try:\n    from scipy.signal import lfilter\nexcept ImportError:\n    from scipy.signal.signaltools import lfilter\ny = lfilter(b, a, x)\n",
+   "r2_27_lfilter_integer"
+  ],
+  "D209_isclose_numeric": [
+   "try:\n    from numpy import isclose\nexcept ImportError:\n    from numpy.core.numeric import isclose\nr = isclose(a, b)\n",
+   "r2_25_isclose_int64"
+  ],
+  "D210_solveh_banded": [
+   "try:\n    from scipy.linalg import solveh_banded\nexcept ImportError:\n    from scipy.linalg.basic import solveh_banded\nx = solveh_banded(ab, b)\n",
+   "r2_20_solveh_banded_n1"
+  ],
+  "D211_dia_class_paths": [
+   "import numpy as np\ntry:\n    from scipy.sparse import dia_matrix\nexcept ImportError:\n    from scipy.sparse.dia import dia_matrix\nZ = dia_matrix(np.zeros((2, 2)))\nr = Z @ W\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "D212_lil_class_paths_div": [
+   "try:\n    from scipy.sparse import lil_array\nexcept ImportError:\n    from scipy.sparse.lil import lil_array\nA = lil_array(D)\nB = A / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D213_triangle_paths": [
+   "try:\n    from sympy import Triangle\nexcept ImportError:\n    from sympy.geometry.polygon import Triangle\nt = Triangle(p, q, r)\nr0 = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D214_barycentric_paths": [
+   "try:\n    from scipy.interpolate import BarycentricInterpolator as B\nexcept ImportError:\n    from scipy.interpolate.polyint import BarycentricInterpolator as B\nb = B(x, y)\nb.add_xi(x2, y2)\n",
+   "r2_00_barycentric_add_xi"
+  ],
+  "D215_geom_distributions": [
+   "try:\n    from scipy.stats import geom\nexcept ImportError:\n    from scipy.stats.distributions import geom\nk = geom.isf(q, p)\n",
+   "r2_35_geom_isf"
+  ],
+  "D216_poly1d_matlib_div": [
+   "try:\n    from numpy import poly1d\nexcept ImportError:\n    from numpy.matlib import poly1d\np = poly1d(u)\nr = p / q\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "D217_two_paths_plus_other": [
+   "try:\n    from numpy.polynomial import Chebyshev\nexcept ImportError:\n    try:\n        from numpy.polynomial.chebyshev import Chebyshev\n    except ImportError:\n        Chebyshev = None\nc = Chebyshev.fromroots([])\n",
+   "r2_38_polynomial_fromroots_empty"
+  ],
+  "D218_two_objects_same_last_name": [
+   "try:\n    from numpy.strings import partition\nexcept ImportError:\n    from numpy.char import partition\nr = partition(a, 'bc')\n",
+   "r2_07_np_strings_partition"
+  ],
+  "D219_two_objects_one_faulty": [
+   "try:\n    from statistics import median\nexcept ImportError:\n    from numpy import median\nr = median(xs)\n",
+   "k_03_median_overflow"
+  ],
+  "D220_classmethod_both_paths": [
+   "from numpy.polynomial.legendre import Legendre\nc = Legendre.fromroots([])\n",
+   "r2_38_polynomial_fromroots_empty"
+  ],
+  "D221_char_strings_title_if": [
+   "if new:\n    from numpy.strings import title\nelse:\n    from numpy.char import title\nr = title(a)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "D222_open_builtins_io_if": [
+   "import io\nif py2:\n    op = io.open\nelse:\n    op = open\nf = op(p, 'r', encoding='utf-16')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "D301_newaxis_list_set": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[np.newaxis, [0, 1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D302_none_list_set": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[None, [0, 1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D303_name_list_set": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[k, [0, 1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D304_call_entry_set": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[f(), [0, 1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D305_nested_subscript_set": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[idx[0], idx[1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D306_ellipsis_list_no_none": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[..., [0, 1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D307_starred_set": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[*k, [0, 1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D308_all_literal_no_none": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[0, [0, 1], 2] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D309_none_read": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ny = A[None, [0, 1]]\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D310_newaxis_read": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ny = A[np.newaxis, [0, 1]]\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D311_slice_list_read_no_none": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ny = A[:, [0, 1]]\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D312_aug_name_none": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[None, [0, 1]] += 1\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D313_aug_four": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[:, [0, 1, 2], :, 1] *= 2\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "D314_aug_div_four_ellipsis": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[..., [0, 1, 2], :, 1] /= 2\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "D315_aug_attr": [
+   "import scipy.sparse as sp\nclass C:\n    pass\nc = C()\nA = sp.coo_array(D)\nc.A = A\nc.A[None, [0, 1]] += 1\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D316_aug_nested_target": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nB = [A]\nB[0][None, [0, 1]] += 1\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D317_aug_two_entries_no_none": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[0, [1, 1]] += 1\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D318_aug_name_key": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[k] += 1\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D319_tuple_name_key_read": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nk = (None, [0, 1])\ny = A[k]\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D320_unary_entry": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[-1, [0, 1]] = 7\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D321_binop_entry": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[i + 1, [0, 1]] = 7\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D322_dok_aug": [
+   "import scipy.sparse as sp\nA = sp.dok_array(D)\nA[[0, 0], [1, 1]] += 0\n",
+   "r2_22_dok_setitem_repeat"
+  ],
+  "D323_csr_none": [
+   "import scipy.sparse as sp\nA = sp.csr_array(D)\nA[None, [0, 1]] = 7\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D324_coo_matrix_none": [
+   "import scipy.sparse as sp\nA = sp.coo_matrix(D)\nA[None, [0, 1]] = 7\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D325_del_none": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ndel A[None, [0, 1]]\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "D400_lil_div_2": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D401_lil_div_2_0": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / 2.0\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D402_lil_div_1j": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / 1j\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D403_lil_div_True": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / True\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D404_lil_div_-3": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / -3\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D405_lil_div_n": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / n\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D406_lil_div_int_n": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / int(n)\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D407_lil_div_np_int64_2": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / np.int64(2)\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D410_left_side": [
+   "import scipy.sparse as sp\nA = sp.lil_array(D)\nB = 2 / A\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D411_idiv": [
+   "import scipy.sparse as sp\nA = sp.lil_array(D)\nA /= 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D412_idiv_float": [
+   "import scipy.sparse as sp\nA = sp.lil_array(D)\nA /= 2.0\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D413_dok_matrix_div": [
+   "import scipy.sparse as sp\nA = sp.dok_matrix(D)\nB = A / 4\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D414_lil_matrix_div_neg_float": [
+   "import scipy.sparse as sp\nA = sp.lil_matrix(D)\nB = A / -2.5\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D415_dok_div_dok": [
+   "import scipy.sparse as sp\nA = sp.dok_array(D)\nB = A / A\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D416_lil_floordiv": [
+   "import scipy.sparse as sp\nA = sp.lil_array(D)\nB = A // 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D417_lil_div_paren_int": [
+   "import scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / (2)\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "D418_lil_div_plus2": [
+   "import scipy.sparse as sp\nA = sp.lil_array(D)\nB = A / +2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E01_milp_in_function": [
+   "from scipy.optimize import milp\ndef solve(c, cons):\n    return milp(c, constraints=cons, integrality=[1, 1])\n",
+   "r1_optimize_milp_status"
+  ],
+  "E02_milp_no_integrality_fn": [
+   "from scipy.optimize import milp\ndef solve(c, cons):\n    return milp(c, constraints=cons)\n",
+   "r1_optimize_milp_status"
+  ],
+  "E03_milp_integrality_var": [
+   "from scipy.optimize import milp\ndef solve(c, cons, integ):\n    return milp(c, constraints=cons, integrality=integ)\n",
+   "r1_optimize_milp_status"
+  ],
+  "E04_milp_integrality_none": [
+   "from scipy.optimize import milp\nr = milp(c, integrality=None)\n",
+   "r1_optimize_milp_status"
+  ],
+  "E05_milp_kwargs": [
+   "from scipy.optimize import milp\nr = milp(c, **opts)\n",
+   "r1_optimize_milp_status"
+  ],
+  "E06_milp_args_only": [
+   "from scipy.optimize import milp\nr = milp(c, *rest)\n",
+   "r1_optimize_milp_status"
+  ],
+  "E07_milp_partial": [
+   "import functools\nfrom scipy.optimize import milp\ns = functools.partial(milp, integrality=[1])\n",
+   "r1_optimize_milp_status"
+  ],
+  "E08_milp_partial_no_int": [
+   "import functools\nfrom scipy.optimize import milp\ns = functools.partial(milp, bounds=b)\n",
+   "r1_optimize_milp_status"
+  ],
+  "E09_milp_map": [
+   "from scipy.optimize import milp\nrs = list(map(milp, cs))\n",
+   "r1_optimize_milp_status"
+  ],
+  "E10_milp_try_fallback": [
+   "try:\n    from scipy.optimize import milp\nexcept ImportError:\n    milp = None\nr = milp(c, integrality=[1])\n",
+   "r1_optimize_milp_status"
+  ],
+  "E11_milp_module_attr": [
+   "import scipy.optimize as so\nr = so.milp(c, integrality=np.ones(3))\n",
+   "r1_optimize_milp_status"
+  ],
+  "E12_milp_in_class": [
+   "from scipy.optimize import milp\nclass S:\n    def run(self, c):\n        return milp(c, integrality=[1, 0])\n",
+   "r1_optimize_milp_status"
+  ],
+  "E13_lil_div_in_loop": [
+   "import scipy.sparse as sp\nfor d in ds:\n    A = sp.lil_array(d)\n    B = A / 3\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E14_lil_div_comprehension": [
+   "import scipy.sparse as sp\nBs = [sp.lil_array(d) / 2.0 for d in ds]\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E15_lil_div_comprehension_int": [
+   "import scipy.sparse as sp\nBs = [sp.lil_array(d) / 2 for d in ds]\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E16_lil_factory_fn": [
+   "import scipy.sparse as sp\ndef make(d):\n    return sp.lil_array(d)\nA = make(D)\nB = A / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E17_lil_tolil": [
+   "import scipy.sparse as sp\nA = sp.csr_array(D).tolil()\nB = A / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E18_lil_with_block": [
+   "import scipy.sparse as sp\nwith ctx():\n    A = sp.lil_array(D)\nB = A / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E19_lil_try_except": [
+   "import scipy.sparse as sp\ntry:\n    A = sp.lil_array(D)\nexcept ValueError:\n    A = sp.csr_array(D)\nB = A / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E20_lil_if_arms_float": [
+   "import scipy.sparse as sp\nif f:\n    A = sp.lil_array(D)\nelse:\n    A = sp.dok_array(D)\nB = A / 2.0\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E21_dok_T": [
+   "import scipy.sparse as sp\nA = sp.dok_array(D)\nB = A.T / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E22_dok_copy": [
+   "import scipy.sparse as sp\nA = sp.dok_array(D)\nB = A.copy() / 5\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E23_dok_repeat_fn": [
+   "import scipy.sparse as sp\ndef f(D):\n    A = sp.dok_array(D)\n    A[[0, 0], [1, 1]] = 0\n    return A\n",
+   "r2_22_dok_setitem_repeat"
+  ],
+  "E24_dok_repeat_param_obj": [
+   "import scipy.sparse as sp\ndef f(A):\n    A[[0, 0], [1, 1]] = 0\n",
+   "r2_22_dok_setitem_repeat"
+  ],
+  "E25_coo_in_class_method": [
+   "import scipy.sparse as sp\nclass M:\n    def go(self, D):\n        A = sp.coo_array(D)\n        A[None, [0, 1]] = 1\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "E26_coo_self_attr": [
+   "import scipy.sparse as sp\nclass M:\n    def __init__(self, D):\n        self.A = sp.coo_array(D)\n    def go(self):\n        self.A[None, [0, 1]] = 1\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "E27_coo_loop_aug": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nfor i in range(3):\n    A[:, [0, 1, 2], :, i] += 1\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "E28_coo_comprehension_read": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nys = [A[None, [0, j]] for j in range(3)]\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "E29_coo_lambda_read": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ng = lambda k: A[k]\n",
+   "r2_46_coo_getitem_layout"
+  ],
+  "E30_coo_after_return": [
+   "import scipy.sparse as sp\ndef f(D):\n    A = sp.coo_array(D)\n    return A\n    A[None, [0, 1]] = 1\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "E31_coo_with_suppress": [
+   "import contextlib\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nwith contextlib.suppress(ValueError):\n    y = A[None, [0, 1]]\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "E32_coo_try_finally": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ntry:\n    A[None, [0, 1]] = 1\nfinally:\n    done = True\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "E33_coo_while": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nwhile cond():\n    A[:, [0, 1], :, 0] = 1\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "E34_coo_match": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nmatch mode:\n    case 'a':\n        A[None, [0, 1]] = 1\n    case _:\n        pass\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "E35_coo_tocoo": [
+   "import scipy.sparse as sp\nA = sp.csr_array(D).tocoo()\nA[None, [0, 1]] = 1\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "E36_nc_in_function": [
+   "from sklearn.neighbors import NearestCentroid\ndef fit(X, y):\n    return NearestCentroid().fit(X, y)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E37_nc_pipeline": [
+   "from sklearn.pipeline import make_pipeline\nfrom sklearn.neighbors import NearestCentroid\np = make_pipeline(NearestCentroid())\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E38_nc_try_fallback": [
+   "try:\n    from sklearn.neighbors import NearestCentroid\nexcept ImportError:\n    NearestCentroid = None\nm = NearestCentroid()\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E39_nc_class_attr": [
+   "from sklearn.neighbors import NearestCentroid\nclass K:\n    model = NearestCentroid\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E40_milp_nested_def": [
+   "def outer():\n    from scipy.optimize import milp\n    def inner(c):\n        return milp(c, integrality=[1])\n    return inner\n",
+   "r1_optimize_milp_status"
+  ],
+  "E41_milp_global_shadow_fn": [
+   "from scipy.optimize import milp\ndef f(milp):\n    return milp(c, integrality=[1])\n",
+   "r1_optimize_milp_status"
+  ],
+  "E42_milp_loop_import": [
+   "for m in mods:\n    from scipy.optimize import milp\n    r = milp(c, integrality=[1])\n",
+   "r1_optimize_milp_status"
+  ],
+  "E43_milp_executor": [
+   "from scipy.optimize import milp\nfut = pool.submit(milp, c, integrality=[1])\n",
+   "r1_optimize_milp_status"
+  ],
+  "E44_milp_executor_no_int": [
+   "from scipy.optimize import milp\nfut = pool.submit(milp, c)\n",
+   "r1_optimize_milp_status"
+  ],
+  "E45_open_core_alias": [
+   "from numpy.core.defchararray import partition\nr = partition(a, 'bc')\n",
+   "r2_07_np_strings_partition"
+  ],
+  "E46_lil_div_walrus": [
+   "import scipy.sparse as sp\nif (A := sp.lil_array(D)) is not None:\n    B = A / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E47_lil_div_after_rebind_float": [
+   "import scipy.sparse as sp\nA = sp.lil_array(D)\nA = A.astype(float)\nB = A / 2\n",
+   "k_36_lil_dok_true_division"
+  ],
+  "E48_underscore_path": [
+   "from sklearn.metrics._regression import r2_score\ns = r2_score(y, p)\n",
+   "k_49_r2_score_constant_float"
+  ],
+  "E49_dok_repeat_float0": [
+   "import scipy.sparse as sp\nA = sp.dok_array(D)\nA[[0, 0], [1, 1]] = 0.0\n",
+   "r2_22_dok_setitem_repeat"
+  ],
+  "E50_coo_getitem_three_entries": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ny = A[:, [0, 2], 1]\n",
+   "r2_46_coo_getitem_layout"
+  ],
+  "W01_lil_mul_float_literal": [
+   "import scipy.sparse as sp\nA = sp.lil_array(D)\nB = A * 2.5\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "W02_coo_dup_scalar_literal": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[[0, 0], [1, 1]] = 7\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "W03_milp_integrality_zero": [
+   "from scipy.optimize import milp\nr = milp(c, integrality=0)\n",
+   "r1_optimize_milp_status"
+  ],
+  "W04_dia_matmul_dense": [
+   "import numpy as np\nimport scipy.sparse as sp\nZ = sp.dia_array(np.zeros((2, 2)))\nr = Z @ np.ones(2)\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "W05_valid_entails": [
+   "from sympy.logic.inference import valid\nr = valid(e)\n",
+   "k_31_satisfiable_ite_dpll2"
+  ]
+ },
+ "levels": {
+  "D201_np_poly_fallback": [
+   [
+    "r2_38_polynomial_fromroots_empty",
+    "call"
+   ]
+  ],
+  "D202_open_fallback": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "call"
+   ]
+  ],
+  "D203_shapely_polygon_fallback": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "D204_ndimage_filters_fallback": [
+   [
+    "k_60_rank_filter_1d_footprint_holes",
+    "call"
+   ]
+  ],
+  "D205_char_strings_upper": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "D206_matlib_polydiv": [
+   [
+    "r2_08_polydiv_remainder",
+    "call"
+   ]
+  ],
+  "D207_sympy_refine": [
+   [
+    "k_23_refine_pow_odd",
+    "call"
+   ]
+  ],
+  "D208_signaltools_lfilter": [
+   [
+    "r2_27_lfilter_integer",
+    "call"
+   ]
+  ],
+  "D209_isclose_numeric": [
+   [
+    "r2_25_isclose_int64",
+    "call"
+   ]
+  ],
+  "D210_solveh_banded": [
+   [
+    "r2_20_solveh_banded_n1",
+    "call"
+   ]
+  ],
+  "D211_dia_class_paths": [
+   [
+    "r2_06_dia_matmul_zero",
+    "maybe"
+   ]
+  ],
+  "D212_lil_class_paths_div": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D213_triangle_paths": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "D214_barycentric_paths": [
+   [
+    "r2_00_barycentric_add_xi",
+    "call"
+   ]
+  ],
+  "D215_geom_distributions": [
+   [
+    "r2_35_geom_isf",
+    "call"
+   ]
+  ],
+  "D216_poly1d_matlib_div": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "D217_two_paths_plus_other": [
+   [
+    "r2_38_polynomial_fromroots_empty",
+    "maybe"
+   ]
+  ],
+  "D218_two_objects_same_last_name": [
+   [
+    "r2_07_np_strings_partition",
+    "maybe"
+   ]
+  ],
+  "D219_two_objects_one_faulty": [
+   [
+    "k_03_median_overflow",
+    "maybe"
+   ]
+  ],
+  "D220_classmethod_both_paths": [
+   [
+    "r2_38_polynomial_fromroots_empty",
+    "call"
+   ]
+  ],
+  "D221_char_strings_title_if": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "D222_open_builtins_io_if": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "call"
+   ]
+  ],
+  "D301_newaxis_list_set": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "D302_none_list_set": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "D303_name_list_set": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "D304_call_entry_set": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "D305_nested_subscript_set": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ]
+  ],
+  "D306_ellipsis_list_no_none": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ],
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ]
+  ],
+  "D307_starred_set": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ]
+  ],
+  "D308_all_literal_no_none": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ],
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ]
+  ],
+  "D309_none_read": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "D310_newaxis_read": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "D311_slice_list_read_no_none": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ],
+   [
+    "r2_46_coo_getitem_layout",
+    "none"
+   ]
+  ],
+  "D312_aug_name_none": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ],
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ]
+  ],
+  "D313_aug_four": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ],
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ],
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ]
+  ],
+  "D314_aug_div_four_ellipsis": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ],
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "D315_aug_attr": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "D316_aug_nested_target": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "D317_aug_two_entries_no_none": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ],
+   [
+    "r2_46_coo_getitem_layout",
+    "none"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ],
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ]
+  ],
+  "D318_aug_name_key": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ],
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ],
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ]
+  ],
+  "D319_tuple_name_key_read": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "D320_unary_entry": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "D321_binop_entry": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "D322_dok_aug": [
+   [
+    "r2_22_dok_setitem_repeat",
+    "maybe"
+   ]
+  ],
+  "D323_csr_none": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "D324_coo_matrix_none": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "D325_del_none": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "D400_lil_div_2": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D401_lil_div_2_0": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "D402_lil_div_1j": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "D403_lil_div_True": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "D404_lil_div_-3": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D405_lil_div_n": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D406_lil_div_int_n": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D407_lil_div_np_int64_2": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D410_left_side": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "D411_idiv": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D412_idiv_float": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "D413_dok_matrix_div": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D414_lil_matrix_div_neg_float": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "D415_dok_div_dok": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D416_lil_floordiv": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "D417_lil_div_paren_int": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "D418_lil_div_plus2": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "E01_milp_in_function": [
+   [
+    "r1_optimize_milp_status",
+    "call"
+   ]
+  ],
+  "E02_milp_no_integrality_fn": [
+   [
+    "r1_optimize_milp_status",
+    "none"
+   ]
+  ],
+  "E03_milp_integrality_var": [
+   [
+    "r1_optimize_milp_status",
+    "maybe"
+   ]
+  ],
+  "E04_milp_integrality_none": [
+   [
+    "r1_optimize_milp_status",
+    "none"
+   ]
+  ],
+  "E05_milp_kwargs": [
+   [
+    "r1_optimize_milp_status",
+    "maybe"
+   ]
+  ],
+  "E06_milp_args_only": [
+   [
+    "r1_optimize_milp_status",
+    "none"
+   ]
+  ],
+  "E07_milp_partial": [
+   [
+    "r1_optimize_milp_status",
+    "maybe"
+   ]
+  ],
+  "E08_milp_partial_no_int": [
+   [
+    "r1_optimize_milp_status",
+    "maybe"
+   ]
+  ],
+  "E09_milp_map": [
+   [
+    "r1_optimize_milp_status",
+    "none"
+   ]
+  ],
+  "E10_milp_try_fallback": [
+   [
+    "r1_optimize_milp_status",
+    "maybe"
+   ]
+  ],
+  "E11_milp_module_attr": [
+   [
+    "r1_optimize_milp_status",
+    "maybe"
+   ]
+  ],
+  "E12_milp_in_class": [
+   [
+    "r1_optimize_milp_status",
+    "call"
+   ]
+  ],
+  "E13_lil_div_in_loop": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "E14_lil_div_comprehension": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "E15_lil_div_comprehension_int": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "E16_lil_factory_fn": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "E17_lil_tolil": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "E18_lil_with_block": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "E19_lil_try_except": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "E20_lil_if_arms_float": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "E21_dok_T": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "E22_dok_copy": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "E23_dok_repeat_fn": [
+   [
+    "r2_22_dok_setitem_repeat",
+    "maybe"
+   ]
+  ],
+  "E24_dok_repeat_param_obj": [
+   [
+    "r2_22_dok_setitem_repeat",
+    "none"
+   ]
+  ],
+  "E25_coo_in_class_method": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "E26_coo_self_attr": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "E27_coo_loop_aug": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ],
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "E28_coo_comprehension_read": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "E29_coo_lambda_read": [
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "E30_coo_after_return": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "E31_coo_with_suppress": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "E32_coo_try_finally": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "E33_coo_while": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ]
+  ],
+  "E34_coo_match": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "E35_coo_tocoo": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "E36_nc_in_function": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E37_nc_pipeline": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E38_nc_try_fallback": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "E39_nc_class_attr": [
+   [
+    "r2_44_pca_arpack_constant",
+    "none"
+   ]
+  ],
+  "E40_milp_nested_def": [
+   [
+    "r1_optimize_milp_status",
+    "call"
+   ]
+  ],
+  "E41_milp_global_shadow_fn": [
+   [
+    "r1_optimize_milp_status",
+    "none"
+   ]
+  ],
+  "E42_milp_loop_import": [
+   [
+    "r1_optimize_milp_status",
+    "call"
+   ]
+  ],
+  "E43_milp_executor": [
+   [
+    "r1_optimize_milp_status",
+    "maybe"
+   ]
+  ],
+  "E44_milp_executor_no_int": [
+   [
+    "r1_optimize_milp_status",
+    "none"
+   ]
+  ],
+  "E45_open_core_alias": [
+   [
+    "r2_07_np_strings_partition",
+    "call"
+   ]
+  ],
+  "E46_lil_div_walrus": [
+   [
+    "k_36_lil_dok_true_division",
+    "maybe"
+   ]
+  ],
+  "E47_lil_div_after_rebind_float": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ],
+  "E48_underscore_path": [
+   [
+    "k_49_r2_score_constant_float",
+    "none"
+   ]
+  ],
+  "E49_dok_repeat_float0": [
+   [
+    "r2_22_dok_setitem_repeat",
+    "maybe"
+   ]
+  ],
+  "E50_coo_getitem_three_entries": [
+   [
+    "r2_46_coo_getitem_layout",
+    "none"
+   ]
+  ],
+  "W01_lil_mul_float_literal": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "none"
+   ]
+  ],
+  "W02_coo_dup_scalar_literal": [
+   [
+    "r2_23_coo_setitem_duplicates",
+    "none"
+   ]
+  ],
+  "W03_milp_integrality_zero": [
+   [
+    "r1_optimize_milp_status",
+    "none"
+   ]
+  ],
+  "W04_dia_matmul_dense": [
+   [
+    "r2_06_dia_matmul_zero",
+    "none"
+   ]
+  ],
+  "W05_valid_entails": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ]
+ },
+ "wish": [
+  "W03_milp_integrality_zero",
+  "W04_dia_matmul_dense"
+ ]
+}

@@ -1,0 +1,1004 @@
+{
+ "no": {
+  "Dk20_del": "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ndel A[:, [0, 1], :, 1]\n",
+  "Dk22_read_3_entries": "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ny = A[:, [0, 1], 1]\n",
+  "Dk23_read_coo_matrix": "import scipy.sparse as sp\nM = sp.coo_matrix(D)\ny = M[:, [0, 1, 2], :, 1]\n",
+  "Dk24_read_csr": "import scipy.sparse as sp\nM = sp.csr_array(D)\ny = M[:, [0, 1, 2], :, 1]\n",
+  "Dk25_numpy": "import numpy as np\na = np.zeros((2, 3, 2, 2))\na[:, [0, 1, 2], :, 1] = 5.0\nb = a[:, [0, 1, 2], :, 1]\n",
+  "Dk28_cnz_none": "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nn = A.count_nonzero(axis=None)\n",
+  "Dk29_cnz_absent": "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nn = A.count_nonzero()\n",
+  "Dk32_cnz_csr": "import scipy.sparse as sp\nB = sp.csr_array(D)\nn = B.count_nonzero(axis=1)\n",
+  "Dk44_cnz_coo_matrix": "import scipy.sparse as sp\nB = sp.coo_matrix(D)\nn = B.count_nonzero(axis=1)\n",
+  "E11_ridge_svd": "from sklearn.linear_model import ridge_regression\nc = ridge_regression(X, y, 1.0, sample_weight=[1, 2, 3], solver='svd', return_intercept=True)\n",
+  "E12_ridge_no_intercept": "from sklearn.linear_model import ridge_regression\nc = ridge_regression(X, y, 1.0, sample_weight=[1, 2, 3], return_intercept=False)\n",
+  "E14_laguerre_100": "from scipy.special import roots_laguerre\nx, w = roots_laguerre(100)\n",
+  "E18_open_a": "f = open(p, 'a', encoding='utf-16')\n",
+  "E19_open_at": "f = open(p, 'at', encoding='utf16')\n",
+  "E22_kpca_absent": "from sklearn.decomposition import KernelPCA\nm = KernelPCA(eigen_solver='arpack', kernel='rbf')\n",
+  "E24_erosion_brute_true": "from scipy.ndimage import binary_erosion\ny = binary_erosion(x, iterations=3, origin=1, brute_force=True)\n",
+  "E27_dilation_positional_brute": "from scipy.ndimage import binary_dilation\ny = binary_dilation(x, None, 3, None, None, 0, 1, True)\n",
+  "E31_polygon_n_one": "from sympy import Polygon\nt = Polygon(a, b, c, n=1)\nr = t.inradius\n",
+  "E32_polygon_n_true": "from sympy import Polygon\nt = Polygon(a, b, c, n=True)\nr = t.inradius\n",
+  "E34_self_attr": "import scipy.sparse as sp\nclass C:\n    def __init__(self, D):\n        self.A = sp.coo_array(D)\n    def n(self):\n        return self.A.count_nonzero(axis=1)\n",
+  "E38_returned_object": "import scipy.sparse as sp\ndef g():\n    return sp.coo_array(D)\nA = g()\nn = A.count_nonzero(axis=1)\n",
+  "E43_after_return": "import scipy.sparse as sp\ndef f(D):\n    A = sp.coo_array(D)\n    return 1\n    n = A.count_nonzero(axis=1)\n"
+ },
+ "yes": {
+  "Db01_simplify_try": [
+   "try:\n    from shapely import simplify\nexcept ImportError:\n    from shapely.constructive import simplify\nsimplify(g, 1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "Db02_simplify_if": [
+   "if NEW:\n    from shapely import simplify\nelse:\n    from shapely.constructive import simplify\nsimplify(g, 1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "Db03_simplify_reimport": [
+   "from shapely import simplify\nfrom shapely.constructive import simplify\nsimplify(g, 1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "Db04_ndimage_filters_module": [
+   "try:\n    import scipy.ndimage.filters as F\nexcept ImportError:\n    import scipy.ndimage as F\nF.median_filter(x, 3)\n",
+   "k_61_rank_filter_1d_long_window"
+  ],
+  "Db05_triangle_class": [
+   "try:\n    from sympy import Triangle\nexcept ImportError:\n    from sympy.geometry import Triangle\nt = Triangle(a, b, c)\ne = t.excenters\n",
+   "k_30_triangle_excenters"
+  ],
+  "Db06_polygon_factory": [
+   "try:\n    from sympy import Polygon\nexcept ImportError:\n    from sympy.geometry.polygon import Polygon\nt = Polygon(a, b, c)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "Db07_matrix_three_paths": [
+   "try:\n    from sympy import Matrix\nexcept ImportError:\n    try:\n        from sympy.matrices import Matrix\n    except ImportError:\n        from sympy.matrices import MutableDenseMatrix as Matrix\nM = Matrix(m)\np = M.charpoly(x)\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "Db08_two_paths_plus_other": [
+   "try:\n    from shapely import simplify\nexcept ImportError:\n    from shapely.constructive import simplify\nif FLAG:\n    simplify = mine\nsimplify(g, 1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "Db09_two_different_functions": [
+   "try:\n    from scipy.special import hankel1 as h\nexcept ImportError:\n    from scipy.special import hankel2 as h\nv = h(0, 1e-3)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "Db10_unknown_fallback": [
+   "try:\n    from shapely import simplify\nexcept ImportError:\n    from mylib import simplify\nsimplify(g, 1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "Db11_io_open_builtins_open": [
+   "try:\n    from io import open\nexcept ImportError:\n    from builtins import open\nf = open(p, encoding='utf-16')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "Db12_purepoly_fallback": [
+   "try:\n    from sympy import PurePoly\nexcept ImportError:\n    from sympy.polys.polytools import PurePoly\np = PurePoly(f, x)\nr = p.resultant(q)\n",
+   "k_09_resultant_sign"
+  ],
+  "Db13_polynomial_fallback": [
+   "try:\n    from numpy.polynomial import Polynomial\nexcept ImportError:\n    from numpy.polynomial.polynomial import Polynomial\nP = Polynomial.fromroots([])\n",
+   "r2_38_polynomial_fromroots_empty"
+  ],
+  "Db14_strings_char_module": [
+   "if NEW:\n    import numpy.strings as S\nelse:\n    import numpy.char as S\nu = S.upper(a)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "Db15_limit_three_paths": [
+   "from sympy import besselj\ntry:\n    from sympy import limit\nexcept ImportError:\n    try:\n        from sympy.series import limit\n    except ImportError:\n        from sympy.series.limits import limit\nv = limit(besselj(0, x) - 1, x, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "Db16_la_roots_genlaguerre": [
+   "try:\n    from scipy.special import la_roots as R\nexcept ImportError:\n    from scipy.special import roots_genlaguerre as R\nx, w = R(400, 1.0)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "Db17_laguerre_vs_gen": [
+   "try:\n    from scipy.special import roots_laguerre as R\nexcept ImportError:\n    from scipy.special import roots_genlaguerre as R\nx, w = R(400, 1.0)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "Db18_r2score_underscore": [
+   "try:\n    from sklearn.metrics import r2_score\nexcept ImportError:\n    from sklearn.metrics._regression import r2_score\ns = r2_score(a, b)\n",
+   "k_49_r2_score_constant_float"
+  ],
+  "Db19_shapely_polygon_class": [
+   "try:\n    from shapely import Polygon\nexcept ImportError:\n    from shapely.geometry import Polygon\nP = Polygon(c)\ns = P.simplify(1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "Db20_attr_module_alias": [
+   "try:\n    import scipy.special as S\nexcept ImportError:\n    import scipy.special.orthogonal as S\nx, w = S.roots_genlaguerre(400, 3.0)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "Db21_matrixbase": [
+   "try:\n    from sympy import MatrixBase\nexcept ImportError:\n    from sympy.matrices.matrixbase import MatrixBase\nr = MatrixBase.charpoly(M, x)\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "Dk01_4_entries": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[:, [0, 1, 2], :, 1] = 5.0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk02_1_entry": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[0] = 5.0\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "Dk03_2_entries": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[0, [1, 1]] = 5.0\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "Dk04_3_entries": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[:, [0, 1], 1] = 5.0\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "Dk05_5_entries": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[:, [0, 1], :, 1, 0] = 5.0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk06_ellipsis_4": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[..., [0, 1], :, 1] = 5.0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk07_ellipsis_3": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[..., [0, 1], 1] = 5.0\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "Dk08_none_list": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[None, [0, 1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "Dk09_newaxis_list": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[np.newaxis, [0, 1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "Dk10_name_entry_list": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[k, [0, 1]] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "Dk11_slices": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[:, :] = 1.0\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "Dk12_list_only": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[[0, 1]] = 1.0\n",
+   "r2_23_coo_setitem_duplicates"
+  ],
+  "Dk13_negative": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[:, [0, 1, 2], :, -1] = 5.0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk14_starred": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[*idx] = 5.0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk15_name_key": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[k] = 5.0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk16_call_key": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[np.s_[:, [0, 1, 2], :, 1]] = 5.0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk17_tuple_var": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nk = (slice(None), [0, 1, 2], slice(None), 1)\nA[k] = 5.0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk18_nested_subscripts": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[idx[0], idx[1]] = 5.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "Dk19_augmented": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[:, [0, 1, 2], :, 1] += 1\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk21_read_in_expr": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ny = A[:, [0, 1, 2], :, 1] * 2\n",
+   "r2_46_coo_getitem_layout"
+  ],
+  "Dk26_cnz_kw": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nn = A.count_nonzero(axis=1)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "Dk27_cnz_pos": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nn = A.count_nonzero(1)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "Dk30_cnz_var": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nn = A.count_nonzero(axis=ax)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "Dk31_cnz_kwargs": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nn = A.count_nonzero(**kw)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "Dk33_read_none_list": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ny = A[None, [0, 1]]\n",
+   "r2_46_coo_getitem_layout"
+  ],
+  "Dk34_T_set": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA.T[:, [0, 1, 2], :, 1] = 5.0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "Dk35_copy_read": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ny = A.copy()[:, [0, 1, 2], :, 1]\n",
+   "r2_46_coo_getitem_layout"
+  ],
+  "Dk36_none_no_list": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[None, 0] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "Dk37_none_4": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nA[None, :, [0, 1], 1] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "Dk38_cnz_neg": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nn = A.count_nonzero(axis=-1)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "Dk39_cnz_on_T": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nn = A.T.count_nonzero(axis=0)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "Dk40_read_4_ints": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nv = A[0, 1, 0, 1]\n",
+   "r2_46_coo_getitem_layout"
+  ],
+  "Dk41_read_tuple_parens": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nv = A[(slice(None), [0, 1, 2], slice(None), 1)]\n",
+   "r2_46_coo_getitem_layout"
+  ],
+  "Dk42_cnz_star_args": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nn = A.count_nonzero(*a)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "Dk43_set_none_var_key": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\nk = (None, [0, 1])\nA[k] = 7.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "Dk45_read_ellipsis_3axes": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.coo_array(D)\ny = A[:, [0, 2], ..., 1]\n",
+   "r2_46_coo_getitem_layout"
+  ],
+  "E01_in_function": [
+   "import scipy.sparse as sp\ndef f(D):\n    A = sp.coo_array(D)\n    return A.count_nonzero(axis=2)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E02_in_method": [
+   "import scipy.sparse as sp\nclass C:\n    def m(self, D):\n        A = sp.coo_array(D)\n        A[:, [0, 1, 2], :, 1] = 0\n",
+   "r2_45_coo_setitem_coords_outside"
+  ],
+  "E03_loop": [
+   "import scipy.sparse as sp\nfor D in Ds:\n    A = sp.coo_array(D)\n    n = A.count_nonzero(axis=1)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E04_with": [
+   "import scipy.sparse as sp\nwith open(p) as f:\n    A = sp.coo_array(load(f))\n    n = A.count_nonzero(axis=1)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E05_class_fallback_other": [
+   "try:\n    from scipy.sparse import coo_array\nexcept ImportError:\n    from scipy.sparse import coo_matrix as coo_array\nA = coo_array(D)\nn = A.count_nonzero(axis=1)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E06_comprehension": [
+   "import scipy.sparse as sp\nns = [sp.coo_array(D).count_nonzero(axis=1) for D in Ds]\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E07_lambda_map": [
+   "import scipy.sparse as sp\nns = list(map(lambda D: sp.coo_array(D).count_nonzero(axis=1), Ds))\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E08_rebound_in_if": [
+   "import scipy.sparse as sp\nA = sp.coo_array(D)\nif c:\n    A = sp.csr_array(D)\nn = A.count_nonzero(axis=1)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E09_ridge_weights_call": [
+   "import numpy as np\nfrom sklearn.linear_model import ridge_regression\ndef fit(X, y):\n    return ridge_regression(X, y, 1.0, sample_weight=np.ones(3), return_intercept=True)\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "E10_ridge_weights_list": [
+   "from sklearn.linear_model import ridge_regression\nc, b = ridge_regression(X, y, 1.0, sample_weight=[1, 2, 3], return_intercept=True)\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "E13_genlaguerre_small": [
+   "from scipy.special import roots_genlaguerre\nx, w = roots_genlaguerre(10, 0.5)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "E15_laguerre_var": [
+   "from scipy.special import roots_laguerre\nx, w = roots_laguerre(n)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "E16_orthogonal_la_roots": [
+   "import scipy.special.orthogonal as o\nx, w = o.la_roots(400, 2.0)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "E17_open_a_plus": [
+   "f = open(p, 'a+', encoding='utf-16')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "E20_open_r_plus_kw": [
+   "f = open(p, mode='r+', encoding='utf-32')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "E21_kpca_2": [
+   "from sklearn.decomposition import KernelPCA\nm = KernelPCA(2, eigen_solver='arpack')\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E23_kpca_var": [
+   "from sklearn.decomposition import KernelPCA\ndef make(k):\n    return KernelPCA(n_components=k, eigen_solver='arpack')\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E25_erosion_brute_false": [
+   "from scipy.ndimage import binary_erosion\ny = binary_erosion(x, iterations=3, origin=1, brute_force=False)\n",
+   "k_59_binary_erosion_iterations_origin"
+  ],
+  "E26_erosion_brute_var": [
+   "from scipy.ndimage import binary_erosion\ny = binary_erosion(x, iterations=3, origin=1, brute_force=bf)\n",
+   "k_59_binary_erosion_iterations_origin"
+  ],
+  "E28_r2_force_false": [
+   "from sklearn.metrics import r2_score\ns = r2_score(a, b, force_finite=False)\n",
+   "k_49_r2_score_constant_float"
+  ],
+  "E29_polygon_n_none": [
+   "from sympy import Polygon\nt = Polygon(a, b, c, n=None)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E30_polygon_n_zero_float": [
+   "from sympy import Polygon\nt = Polygon(a, b, c, n=0.0)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E33_cnz_in_try": [
+   "import scipy.sparse as sp\nA = sp.coo_array(D)\ntry:\n    n = A.count_nonzero(axis=1)\nexcept TypeError:\n    n = None\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E35_T_then_cnz": [
+   "import scipy.sparse as sp\nA = sp.coo_array(D).T\nn = A.count_nonzero(axis=0)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E36_walrus": [
+   "import scipy.sparse as sp\nif (A := sp.coo_array(D)) is not None:\n    n = A.count_nonzero(axis=1)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E37_match_wildcard": [
+   "import scipy.sparse as sp\nmatch k:\n    case 1:\n        A = sp.coo_array(D)\n    case _:\n        A = sp.coo_array(E)\nn = A.count_nonzero(axis=1)\n",
+   "r2_48_coo_count_nonzero_axis"
+  ],
+  "E39_lambda_genlaguerre": [
+   "from scipy.special import roots_genlaguerre\nf = lambda n: roots_genlaguerre(n, 2.0)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "E40_fallback_in_function": [
+   "def build(c):\n    try:\n        from shapely import Polygon\n    except ImportError:\n        from shapely.geometry import Polygon\n    return Polygon(c).simplify(1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "E41_setitem_in_loop_none": [
+   "import scipy.sparse as sp\nA = sp.coo_array(D)\nfor j in range(3):\n    A[None, [j, j + 1]] = 1.0\n",
+   "r2_47_coo_setitem_newaxis"
+  ],
+  "E42_read_in_with": [
+   "import scipy.sparse as sp\nwith ctx():\n    B = sp.coo_array(D)\n    y = B[:, [0, 1, 2], :, 1]\n",
+   "r2_46_coo_getitem_layout"
+  ],
+  "E44_ridge_positional_alpha_kw": [
+   "from sklearn import linear_model as lm\nc, b = lm.ridge_regression(X, y, alpha=1.0, sample_weight=[1, 2], return_intercept=True)\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "E45_ridge_return_intercept_var": [
+   "from sklearn.linear_model import ridge_regression\nc = ridge_regression(X, y, 1.0, sample_weight=[1, 2], return_intercept=ri)\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "C01_milp_no_integrality": [
+   "from scipy.optimize import milp\nr = milp(c, constraints=cons, bounds=b)\n",
+   "r1_optimize_milp_status"
+  ],
+  "C02_lil_div_float": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A / 2.0\n",
+   "k_36_lil_dok_true_division"
+  ]
+ },
+ "levels": {
+  "Db01_simplify_try": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "Db02_simplify_if": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "Db03_simplify_reimport": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "Db04_ndimage_filters_module": [
+   [
+    "k_61_rank_filter_1d_long_window",
+    "call"
+   ]
+  ],
+  "Db05_triangle_class": [
+   [
+    "k_30_triangle_excenters",
+    "call"
+   ]
+  ],
+  "Db06_polygon_factory": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "Db07_matrix_three_paths": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "Db08_two_paths_plus_other": [
+   [
+    "r1_shapely_simplify_displacement",
+    "maybe"
+   ]
+  ],
+  "Db09_two_different_functions": [
+   [
+    "r2_34_hankel1_real_part",
+    "maybe"
+   ]
+  ],
+  "Db10_unknown_fallback": [
+   [
+    "r1_shapely_simplify_displacement",
+    "maybe"
+   ]
+  ],
+  "Db11_io_open_builtins_open": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "call"
+   ]
+  ],
+  "Db12_purepoly_fallback": [
+   [
+    "k_09_resultant_sign",
+    "call"
+   ]
+  ],
+  "Db13_polynomial_fallback": [
+   [
+    "r2_38_polynomial_fromroots_empty",
+    "call"
+   ]
+  ],
+  "Db14_strings_char_module": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "Db15_limit_three_paths": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "call"
+   ]
+  ],
+  "Db16_la_roots_genlaguerre": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "Db17_laguerre_vs_gen": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "maybe"
+   ]
+  ],
+  "Db18_r2score_underscore": [
+   [
+    "k_49_r2_score_constant_float",
+    "call"
+   ]
+  ],
+  "Db19_shapely_polygon_class": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "Db20_attr_module_alias": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "Db21_matrixbase": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "maybe"
+   ]
+  ],
+  "Dk01_4_entries": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ],
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ],
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "Dk02_1_entry": [
+   [
+    "r2_23_coo_setitem_duplicates",
+    "maybe"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ],
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "Dk03_2_entries": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ],
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "Dk04_3_entries": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ]
+  ],
+  "Dk05_5_entries": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ]
+  ],
+  "Dk06_ellipsis_4": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ]
+  ],
+  "Dk07_ellipsis_3": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ]
+  ],
+  "Dk08_none_list": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ]
+  ],
+  "Dk09_newaxis_list": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "Dk10_name_entry_list": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "Dk11_slices": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ],
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "Dk12_list_only": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ],
+   [
+    "r2_47_coo_setitem_newaxis",
+    "none"
+   ]
+  ],
+  "Dk13_negative": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ]
+  ],
+  "Dk14_starred": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ],
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "Dk15_name_key": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ],
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "Dk16_call_key": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ],
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "Dk17_tuple_var": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ]
+  ],
+  "Dk18_nested_subscripts": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ]
+  ],
+  "Dk19_augmented": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ],
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "Dk21_read_in_expr": [
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "none"
+   ]
+  ],
+  "Dk26_cnz_kw": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "Dk27_cnz_pos": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "Dk30_cnz_var": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "maybe"
+   ]
+  ],
+  "Dk31_cnz_kwargs": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "maybe"
+   ]
+  ],
+  "Dk33_read_none_list": [
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "Dk34_T_set": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ]
+  ],
+  "Dk35_copy_read": [
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "Dk36_none_no_list": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "Dk37_none_4": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ],
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ]
+  ],
+  "Dk38_cnz_neg": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "Dk39_cnz_on_T": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "Dk40_read_4_ints": [
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "Dk41_read_tuple_parens": [
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "Dk42_cnz_star_args": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "maybe"
+   ]
+  ],
+  "Dk43_set_none_var_key": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "Dk45_read_ellipsis_3axes": [
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "E01_in_function": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "E02_in_method": [
+   [
+    "r2_45_coo_setitem_coords_outside",
+    "maybe"
+   ]
+  ],
+  "E03_loop": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "E04_with": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "E05_class_fallback_other": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "maybe"
+   ]
+  ],
+  "E06_comprehension": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "E07_lambda_map": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "E08_rebound_in_if": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "maybe"
+   ]
+  ],
+  "E09_ridge_weights_call": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "maybe"
+   ]
+  ],
+  "E10_ridge_weights_list": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "call"
+   ]
+  ],
+  "E13_genlaguerre_small": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "E15_laguerre_var": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "maybe"
+   ]
+  ],
+  "E16_orthogonal_la_roots": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "E17_open_a_plus": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "call"
+   ]
+  ],
+  "E20_open_r_plus_kw": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "call"
+   ]
+  ],
+  "E21_kpca_2": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E23_kpca_var": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "E25_erosion_brute_false": [
+   [
+    "k_59_binary_erosion_iterations_origin",
+    "call"
+   ]
+  ],
+  "E26_erosion_brute_var": [
+   [
+    "k_59_binary_erosion_iterations_origin",
+    "maybe"
+   ]
+  ],
+  "E28_r2_force_false": [
+   [
+    "k_49_r2_score_constant_float",
+    "call"
+   ]
+  ],
+  "E29_polygon_n_none": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "E30_polygon_n_zero_float": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "E33_cnz_in_try": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "E35_T_then_cnz": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "E36_walrus": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "E37_match_wildcard": [
+   [
+    "r2_48_coo_count_nonzero_axis",
+    "call"
+   ]
+  ],
+  "E39_lambda_genlaguerre": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "E40_fallback_in_function": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "E41_setitem_in_loop_none": [
+   [
+    "r2_47_coo_setitem_newaxis",
+    "maybe"
+   ]
+  ],
+  "E42_read_in_with": [
+   [
+    "r2_46_coo_getitem_layout",
+    "maybe"
+   ]
+  ],
+  "E44_ridge_positional_alpha_kw": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "call"
+   ]
+  ],
+  "E45_ridge_return_intercept_var": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "maybe"
+   ]
+  ],
+  "C01_milp_no_integrality": [
+   [
+    "r1_optimize_milp_status",
+    "none"
+   ]
+  ],
+  "C02_lil_div_float": [
+   [
+    "k_36_lil_dok_true_division",
+    "none"
+   ]
+  ]
+ },
+ "wish": [
+  "Db21_matrixbase",
+  "Dk33_read_none_list"
+ ]
+}

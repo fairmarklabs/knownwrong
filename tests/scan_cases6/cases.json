@@ -1,0 +1,1995 @@
+{
+ "no": {
+  "t01_bind_then_raise": "import html\nf = html.unescape\ntry:\n    f = len\n    risky()\nexcept E:\n    f(s)\n",
+  "t05_error_through_finally_keeps_error_state_b": "import html\n\nf = len\ntry:\n    try:\n        risky()\n        f = html.unescape\n    finally:\n        pass\nexcept E:\n    f(s)\n",
+  "t11_rolled_back_arm_b": "import html\n\nf = len\ntry:\n    if c:\n        f = html.unescape\n    else:\n        risky()\nexcept E:\n    f(s)\n",
+  "t15_bare_except_swallows": "import html\n\nf = html.unescape\ntry:\n    try:\n        f = len\n        risky()\n    except:\n        f = html.unescape\n    f = len\n    risky2()\nexcept E:\n    f(s)\n",
+  "t17_lambda_does_not_run": "import html\nf = len\ntry:\n    g = lambda: html.unescape\n    risky()\nexcept E:\n    f(s)\n",
+  "t23_finally_return_swallows": "import html\n\ndef g():\n    f = html.unescape\n    try:\n        try:\n            f = len\n            risky()\n        finally:\n            return\n    except E:\n        f(s)\n",
+  "t24_bare_except_inner_only_raise": "import html\n\nf = html.unescape\ntry:\n    try:\n        f = len\n        risky()\n    except:\n        pass\nexcept E:\n    f(s)\n",
+  "t26_suppress_return_nothing_raises": "import html\n\nfrom contextlib import suppress\ndef g():\n    f = html.unescape\n    with suppress(E):\n        f = len\n        return\n    f(s)\n",
+  "t27_suppress_return_after_raise": "import html\n\nfrom contextlib import suppress\ndef g():\n    f = len\n    with suppress(E):\n        risky()\n        f = html.unescape\n        return\n    f(s)\n",
+  "t30_assertraises_rebinds": "import html\n\nclass T:\n    def test(self):\n        f = html.unescape\n        with self.assertRaises(E):\n            f = len\n            risky()\n        f(s)\n",
+  "t32_with_alias_suppress_return": "import html\n\nfrom contextlib import suppress as quiet\ndef g():\n    f = len\n    with quiet(E):\n        f = html.unescape\n        return\n    f(s)\n",
+  "t33_with_return_dead_end_state": "from html import unescape\n\ndef g():\n    f = len\n    with lock:\n        f = unescape\n        return\n    f(s)\n",
+  "t43_else_not_caught": "import html\n\nf = len\ntry:\n    risky()\nexcept E:\n    f(s)\nelse:\n    f = html.unescape\n    risky2()\n",
+  "t46_three_deep_else_finally": "import html\n\ndef g():\n    f = len\n    try:\n        try:\n            try:\n                risky()\n            except K:\n                return\n            else:\n                f = html.unescape\n        finally:\n            pass\n    except E:\n        f(s)\n",
+  "t47_three_deep_else_no_finally": "import html\n\ndef g():\n    f = len\n    try:\n        try:\n            risky()\n        except K:\n            return\n        else:\n            f = html.unescape\n    except E:\n        f(s)\n",
+  "t56_raise_in_finally": "import html\n\nf = html.unescape\ntry:\n    try:\n        f = len\n    finally:\n        risky()\nexcept E:\n    f(s)\n",
+  "t61_continue_in_handler_finally_resets": "import html\n\nf = len\nfor x in xs:\n    try:\n        risky()\n    except E:\n        try:\n            f = html.unescape\n            continue\n        finally:\n            f = len\n    f(x)\n",
+  "t64_break_in_finally_none": "from html import unescape\n\nf = unescape\nfor x in xs:\n    try:\n        f = len\n        risky()\n    finally:\n        break\nelse:\n    raise E\nf(s)\n",
+  "t75_with_two_items_as": "import html\nf = len\ntry:\n    with a() as f, b() as g:\n        pass\nexcept E:\n    f(s)\n",
+  "t83_three_deep_finally_binds_after": "from html import unescape\n\nf = unescape\ntry:\n    try:\n        try:\n            risky()\n        finally:\n            f = len\n    finally:\n        h = 1\nfinally:\n    k = 1\nf(s)\n",
+  "t84_four_deep_finally_binds_after": "from html import unescape\n\nf = unescape\ntry:\n    try:\n        try:\n            try:\n                risky()\n            finally:\n                f = len\n        finally:\n            a = 1\n    finally:\n        b = 1\nfinally:\n    c = 1\nf(s)\n",
+  "t98_nested_function_try_independent": "import html\n\nf = html.unescape\ndef g():\n    try:\n        f = len\n        risky()\n    except E:\n        f(s)\n",
+  "l51_nested_1_suppress_continue": "import html\nfrom contextlib import suppress\nf = html.unescape\nfor x0 in xs:\n    with suppress(E):\n        f = len\n        continue\n    f(x)\n",
+  "l52_nested_2_suppress_continue": "import html\nfrom contextlib import suppress\nf = html.unescape\nfor x0 in xs:\n    for x1 in xs:\n        with suppress(E):\n            f = len\n            continue\n        f(x)\n",
+  "l53_nested_3_suppress_continue": "import html\nfrom contextlib import suppress\nf = html.unescape\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            with suppress(E):\n                f = len\n                continue\n            f(x)\n",
+  "l54_nested_4_suppress_continue": "import html\nfrom contextlib import suppress\nf = html.unescape\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            for x3 in xs:\n                with suppress(E):\n                    f = len\n                    continue\n                f(x)\n",
+  "l55_nested_5_suppress_continue": "import html\nfrom contextlib import suppress\nf = html.unescape\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            for x3 in xs:\n                for x4 in xs:\n                    with suppress(E):\n                        f = len\n                        continue\n                    f(x)\n",
+  "l56_nested_6_suppress_continue": "import html\nfrom contextlib import suppress\nf = html.unescape\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            for x3 in xs:\n                for x4 in xs:\n                    for x5 in xs:\n                        with suppress(E):\n                            f = len\n                            continue\n                        f(x)\n",
+  "h_map1_data": "import html\nlist(map(str, html.unescape))\n",
+  "h_partial_data": "import html\nfunctools.partial(print, html.unescape)\n",
+  "h_reduce_init": "import html\nfunctools.reduce(f, xs, html.unescape)\n",
+  "h_accumulate0_data": "import html\nitertools.accumulate(html.unescape, f)\n",
+  "h_rie0_data": "import html\nloop.run_in_executor(html.unescape, f)\n",
+  "h_rie2_data": "import html\nloop.run_in_executor(None, f, html.unescape)\n",
+  "h_rie_star": "import html\nloop.run_in_executor(*a, html.unescape)\n",
+  "h_submit1_data": "import html\nex.submit(f, html.unescape)\n",
+  "h_sorted_pos_data": "import html\nsorted(html.unescape)\n",
+  "h_max_default": "import html\nmax(xs, default=html.unescape)\n",
+  "h_map_star_first": "import html\nlist(map(*fs, html.unescape))\n",
+  "h_agg_list": "import html\ndf.agg([html.unescape])\n",
+  "h_alias_rebound_map": "import html\nu = html.unescape\nu = len\nlist(map(u, xs))\n",
+  "d_fcluster_kw_other": "from scipy.cluster.hierarchy import fcluster\nfcluster(Z, 3, criterion='distance')\n",
+  "d_fcluster_default": "from scipy.cluster.hierarchy import fcluster\nfcluster(Z, 3)\n",
+  "d_kmeans2_pp": "from scipy.cluster.vq import kmeans2\nkmeans2(d, 3, minit='++')\n",
+  "d_hull_default": "from scipy.spatial import ConvexHull\nConvexHull(p)\n",
+  "d_query_pairs_default_p": "from scipy.spatial import cKDTree\nt = cKDTree(d)\nt.query_pairs(0.5, eps=0.1)\n",
+  "d_query_pairs_eps0": "from scipy.spatial import cKDTree\ncKDTree(d).query_pairs(0.5, p=1)\n",
+  "d_laguerre_100": "from scipy.special import roots_laguerre\nroots_laguerre(100)\n",
+  "d_limit_sin": "from sympy import limit, sin\nlimit(sin(x)/x, x, 0)\n",
+  "d_partitions_none": "from sympy.utilities.iterables import partitions\npartitions(5)\n",
+  "d_partitions_literal_none": "from sympy.utilities.iterables import partitions\npartitions(5, None)\n",
+  "d_open_utf16_write": "open(p, 'w', encoding='UTF_16')\n",
+  "d_open_utf8": "open(p, encoding='utf-8')\n",
+  "d_open_var": "open(p, encoding=enc)\n",
+  "d_open_shadowed": "def open(*a, **k): pass\nopen(p, encoding='utf-16')\n",
+  "d_fstring_conv_pct": "y = f'{x!r:.1%}'\n",
+  "d_percent_operator": "y = '%d%%' % x\n",
+  "d_format_held_in_var": "t = '{:.1%}'\ny = t.format(x)\n",
+  "d_matrix_pow_pos": "from sympy import Matrix\nM = Matrix([[1, 2], [2, 4]])\nM ** 2\n",
+  "d_matrix_pow_left": "from sympy import Matrix\nM = Matrix([[1]])\n2 ** M\n",
+  "d_dia_matmul_number": "from scipy import sparse\nA = sparse.diags([1, 2], [0, 1])\nA @ 2\n",
+  "d_dia_csr_format": "from scipy import sparse\nA = sparse.diags([1, 2], [0, 1], format='csr')\nA @ B\n",
+  "d_savgol_odd": "from scipy.signal import savgol_filter\nsavgol_filter(x, 5, 2)\n",
+  "d_erosion_iter_only": "from scipy.ndimage import binary_erosion\nbinary_erosion(a, iterations=2)\n",
+  "d_kmeans_fit_plain": "from sklearn.cluster import KMeans\nkm = KMeans(3)\nkm.fit(X)\n",
+  "d_kmeans_in_class_attr": "from sklearn.cluster import KMeans\nclass A:\n    def __init__(self):\n        self.m = KMeans(3)\n    def go(self):\n        self.m.fit(X, sample_weight=w)\n",
+  "d_ridge_default": "from sklearn.linear_model import Ridge\nRidge()\n",
+  "d_class_body_name_not_in_method": "import html\nclass K:\n    u = html.unescape\n    def m(self):\n        u(s)\n",
+  "d_comprehension_var_shadow": "import html\nf = html.unescape\nys = [f(1) for f in fs]\n",
+  "d_module_function_later_rebind": "import html\ndef g():\n    return f(s)\nf = html.unescape\n",
+  "d_poly1d_div_number": "import numpy as np\np = np.poly1d([1, 2])\np / 2\n"
+ },
+ "yes": {
+  "t02_raise_then_bind_safe": [
+   "import html\nf = html.unescape\ntry:\n    risky()\n    f = len\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t03_three_deep_middle_finally": [
+   "import html\n\nf = len\ntry:\n    try:\n        try:\n            f = html.unescape\n            risky()\n        except K:\n            f = len\n    finally:\n        pass\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t04_error_through_finally_keeps_error_state": [
+   "import html\n\nf = html.unescape\ntry:\n    try:\n        risky()\n        f = len\n    finally:\n        pass\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t06_error_through_finally_binding_other": [
+   "import html\n\nf = html.unescape\ntry:\n    try:\n        risky()\n        f = len\n    finally:\n        g = 1\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t07_class_body_global_in_try": [
+   "import html\n\nf = len\ntry:\n    class K:\n        global f\n        f = html.unescape\n        risky()\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t08_class_body_nonlocal_in_try": [
+   "import html\n\ndef g():\n    f = len\n    try:\n        class K:\n            nonlocal f\n            f = html.unescape\n            risky()\n    except E:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t09_raise_in_if_arm": [
+   "import html\n\nf = len\ntry:\n    if c:\n        f = html.unescape\n        risky()\n    else:\n        risky2()\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t10_rolled_back_arm": [
+   "import html\n\nf = html.unescape\ntry:\n    if c:\n        f = len\n    else:\n        risky()\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t12_loop_second_pass": [
+   "import html\nf = len\ntry:\n    for x in xs:\n        risky(x)\n        f = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t13_loop_header_raise": [
+   "import html\n\nf = html.unescape\ntry:\n    for x in xs:\n        f = len\n        risky(x)\n        f = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t14_handler_reraises": [
+   "import html\n\nf = len\ntry:\n    try:\n        risky()\n    except K:\n        f = html.unescape\n        raise\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t16_comprehension_walrus": [
+   "import html\nf = len\ntry:\n    ys = [(f := html.unescape) for x in xs]\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t18_def_global_in_try": [
+   "import html\n\nf = html.unescape\ntry:\n    def h():\n        global f\n        f = len\n    risky()\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t19_break_through_finally_joined": [
+   "import html\n\nf = len\ng = len\nfor x in xs:\n    try:\n        f = html.unescape\n        break\n    finally:\n        g = f\nelse:\n    raise E\ng(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t20_continue_through_finally": [
+   "import html\n\nf = len\nfor x in xs:\n    f(x)\n    try:\n        continue\n    finally:\n        f = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t21_return_two_finallies_attr": [
+   "import html\n\ndef g():\n    f = len\n    try:\n        try:\n            return 1\n        finally:\n            f = html.unescape\n    finally:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t22_return_two_finallies_safe": [
+   "from html import unescape\n\ndef g():\n    f = len\n    try:\n        try:\n            return 1\n        finally:\n            f = unescape\n    finally:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t25_suppress_loop_break": [
+   "import html\n\nfrom contextlib import suppress\nf = len\nfor x in xs:\n    with suppress(E):\n        f = html.unescape\n        break\nelse:\n    raise E\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t28_suppress_bind_then_raise_return": [
+   "import html\n\nfrom contextlib import suppress\ndef g():\n    f = len\n    with suppress(E):\n        f = html.unescape\n        risky()\n        f = len\n        return\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t29_pytest_raises_in_try": [
+   "import html\n\nimport pytest\nf = html.unescape\ntry:\n    with pytest.raises(E):\n        f = len\n        risky()\n    f = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t31_assertraises_bind_after_raise": [
+   "import html\n\nclass T:\n    def test(self):\n        f = len\n        with self.assertRaises(E):\n            risky()\n            f = html.unescape\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t34_with_raise_end": [
+   "from html import unescape\n\nf = len\nwith lock:\n    f = unescape\n    raise E\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t35_match_guard_after_capture": [
+   "import html\n\nf = html.unescape\ntry:\n    match x:\n        case [f] if risky():\n            pass\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t36_match_guard_walrus": [
+   "import html\n\nf = len\ntry:\n    match x:\n        case 1 if (f := html.unescape) and risky():\n            pass\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t37_for_nested_target_binds_then_raises": [
+   "from html import unescape\n\nf = unescape\ntry:\n    for f, (g, h) in rows:\n        f = unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t38_for_item_target_raises": [
+   "from html import unescape\n\nf = unescape\ntry:\n    for f, g[0] in rows:\n        f = unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t39_star_import_in_try": [
+   "import html\nf = html.unescape\ntry:\n    from m import *\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t40_def_annotation_raises": [
+   "from html import unescape\n\nf = unescape\ntry:\n    risky()\n    f = len\n    def h(x: risky()): pass\n    f = unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t41_except_star_clauses_chain": [
+   "import html\n\nf = len\ntry:\n    risky()\nexcept* ValueError:\n    f = html.unescape\nexcept* TypeError:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t42_suppress_second_item_raises": [
+   "import html\n\nfrom contextlib import suppress\ng = html.unescape\nwith suppress(E), cm() as g:\n    pass\ng(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t44_while_test_rerun": [
+   "import html\nf = len\nwhile f(s):\n    f = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t45_while_walrus_test_after": [
+   "import html\nf = len\nwhile (f := html.unescape) and c():\n    f = len\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t48_class_body_try": [
+   "import html\n\nclass K:\n    f = len\n    try:\n        f = html.unescape\n        risky()\n    except E:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t49_class_body_try_call": [
+   "import html\n\nclass K:\n    f = html.unescape\n    try:\n        risky()\n        f = len\n    except E:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t50_try_in_match_arm": [
+   "import html\n\nf = len\nmatch x:\n    case 1:\n        try:\n            f = html.unescape\n            risky()\n        except E:\n            f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t51_try_in_with": [
+   "import html\n\nf = html.unescape\nwith lock:\n    try:\n        risky()\n        f = len\n    except E:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t52_try_in_loop_prev_pass": [
+   "import html\nf = len\nfor x in xs:\n    try:\n        risky()\n    except E:\n        f(s)\n    f = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t53_finally_binds_next_pass": [
+   "import html\nf = html.unescape\nfor x in xs:\n    f(x)\n    try:\n        risky()\n    finally:\n        f = len\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t54_while_true_break_finally_binds": [
+   "from html import unescape\nf = len\nwhile True:\n    try:\n        break\n    finally:\n        f = unescape\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t55_continue_finally_binds": [
+   "from html import unescape\nf = len\nfor x in xs:\n    f(x)\n    try:\n        continue\n    finally:\n        f = unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t57_finally_binds_then_raises": [
+   "import html\n\nf = len\ntry:\n    try:\n        pass\n    finally:\n        f = html.unescape\n        risky()\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t58_handler_reraise_into_finally": [
+   "import html\n\ndef g():\n    f = len\n    try:\n        try:\n            risky()\n        except K:\n            f = html.unescape\n            raise\n    finally:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t59_baseexception_then_after": [
+   "import html\n\nf = html.unescape\ntry:\n    try:\n        f = len\n        risky()\n    except BaseException:\n        f = html.unescape\n    risky2()\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t60_bare_except_then_raise_after": [
+   "import html\n\nf = len\ntry:\n    try:\n        f = html.unescape\n        risky()\n    except:\n        f = len\n    risky2()\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t62_continue_in_handler_finally_keeps": [
+   "import html\n\nf = len\nfor x in xs:\n    try:\n        risky()\n    except E:\n        try:\n            f = html.unescape\n            continue\n        finally:\n            g = 1\n    f(x)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t63_break_in_finally_after_loop": [
+   "import html\n\nf = len\nfor x in xs:\n    try:\n        f = html.unescape\n        risky()\n    finally:\n        break\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t65_return_overridden_by_break": [
+   "from html import unescape\n\ndef g():\n    f = len\n    while True:\n        try:\n            f = unescape\n            return 1\n        finally:\n            break\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t66_walrus_if_header": [
+   "import html\nf = len\ntry:\n    if (f := html.unescape) and risky():\n        pass\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t67_walrus_with_header": [
+   "import html\nf = len\ntry:\n    with cm(f := html.unescape):\n        pass\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t68_walrus_for_iter": [
+   "import html\nf = len\ntry:\n    for x in (f := html.unescape)(s):\n        pass\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t69_two_imports_one_statement": [
+   "import html\nf = html.unescape\ntry:\n    from os import path as f, nosuch\nexcept ImportError:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t70_chained_targets": [
+   "import html\nf = len\ntry:\n    f = g[0] = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t71_augassign": [
+   "import html\nf = html.unescape\ntry:\n    f += 1\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t72_del_then_raise": [
+   "import html\nf = html.unescape\ntry:\n    del f\n    risky()\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t73_global_in_function_try": [
+   "import html\n\nf = len\ndef g():\n    global f\n    try:\n        f = html.unescape\n        risky()\n    except E:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t74_nonlocal_nested_def_in_try": [
+   "import html\n\ndef g():\n    f = html.unescape\n    try:\n        def h():\n            nonlocal f\n            f = len\n        risky()\n    except E:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t76_with_two_items_as_b": [
+   "import html\nf = html.unescape\ntry:\n    with a() as f, b() as g:\n        pass\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t77_try_in_comprehension_scope": [
+   "import html\nf = len\ntry:\n    ys = [html.unescape(y) for y in risky()]\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t78_finally_reads_return_state": [
+   "from html import unescape\n\ndef g():\n    f = len\n    try:\n        f = unescape\n        return 1\n    finally:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t79_finally_reads_return_and_error": [
+   "import html\n\ndef g():\n    f = len\n    try:\n        f = html.unescape\n        return 1\n    finally:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t80_handler_binds_finally_reads": [
+   "import html\n\ndef g():\n    f = html.unescape\n    try:\n        risky()\n    except E:\n        f = len\n    finally:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t81_tryelse_return_finally": [
+   "from html import unescape\n\ndef g():\n    f = len\n    try:\n        pass\n    except E:\n        pass\n    else:\n        f = unescape\n        return\n    finally:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t82_three_deep_finally_after_state": [
+   "from html import unescape\n\nf = len\ntry:\n    try:\n        try:\n            f = unescape\n        finally:\n            g = 1\n    finally:\n        h = 1\nfinally:\n    k = 1\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t85_finally_in_finally_reread": [
+   "from html import unescape\n\nf = len\ntry:\n    risky()\nfinally:\n    try:\n        f = unescape\n    finally:\n        g = 1\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t86_loop_in_try_break_carries": [
+   "from html import unescape\n\nf = len\ntry:\n    for x in xs:\n        f = unescape\n        break\n    else:\n        raise E\n    f(s)\nexcept E:\n    pass\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t87_try_in_loop_handler_breaks": [
+   "from html import unescape\n\nf = len\nfor x in xs:\n    try:\n        f = unescape\n        risky()\n    except E:\n        break\nelse:\n    raise E\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t88_try_in_loop_handler_breaks_b": [
+   "from html import unescape\n\nf = unescape\nfor x in xs:\n    try:\n        risky()\n        f = len\n    except E:\n        break\nelse:\n    raise E\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t89_while_true_try_continue_finally": [
+   "from html import unescape\n\nf = len\nwhile True:\n    try:\n        if c:\n            continue\n        break\n    finally:\n        f = unescape\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t90_match_arm_raise_inside_try": [
+   "import html\n\nf = len\ntry:\n    match x:\n        case 1:\n            f = html.unescape\n            risky()\n        case _:\n            pass\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t91_match_arm_rolled_back": [
+   "import html\n\nf = html.unescape\ntry:\n    match x:\n        case 1:\n            f = len\n        case _:\n            risky()\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t92_with_in_try_raise_inside": [
+   "import html\n\nf = len\ntry:\n    with lock:\n        f = html.unescape\n        risky()\n    f = len\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t93_except_star_finally": [
+   "import html\n\ndef g():\n    f = len\n    try:\n        f = html.unescape\n        risky()\n    except* E:\n        f = len\n    finally:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t94_async_for_in_try": [
+   "import html\n\nasync def g():\n    f = len\n    try:\n        async for x in xs:\n            risky()\n            f = html.unescape\n    except E:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t95_try_in_lambda_default": [
+   "import html\nf = html.unescape\ntry:\n    g = lambda y=risky(): y\n    f = len\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t96_class_body_raise_plain": [
+   "import html\n\nf = html.unescape\ntry:\n    class K:\n        risky()\n    f = len\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t97_del_in_handler": [
+   "import html\n\nf = html.unescape\ntry:\n    risky()\nexcept E:\n    del f\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "t99_return_in_try_no_finally_outer_finally": [
+   "from html import unescape\n\ndef g():\n    f = len\n    try:\n        try:\n            f = unescape\n            return 1\n        except E:\n            pass\n    finally:\n        f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l01_chain_to_lib_len1": [
+   "import html\na0 = len\nfor x in xs:\n    a0(x)\n    a0 = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l02_chain_to_lib_len2": [
+   "import html\na0 = a1 = len\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l03_chain_to_lib_len3": [
+   "import html\na0 = a1 = a2 = len\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = a2\n    a2 = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l04_chain_to_lib_len4": [
+   "import html\na0 = a1 = a2 = a3 = len\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = a2\n    a2 = a3\n    a3 = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l05_chain_to_lib_len5": [
+   "import html\na0 = a1 = a2 = a3 = a4 = len\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = a2\n    a2 = a3\n    a3 = a4\n    a4 = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l06_chain_to_lib_len6": [
+   "import html\na0 = a1 = a2 = a3 = a4 = a5 = len\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = a2\n    a2 = a3\n    a3 = a4\n    a4 = a5\n    a5 = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l11_chain_away_len1": [
+   "import html\na0 = html.unescape\nfor x in xs:\n    a0(x)\n    a0 = len\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l12_chain_away_len2": [
+   "import html\na0 = a1 = html.unescape\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = len\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l13_chain_away_len3": [
+   "import html\na0 = a1 = a2 = html.unescape\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = a2\n    a2 = len\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l14_chain_away_len4": [
+   "import html\na0 = a1 = a2 = a3 = html.unescape\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = a2\n    a2 = a3\n    a3 = len\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l15_chain_away_len5": [
+   "import html\na0 = a1 = a2 = a3 = a4 = html.unescape\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = a2\n    a2 = a3\n    a3 = a4\n    a4 = len\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l16_chain_away_len6": [
+   "import html\na0 = a1 = a2 = a3 = a4 = a5 = html.unescape\nfor x in xs:\n    a0(x)\n    a0 = a1\n    a1 = a2\n    a2 = a3\n    a3 = a4\n    a4 = a5\n    a5 = len\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l20_no_chain_stays": [
+   "import html\nf = html.unescape\nfor x in xs:\n    f(x)\n    g = len\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l21_rebound_same_each_pass": [
+   "from html import unescape\nf = unescape\nfor x in xs:\n    f(x)\n    f = unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l31_nested_1_try_finally_rebinds": [
+   "import html\nf = len\nfor x0 in xs:\n    try:\n        f(x)\n    finally:\n        f = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l32_nested_2_try_finally_rebinds": [
+   "import html\nf = len\nfor x0 in xs:\n    for x1 in xs:\n        try:\n            f(x)\n        finally:\n            f = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l33_nested_3_try_finally_rebinds": [
+   "import html\nf = len\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            try:\n                f(x)\n            finally:\n                f = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l34_nested_4_try_finally_rebinds": [
+   "import html\nf = len\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            for x3 in xs:\n                try:\n                    f(x)\n                finally:\n                    f = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l35_nested_5_try_finally_rebinds": [
+   "import html\nf = len\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            for x3 in xs:\n                for x4 in xs:\n                    try:\n                        f(x)\n                    finally:\n                        f = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l36_nested_6_try_finally_rebinds": [
+   "import html\nf = len\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            for x3 in xs:\n                for x4 in xs:\n                    for x5 in xs:\n                        try:\n                            f(x)\n                        finally:\n                            f = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l41_nested_1_break_in_finally": [
+   "from html import unescape\nf = len\nwhile True:\n    try:\n        f = unescape\n    finally:\n        break\nf(x)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l42_nested_2_break_in_finally": [
+   "from html import unescape\nf = len\nfor x0 in xs:\n    while True:\n        try:\n            f = unescape\n        finally:\n            break\n    f(x)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l43_nested_3_break_in_finally": [
+   "from html import unescape\nf = len\nfor x0 in xs:\n    for x1 in xs:\n        while True:\n            try:\n                f = unescape\n            finally:\n                break\n        f(x)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l44_nested_4_break_in_finally": [
+   "from html import unescape\nf = len\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            while True:\n                try:\n                    f = unescape\n                finally:\n                    break\n            f(x)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l45_nested_5_break_in_finally": [
+   "from html import unescape\nf = len\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            for x3 in xs:\n                while True:\n                    try:\n                        f = unescape\n                    finally:\n                        break\n                f(x)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l46_nested_6_break_in_finally": [
+   "from html import unescape\nf = len\nfor x0 in xs:\n    for x1 in xs:\n        for x2 in xs:\n            for x3 in xs:\n                for x4 in xs:\n                    while True:\n                        try:\n                            f = unescape\n                        finally:\n                            break\n                    f(x)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l61_nested_1_in_try_second_pass": [
+   "import html\nf = len\ntry:\n    for x0 in xs:\n        risky()\n        f = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l62_nested_2_in_try_second_pass": [
+   "import html\nf = len\ntry:\n    for x0 in xs:\n        for x1 in xs:\n            risky()\n            f = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l63_nested_3_in_try_second_pass": [
+   "import html\nf = len\ntry:\n    for x0 in xs:\n        for x1 in xs:\n            for x2 in xs:\n                risky()\n                f = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l64_nested_4_in_try_second_pass": [
+   "import html\nf = len\ntry:\n    for x0 in xs:\n        for x1 in xs:\n            for x2 in xs:\n                for x3 in xs:\n                    risky()\n                    f = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l65_nested_5_in_try_second_pass": [
+   "import html\nf = len\ntry:\n    for x0 in xs:\n        for x1 in xs:\n            for x2 in xs:\n                for x3 in xs:\n                    for x4 in xs:\n                        risky()\n                        f = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l66_nested_6_in_try_second_pass": [
+   "import html\nf = len\ntry:\n    for x0 in xs:\n        for x1 in xs:\n            for x2 in xs:\n                for x3 in xs:\n                    for x4 in xs:\n                        for x5 in xs:\n                            risky()\n                            f = html.unescape\nexcept E:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l70_while_else_through_finally": [
+   "from html import unescape\n\nf = len\nwhile c():\n    try:\n        f = unescape\n        break\n    finally:\n        g = 1\nelse:\n    raise E\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l71_for_else_continue_finally": [
+   "from html import unescape\n\nf = len\nfor x in xs:\n    try:\n        continue\n    finally:\n        f = unescape\nelse:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l72_for_else_continue_finally_b": [
+   "from html import unescape\n\nf = unescape\nfor x in xs:\n    try:\n        continue\n    finally:\n        f = unescape\nelse:\n    f(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "l73_two_readings_then_try": [
+   "import html\n\nf = len\ng = len\nfor x in xs:\n    try:\n        f(x)\n    except E:\n        pass\n    f = g\n    g = html.unescape\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_map0": [
+   "import html\nlist(map(html.unescape, xs))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_filter0": [
+   "import html\nfilter(html.unescape, xs)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_partial0": [
+   "import html\nfunctools.partial(html.unescape, s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_reduce0": [
+   "import html\nfunctools.reduce(html.unescape, xs)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_accumulate1": [
+   "import html\nitertools.accumulate(xs, html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_accumulate_kw": [
+   "import html\nitertools.accumulate(xs, func=html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_rie1": [
+   "import html\nloop.run_in_executor(None, html.unescape, s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_submit0": [
+   "import html\nex.submit(html.unescape, s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_apply_async0": [
+   "import html\npool.apply_async(html.unescape, (s,))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_apply_async_cb": [
+   "import html\npool.apply_async(f, (s,), callback=html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_starmap0": [
+   "import html\npool.starmap(html.unescape, xs)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_imap_unordered0": [
+   "import html\npool.imap_unordered(html.unescape, xs)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_sorted_key": [
+   "import html\nsorted(xs, key=html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_nlargest_key": [
+   "import html\nheapq.nlargest(2, xs, key=html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_groupby_kw": [
+   "import html\nitertools.groupby(xs, key=html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_groupby_pos": [
+   "import html\nitertools.groupby(xs, html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_thread_target": [
+   "import html\nthreading.Thread(target=html.unescape, args=(s,))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_thread_kwargs_star": [
+   "import html\nthreading.Thread(**kw, target=html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_vectorize0": [
+   "import html\nnp.vectorize(html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_lru_cache_call": [
+   "import html\nfunctools.lru_cache(maxsize=None)(html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_cache0": [
+   "import html\nfunctools.cache(html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_apply_func_kw": [
+   "import html\ndf.apply(func=html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_pipe0": [
+   "import html\ndf.pipe(html.unescape)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_alias_name_map": [
+   "import html\nu = html.unescape\nlist(map(u, xs))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "h_in_try_handler_map": [
+   "import html\nf = len\ntry:\n    f = html.unescape\n    risky()\nexcept E:\n    list(map(f, xs))\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "d_fcluster_pos": [
+   "from scipy.cluster.hierarchy import fcluster\nfcluster(Z, 3, 'maxclust_monocrit')\n",
+   "r1_cluster_fcluster_maxclust_monocrit"
+  ],
+  "d_fcluster_var": [
+   "from scipy.cluster.hierarchy import fcluster\nfcluster(Z, 3, crit)\n",
+   "r1_cluster_fcluster_maxclust_monocrit"
+  ],
+  "d_fcluster_star": [
+   "from scipy.cluster.hierarchy import fcluster\nfcluster(Z, *a)\n",
+   "r1_cluster_fcluster_maxclust_monocrit"
+  ],
+  "d_kmeans2_default": [
+   "from scipy.cluster.vq import kmeans2\nkmeans2(d, 3)\n",
+   "r1_cluster_kmeans2_crash"
+  ],
+  "d_kmeans2_pos4": [
+   "from scipy.cluster.vq import kmeans2\nkmeans2(d, 3, 10, 1e-5, 'random')\n",
+   "r1_cluster_kmeans2_crash"
+  ],
+  "d_hull_pos_true": [
+   "from scipy.spatial import ConvexHull\nConvexHull(p, True)\n",
+   "r1_spatial_convexhull_incremental"
+  ],
+  "d_hull_kw_1": [
+   "from scipy.spatial import ConvexHull\nConvexHull(p, incremental=1)\n",
+   "r1_spatial_convexhull_incremental"
+  ],
+  "d_query_pairs_p1_eps": [
+   "from scipy.spatial import cKDTree\nt = cKDTree(d)\nt.query_pairs(0.5, p=1, eps=0.1)\n",
+   "r1_spatial_query_pairs_eps"
+  ],
+  "d_query_pairs_pos": [
+   "from scipy.spatial import KDTree\nKDTree(d).query_pairs(0.5, 1, 0.1)\n",
+   "r1_spatial_query_pairs_eps"
+  ],
+  "d_laguerre_400": [
+   "from scipy.special import roots_laguerre\nroots_laguerre(400)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "d_laguerre_var": [
+   "import scipy.special as sp\nsp.roots_laguerre(n)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "d_laguerre_364": [
+   "from scipy.special import roots_genlaguerre\nroots_genlaguerre(364, 0.5)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "d_limit_bessel": [
+   "from sympy import limit, besselj\nlimit(besselj(1, x)/x, x, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "d_limit_var_bessel_in_file": [
+   "from sympy import limit, besselj\ne = besselj(1, x)/x\nlimit(e, x, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "d_partitions_m": [
+   "from sympy.utilities.iterables import partitions\npartitions(5, m=2, k=3)\n",
+   "r2_13_sympy_partitions_empty"
+  ],
+  "d_open_utf16": [
+   "open(p, encoding='utf-16')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "d_io_open_utf32": [
+   "import io\nio.open(p, 'r', encoding='utf-32')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ],
+  "d_fstring_pct": [
+   "x = 1\ny = f'{x:.1%}'\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "d_format_method_pct": [
+   "y = '{:.2%}'.format(x)\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "d_format_builtin_pct": [
+   "y = format(x, '.0%')\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "d_float_format_handed": [
+   "df.to_string(float_format='{:.1%}'.format)\n",
+   "r2_12_format_percent_double_rounding"
+  ],
+  "d_matrix_pow_neg": [
+   "from sympy import Matrix\nM = Matrix([[1, 2], [2, 4]])\nM ** -1\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "d_matrix_pow_method": [
+   "from sympy import Matrix\nM = Matrix([[1]])\nM.pow(-1)\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "d_matrix_pow_method_var": [
+   "from sympy import Matrix\nM = Matrix([[1]])\nM.pow(n)\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "d_dia_matmul": [
+   "from scipy import sparse\nA = sparse.diags([1, 2], [0, 1])\nA @ B\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "d_dia_transpose": [
+   "from scipy import sparse\nA = sparse.diags_array([1, 2], offsets=0)\nA.T @ B\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "d_dia_dot_method": [
+   "from scipy import sparse\nA = sparse.dia_array(m)\nA.dot(B)\n",
+   "r2_06_dia_matmul_zero"
+  ],
+  "d_savgol_even": [
+   "from scipy.signal import savgol_filter\nsavgol_filter(x, 6, 2)\n",
+   "k_44_savgol_even_window"
+  ],
+  "d_savgol_var": [
+   "from scipy.signal import savgol_filter\nsavgol_filter(x, w, 2)\n",
+   "k_44_savgol_even_window"
+  ],
+  "d_erosion_iter_origin": [
+   "from scipy.ndimage import binary_erosion\nbinary_erosion(a, iterations=2, origin=1)\n",
+   "k_59_binary_erosion_iterations_origin"
+  ],
+  "d_kmeans_fit_weight": [
+   "from sklearn.cluster import KMeans\nkm = KMeans(3)\nkm.fit(X, sample_weight=w)\n",
+   "r2_31_kmeans_weighted_more_clusters"
+  ],
+  "d_kmeans_chain_pos": [
+   "from sklearn.cluster import KMeans\nKMeans(3).fit(X, None, w)\n",
+   "r2_31_kmeans_weighted_more_clusters"
+  ],
+  "d_ridge_sag": [
+   "from sklearn.linear_model import Ridge\nRidge(solver='sag')\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "d_comprehension_uses_outer": [
+   "import html\nf = html.unescape\nys = [f(y) for y in fs]\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "d_nested_function_enclosing": [
+   "import html\ndef outer():\n    f = html.unescape\n    def inner():\n        return f(s)\n    return inner\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "d_nested_function_enclosing_rebound_later": [
+   "import html\ndef outer():\n    f = html.unescape\n    def inner():\n        return f(s)\n    f = len\n    return inner\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "d_lambda_body": [
+   "import html\ng = lambda s: html.unescape(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "d_statistics_median_alias": [
+   "from statistics import median as m\nm(xs)\n",
+   "k_03_median_overflow"
+  ],
+  "d_urljoin_from": [
+   "from urllib.parse import urljoin\nurljoin(a, b)\n",
+   "k_07_urljoin_dot_segments"
+  ],
+  "d_dok_setitem": [
+   "from scipy import sparse\nA = sparse.dok_array((3, 3))\nA[0, 0] = 1\n",
+   "r2_22_dok_setitem_repeat"
+  ],
+  "d_lil_mul": [
+   "from scipy.sparse import lil_array\nA = lil_array((3, 3))\nA * 2\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "d_poly1d_div_poly": [
+   "import numpy as np\np = np.poly1d([1, 2])\np / q\n",
+   "r2_08_polydiv_remainder"
+  ],
+  "d_logreg_saga": [
+   "from sklearn.linear_model import LogisticRegression\nLogisticRegression(solver='saga')\n",
+   "r2_02_logreg_saga_intercept"
+  ],
+  "d_pca_arpack": [
+   "from sklearn.decomposition import PCA\nPCA(svd_solver='arpack')\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "d_if_arms_join": [
+   "import html\nif c:\n    f = html.unescape\nelse:\n    f = len\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ],
+  "d_if_raise_arm": [
+   "import html\nif c:\n    f = len\n    raise E\nf = html.unescape\nf(s)\n",
+   "r2_11_html_unescape_controls"
+  ]
+ },
+ "levels": {
+  "t02_raise_then_bind_safe": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t03_three_deep_middle_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t04_error_through_finally_keeps_error_state": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t06_error_through_finally_binding_other": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t07_class_body_global_in_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t08_class_body_nonlocal_in_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t09_raise_in_if_arm": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t10_rolled_back_arm": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t12_loop_second_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t13_loop_header_raise": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t14_handler_reraises": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t16_comprehension_walrus": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t18_def_global_in_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t19_break_through_finally_joined": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t20_continue_through_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t21_return_two_finallies_attr": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t22_return_two_finallies_safe": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t25_suppress_loop_break": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t28_suppress_bind_then_raise_return": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t29_pytest_raises_in_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t31_assertraises_bind_after_raise": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t34_with_raise_end": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t35_match_guard_after_capture": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t36_match_guard_walrus": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t37_for_nested_target_binds_then_raises": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t38_for_item_target_raises": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t39_star_import_in_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t40_def_annotation_raises": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t41_except_star_clauses_chain": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t42_suppress_second_item_raises": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t44_while_test_rerun": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t45_while_walrus_test_after": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t48_class_body_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t49_class_body_try_call": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t50_try_in_match_arm": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t51_try_in_with": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t52_try_in_loop_prev_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t53_finally_binds_next_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t54_while_true_break_finally_binds": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t55_continue_finally_binds": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t57_finally_binds_then_raises": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t58_handler_reraise_into_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t59_baseexception_then_after": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t60_bare_except_then_raise_after": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t62_continue_in_handler_finally_keeps": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t63_break_in_finally_after_loop": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t65_return_overridden_by_break": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t66_walrus_if_header": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t67_walrus_with_header": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t68_walrus_for_iter": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t69_two_imports_one_statement": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t70_chained_targets": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t71_augassign": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t72_del_then_raise": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t73_global_in_function_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t74_nonlocal_nested_def_in_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t76_with_two_items_as_b": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t77_try_in_comprehension_scope": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t78_finally_reads_return_state": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t79_finally_reads_return_and_error": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t80_handler_binds_finally_reads": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t81_tryelse_return_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t82_three_deep_finally_after_state": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t85_finally_in_finally_reread": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t86_loop_in_try_break_carries": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t87_try_in_loop_handler_breaks": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t88_try_in_loop_handler_breaks_b": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t89_while_true_try_continue_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t90_match_arm_raise_inside_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t91_match_arm_rolled_back": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t92_with_in_try_raise_inside": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t93_except_star_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t94_async_for_in_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t95_try_in_lambda_default": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t96_class_body_raise_plain": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "t97_del_in_handler": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "t99_return_in_try_no_finally_outer_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l01_chain_to_lib_len1": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l02_chain_to_lib_len2": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l03_chain_to_lib_len3": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l04_chain_to_lib_len4": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l05_chain_to_lib_len5": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l06_chain_to_lib_len6": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l11_chain_away_len1": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l12_chain_away_len2": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l13_chain_away_len3": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l14_chain_away_len4": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l15_chain_away_len5": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l16_chain_away_len6": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l20_no_chain_stays": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l21_rebound_same_each_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l31_nested_1_try_finally_rebinds": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l32_nested_2_try_finally_rebinds": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l33_nested_3_try_finally_rebinds": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l34_nested_4_try_finally_rebinds": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l35_nested_5_try_finally_rebinds": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l36_nested_6_try_finally_rebinds": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l41_nested_1_break_in_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l42_nested_2_break_in_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l43_nested_3_break_in_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l44_nested_4_break_in_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l45_nested_5_break_in_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l46_nested_6_break_in_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l61_nested_1_in_try_second_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l62_nested_2_in_try_second_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l63_nested_3_in_try_second_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l64_nested_4_in_try_second_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l65_nested_5_in_try_second_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l66_nested_6_in_try_second_pass": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l70_while_else_through_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l71_for_else_continue_finally": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "l72_for_else_continue_finally_b": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "l73_two_readings_then_try": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_map0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_filter0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_partial0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_reduce0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_accumulate1": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_accumulate_kw": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_rie1": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_submit0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_apply_async0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_apply_async_cb": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_starmap0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_imap_unordered0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_sorted_key": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_nlargest_key": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_groupby_kw": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_groupby_pos": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_thread_target": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_thread_kwargs_star": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_vectorize0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_lru_cache_call": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_cache0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_apply_func_kw": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_pipe0": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_alias_name_map": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "h_in_try_handler_map": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "d_fcluster_pos": [
+   [
+    "r1_cluster_fcluster_maxclust_monocrit",
+    "call"
+   ]
+  ],
+  "d_fcluster_var": [
+   [
+    "r1_cluster_fcluster_maxclust_monocrit",
+    "maybe"
+   ]
+  ],
+  "d_fcluster_star": [
+   [
+    "r1_cluster_fcluster_maxclust_monocrit",
+    "maybe"
+   ]
+  ],
+  "d_kmeans2_default": [
+   [
+    "r1_cluster_kmeans2_crash",
+    "call"
+   ]
+  ],
+  "d_kmeans2_pos4": [
+   [
+    "r1_cluster_kmeans2_crash",
+    "call"
+   ]
+  ],
+  "d_hull_pos_true": [
+   [
+    "r1_spatial_convexhull_incremental",
+    "call"
+   ]
+  ],
+  "d_hull_kw_1": [
+   [
+    "r1_spatial_convexhull_incremental",
+    "call"
+   ]
+  ],
+  "d_query_pairs_p1_eps": [
+   [
+    "r1_spatial_query_pairs_eps",
+    "call"
+   ]
+  ],
+  "d_query_pairs_pos": [
+   [
+    "r1_spatial_query_pairs_eps",
+    "call"
+   ]
+  ],
+  "d_laguerre_400": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "d_laguerre_var": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "maybe"
+   ]
+  ],
+  "d_laguerre_364": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "d_limit_bessel": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "call"
+   ]
+  ],
+  "d_limit_var_bessel_in_file": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "maybe"
+   ]
+  ],
+  "d_partitions_m": [
+   [
+    "r2_13_sympy_partitions_empty",
+    "call"
+   ]
+  ],
+  "d_open_utf16": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "call"
+   ]
+  ],
+  "d_io_open_utf32": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "call"
+   ]
+  ],
+  "d_fstring_pct": [
+   [
+    "r2_12_format_percent_double_rounding",
+    "call"
+   ]
+  ],
+  "d_format_method_pct": [
+   [
+    "r2_12_format_percent_double_rounding",
+    "call"
+   ]
+  ],
+  "d_format_builtin_pct": [
+   [
+    "r2_12_format_percent_double_rounding",
+    "call"
+   ]
+  ],
+  "d_float_format_handed": [
+   [
+    "r2_12_format_percent_double_rounding",
+    "maybe"
+   ]
+  ],
+  "d_matrix_pow_neg": [
+   [
+    "k_10_matrix_pow_singular",
+    "maybe"
+   ]
+  ],
+  "d_matrix_pow_method": [
+   [
+    "k_10_matrix_pow_singular",
+    "call"
+   ]
+  ],
+  "d_matrix_pow_method_var": [
+   [
+    "k_10_matrix_pow_singular",
+    "maybe"
+   ]
+  ],
+  "d_dia_matmul": [
+   [
+    "r2_06_dia_matmul_zero",
+    "maybe"
+   ]
+  ],
+  "d_dia_transpose": [
+   [
+    "r2_06_dia_matmul_zero",
+    "maybe"
+   ]
+  ],
+  "d_dia_dot_method": [
+   [
+    "r2_06_dia_matmul_zero",
+    "call"
+   ]
+  ],
+  "d_savgol_even": [
+   [
+    "k_44_savgol_even_window",
+    "call"
+   ]
+  ],
+  "d_savgol_var": [
+   [
+    "k_44_savgol_even_window",
+    "maybe"
+   ]
+  ],
+  "d_erosion_iter_origin": [
+   [
+    "k_59_binary_erosion_iterations_origin",
+    "call"
+   ]
+  ],
+  "d_kmeans_fit_weight": [
+   [
+    "r2_31_kmeans_weighted_more_clusters",
+    "call"
+   ]
+  ],
+  "d_kmeans_chain_pos": [
+   [
+    "r2_31_kmeans_weighted_more_clusters",
+    "call"
+   ]
+  ],
+  "d_ridge_sag": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "maybe"
+   ]
+  ],
+  "d_comprehension_uses_outer": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "d_nested_function_enclosing": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "d_nested_function_enclosing_rebound_later": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "d_lambda_body": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ],
+  "d_statistics_median_alias": [
+   [
+    "k_03_median_overflow",
+    "call"
+   ]
+  ],
+  "d_urljoin_from": [
+   [
+    "k_07_urljoin_dot_segments",
+    "call"
+   ]
+  ],
+  "d_dok_setitem": [
+   [
+    "r2_22_dok_setitem_repeat",
+    "maybe"
+   ]
+  ],
+  "d_lil_mul": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "d_poly1d_div_poly": [
+   [
+    "r2_08_polydiv_remainder",
+    "maybe"
+   ]
+  ],
+  "d_logreg_saga": [
+   [
+    "r2_02_logreg_saga_intercept",
+    "call"
+   ]
+  ],
+  "d_pca_arpack": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "d_if_arms_join": [
+   [
+    "r2_11_html_unescape_controls",
+    "maybe"
+   ]
+  ],
+  "d_if_raise_arm": [
+   [
+    "r2_11_html_unescape_controls",
+    "call"
+   ]
+  ]
+ },
+ "wish": {
+  "l05_chain_to_lib_len5": "a chain longer than four passes: the docstring says the names become uncertain, not followed",
+  "l06_chain_to_lib_len6": "a chain longer than four passes: the docstring says the names become uncertain, not followed",
+  "h_groupby_pos": "groupby's key given by position: docstring names key= only",
+  "d_nested_function_enclosing_rebound_later": "the docstring states the 'binding in force where the function is written' rule for module names; an enclosing function's later re-binding is not stated"
+ },
+ "notes": {
+  "t01_bind_then_raise": "only risky raises, f = len there",
+  "t02_raise_then_bind_safe": "f = len cannot raise; risky raises with f = unescape",
+  "t03_three_deep_middle_finally": "len at the attribute read, unescape at risky",
+  "t04_error_through_finally_keeps_error_state": "the only raise is risky (f = unescape); the finally binds nothing, the error carries f = unescape",
+  "t05_error_through_finally_keeps_error_state_b": "both raise points (risky, the attribute read) have f = len; only the normal end has unescape",
+  "t06_error_through_finally_binding_other": "as t04; the finally binds only g",
+  "t07_class_body_global_in_try": "a class body runs: risky raises with the module f = unescape",
+  "t08_class_body_nonlocal_in_try": "as t07 through nonlocal (allowed in a class body, checked in py_facts.py)",
+  "t10_rolled_back_arm": "the arm that binds len has no raise after the binding",
+  "t11_rolled_back_arm_b": "the attribute read raises with f = len; risky with f = len",
+  "t13_loop_header_raise": "next() of the loop can raise with f = unescape",
+  "t15_bare_except_swallows": "errors reaching the outer handler: the handler's attribute read (len), risky2 (len)",
+  "t18_def_global_in_try": "docstring: a global re-binding counts as possible from there on",
+  "t19_break_through_finally_joined": "docstring: the break carries the finally part's bindings joined over its entries",
+  "t21_return_two_finallies_attr": "len where the attribute read raises, unescape on the return",
+  "t22_return_two_finallies_safe": "only the return reaches the outer finally, with f = unescape",
+  "t23_finally_return_swallows": "the finally's return ends every error; docstring: the error passes the inner try, f = len there",
+  "t24_bare_except_inner_only_raise": "no error reaches the outer handler; at risky f = len",
+  "t31_assertraises_bind_after_raise": "docstring: from the end of the block or a raise point",
+  "t32_with_alias_suppress_return": "f(s) is reached only if the attribute read raises and is swallowed: f = len there",
+  "t33_with_return_dead_end_state": "nothing in the block can raise, the return is never swallowed: f(s) is never reached with unescape",
+  "t34_with_raise_end": "the swallowed raise has f = unescape",
+  "t35_match_guard_after_capture": "the capture binds f, then the guard raises (py_facts.py)",
+  "t37_for_nested_target_binds_then_raises": "f is stored before the inner unpacking fails (py_facts.py)",
+  "t38_for_item_target_raises": "f is stored, then g[0] = ... raises",
+  "t39_star_import_in_try": "a star-import binds names one by one and can fail after binding f (py_facts.py)",
+  "t40_def_annotation_raises": "annotations are evaluated at def time on 3.13 (py_facts.py): raise with f = len",
+  "t41_except_star_clauses_chain": "several except* clauses run for one group; the second sees the first's binding (py_facts.py)",
+  "t42_suppress_second_item_raises": "cm() raising is swallowed by suppress: g stays unescape",
+  "t44_while_test_rerun": "the test runs again after the body bound unescape",
+  "t45_while_walrus_test_after": "the loop is left through its test, which has just bound unescape",
+  "t46_three_deep_else_finally": "errors reaching E: risky (len), the else part's attribute read (len)",
+  "t71_augassign": "f += 1 raises before re-binding",
+  "t72_del_then_raise": "docstring: del can raise (state before it: unescape)",
+  "t74_nonlocal_nested_def_in_try": "docstring: possibly re-bound from there on",
+  "t75_with_two_items_as": "f is bound to whatever a() gives: never unescape",
+  "t76_with_two_items_as_b": "unescape when a() raises, a's value when b() raises",
+  "t77_try_in_comprehension_scope": "the comprehension's own call is a finding; f(s) is len",
+  "t78_finally_reads_return_state": "no statement raises; the return reaches the finally with unescape",
+  "t79_finally_reads_return_and_error": "attribute read error (len) and the return (unescape)",
+  "t81_tryelse_return_finally": "docstring: the except arm is read (no raise point) from f = len and falls to the finally",
+  "t82_three_deep_finally_after_state": "nothing raises: only the normal end",
+  "t83_three_deep_finally_binds_after": "on the normal path the innermost finally bound len",
+  "t87_try_in_loop_handler_breaks": "the only way out is the break, after risky with f = unescape",
+  "t88_try_in_loop_handler_breaks_b": "pass 2: f = len when risky raises",
+  "t95_try_in_lambda_default": "the default is evaluated with f = unescape",
+  "t97_del_in_handler": "after the handler f is unbound (NameError) or unescape",
+  "t99_return_in_try_no_finally_outer_finally": "docstring: the inner except arm is read wide (no raise point) and falls to the finally",
+  "l01_chain_to_lib_len1": "unescape reaches a0 after 1 passes",
+  "l02_chain_to_lib_len2": "unescape reaches a0 after 2 passes",
+  "l03_chain_to_lib_len3": "unescape reaches a0 after 3 passes",
+  "l04_chain_to_lib_len4": "unescape reaches a0 after 4 passes",
+  "l05_chain_to_lib_len5": "unescape reaches a0 after 5 passes",
+  "l06_chain_to_lib_len6": "unescape reaches a0 after 6 passes",
+  "l51_nested_1_suppress_continue": "f(x) after the block is reached only from a raise point in it; none in the block can raise",
+  "l52_nested_2_suppress_continue": "f(x) after the block is reached only from a raise point in it; none in the block can raise",
+  "l53_nested_3_suppress_continue": "f(x) after the block is reached only from a raise point in it; none in the block can raise",
+  "l54_nested_4_suppress_continue": "f(x) after the block is reached only from a raise point in it; none in the block can raise",
+  "l55_nested_5_suppress_continue": "f(x) after the block is reached only from a raise point in it; none in the block can raise",
+  "l56_nested_6_suppress_continue": "f(x) after the block is reached only from a raise point in it; none in the block can raise",
+  "l71_for_else_continue_finally": "zero passes: len",
+  "l73_two_readings_then_try": "third pass",
+  "d_partitions_m": "both m and k must be given (rule: present m, k)",
+  "d_open_var": "literal_only rule: only a written value counts",
+  "d_format_held_in_var": "a format string held in a variable: documented as not seen",
+  "d_kmeans_in_class_attr": "attributes are documented as not followed",
+  "d_nested_function_enclosing_rebound_later": "inner runs after f = len (closures read the cell when called)",
+  "d_module_function_later_rebind": "docstring: judged by the binding where the function is written (f unbound there)"
+ }
+}

@@ -1,0 +1,1108 @@
+{
+ "no": {
+  "D03_wn_true": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(True)\n",
+  "D04_wn_2_5": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(2.5)\n",
+  "D05_wn_1e2": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(1e2)\n",
+  "D06_wn_1j": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(1j)\n",
+  "D07_wn_neg1j": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(-1j)\n",
+  "D08_wn_str": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply('3')\n",
+  "D09_wn_list": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply([1, 2])\n",
+  "D11_wn_absent": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply()\n",
+  "D19_wn_csr": "import scipy.sparse as sp\nA = sp.csr_array(d)\nB = A.multiply(100)\n",
+  "D23_poly_polygon_n3": "from sympy.geometry.polygon import Polygon\nt = Polygon(a, b, c, n=3)\nr = t.inradius\n",
+  "D27_poly_2pts": "from sympy import Polygon, Point\nt = Polygon(a, b)\nr = t.inradius\n",
+  "D28_poly_4pts": "from sympy import Polygon, Point\nt = Polygon(a, b, c, e)\nr = t.inradius\n",
+  "D36_iso_10": "from sklearn.manifold import Isomap\nm = Isomap(n_components=10)\n",
+  "D42_kpca_pos10": "from sklearn.decomposition import KernelPCA\nm = KernelPCA(10)\n",
+  "D43_kpca_default": "from sklearn.decomposition import KernelPCA\nm = KernelPCA()\n",
+  "D44_kpca_none": "from sklearn.decomposition import KernelPCA\nm = KernelPCA(None)\n",
+  "D49_kpca_dense": "from sklearn.decomposition import KernelPCA\nm = KernelPCA(5, eigen_solver='dense')\n",
+  "D50_iso_dense": "from sklearn.manifold import Isomap\nm = Isomap(n_components=2, eigen_solver='dense')\n",
+  "D52_kpca_arpack_no_nc": "from sklearn.decomposition import KernelPCA\nm = KernelPCA(eigen_solver='arpack')\n",
+  "D76_anf_symbol": "from sympy import Symbol\na = Symbol('a')\nr = a.to_anf()\n",
+  "E20_limit_no_max": "from sympy import limit, sin, Symbol\nx = Symbol('x')\nv = limit(sin(x) / x, x, 0)\n",
+  "E42_poly_circumcenter": "import sympy\nt = sympy.Polygon(a, b, c)\nx = t.circumcenter\n",
+  "E43_poly_area": "from sympy import Polygon, Point\nt = Polygon(p, q, r)\nx = t.area\n",
+  "E45_iso_pipeline_12": "from sklearn.pipeline import Pipeline\nfrom sklearn.manifold import Isomap\np = Pipeline([('iso', Isomap(n_components=12))])\n",
+  "E48_wn_tocsr": "from scipy.sparse import lil_array\nA = lil_array(d)\nC = A.tocsr()\nB = C.multiply(100)\n",
+  "C03_erosion_brute": "from scipy import ndimage\nr = ndimage.binary_erosion(a, s, iterations=2, origin=1, brute_force=True)\n"
+ },
+ "yes": {
+  "D01_wn_100": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D02_wn_neg3": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(-3)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D10_wn_var": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(k)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D12_wn_kw": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(other=100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D13_wn_star": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(*args)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D14_wn_kwargs": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(**kw)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D15_wn_dot_matrix": [
+   "from scipy.sparse import lil_matrix\nA = lil_matrix(d)\nB = A.dot(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D16_wn_op": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A * 100\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D17_wn_plus": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(+7)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D18_wn_hex": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(0x10)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D20_wn_copy": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.copy().multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "D21_poly_sympy": [
+   "from sympy import Polygon, Point\nt = Polygon(a, b, c)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D22_poly_geometry_n0": [
+   "from sympy.geometry import Polygon\nt = Polygon(a, b, c, n=0)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D24_poly_n_var": [
+   "from sympy import Polygon, Point\nt = Polygon(a, b, c, n=k)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D25_poly_kwargs": [
+   "from sympy import Polygon, Point\nt = Polygon(a, b, c, **kw)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D26_poly_star": [
+   "from sympy import Polygon, Point\nt = Polygon(*pts)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D29_poly_module_attr": [
+   "import sympy\nt = sympy.Polygon(a, b, c)\nr = t.excenters\n",
+   "k_30_triangle_excenters"
+  ],
+  "D30_poly_geometry_alias": [
+   "import sympy.geometry as g\nt = g.Polygon(a, b, c)\nr = t.incircle\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D31_poly_3_plus_star": [
+   "from sympy import Polygon, Point\nt = Polygon(a, b, c, *rest)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D32_poly_n_none": [
+   "from sympy import Polygon, Point\nt = Polygon(a, b, c, n=None)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D33_poly_star_n0": [
+   "from sympy import Polygon, Point\nt = Polygon(*pts, n=0)\nr = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D34_poly_polygon_path": [
+   "from sympy.geometry.polygon import Polygon\nt = Polygon(a, b, c, n=0)\nr = t.exradii\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "D35_iso_9": [
+   "from sklearn.manifold import Isomap\nm = Isomap(n_components=9)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D37_iso_default": [
+   "from sklearn.manifold import Isomap\nm = Isomap()\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D38_iso_var": [
+   "from sklearn.manifold import Isomap\nm = Isomap(n_components=k)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D39_iso_kwargs": [
+   "from sklearn.manifold import Isomap\nm = Isomap(**kw)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D40_iso_star": [
+   "from sklearn.manifold import Isomap\nm = Isomap(*a)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D41_kpca_pos5": [
+   "from sklearn.decomposition import KernelPCA\nm = KernelPCA(5)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D45_kpca_kw9": [
+   "from sklearn.decomposition import KernelPCA\nm = KernelPCA(n_components=9)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D46_kpca_var": [
+   "from sklearn.decomposition import KernelPCA\nm = KernelPCA(k)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D47_kpca_star": [
+   "from sklearn.decomposition import KernelPCA\nm = KernelPCA(*a)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D48_kpca_kwargs": [
+   "from sklearn.decomposition import KernelPCA\nm = KernelPCA(**kw)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D51_iso_arpack_20": [
+   "from sklearn.manifold import Isomap\nm = Isomap(n_components=20, eigen_solver='arpack')\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "D53_dense_diag": [
+   "from sympy.matrices.dense import diag\nM = diag(1, 0)\np = M.charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "D54_dense_eye_pow": [
+   "from sympy.matrices.dense import eye\nE = eye(3)\nR = E.pow(-1)\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "D55_gc_home": [
+   "from shapely.geometry.collection import GeometryCollection\ng = GeometryCollection(parts)\nh = g.normalize()\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "D56_mdm_home": [
+   "from sympy.matrices.dense import MutableDenseMatrix\nM = MutableDenseMatrix(rows)\np = M.charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "D57_imm_home_pow": [
+   "from sympy.matrices.immutable import ImmutableDenseMatrix\nM = ImmutableDenseMatrix(rows)\nR = M.pow(-2)\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "D58_logic_and": [
+   "from sympy.logic import And\ne = And(x, y)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D59_anf_And_sympy": [
+   "from sympy import And\ne = And(x, y)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D67_anf_And_mod_sympy_logic": [
+   "import sympy.logic as L\nr = L.And(x, y).to_anf(deep=False)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D60_anf_Or_sympy_logic": [
+   "from sympy.logic import Or\ne = Or(x, y)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D68_anf_Or_mod_sympy_logic_boolalg": [
+   "import sympy.logic.boolalg as L\nr = L.Or(x, y).to_anf(deep=False)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D61_anf_Xor_sympy_logic_boolalg": [
+   "from sympy.logic.boolalg import Xor\ne = Xor(x, y)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D69_anf_Xor_mod_sympy": [
+   "import sympy as L\nr = L.Xor(x, y).to_anf(deep=False)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D62_anf_Not_sympy": [
+   "from sympy import Not\ne = Not(x)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D70_anf_Not_mod_sympy_logic": [
+   "import sympy.logic as L\nr = L.Not(x).to_anf(deep=False)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D63_anf_Nand_sympy_logic": [
+   "from sympy.logic import Nand\ne = Nand(x, y)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D71_anf_Nand_mod_sympy_logic_boolalg": [
+   "import sympy.logic.boolalg as L\nr = L.Nand(x, y).to_anf(deep=False)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D64_anf_Nor_sympy_logic_boolalg": [
+   "from sympy.logic.boolalg import Nor\ne = Nor(x, y)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D72_anf_Nor_mod_sympy": [
+   "import sympy as L\nr = L.Nor(x, y).to_anf(deep=False)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D65_anf_Implies_sympy": [
+   "from sympy import Implies\ne = Implies(x, y)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D73_anf_Implies_mod_sympy_logic": [
+   "import sympy.logic as L\nr = L.Implies(x, y).to_anf(deep=False)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D66_anf_Equivalent_sympy_logic": [
+   "from sympy.logic import Equivalent\ne = Equivalent(x, y)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D74_anf_Equivalent_mod_sympy_logic_boolalg": [
+   "import sympy.logic.boolalg as L\nr = L.Equivalent(x, y).to_anf(deep=False)\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D75_anf_fn_one": [
+   "from sympy.logic.boolalg import to_anf, ITE\nr = to_anf(ITE(a, b, c))\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "D77_seg_mpoly": [
+   "from shapely import MultiPolygon\nm = MultiPolygon(ps)\ns = m.segmentize(1.0)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "D78_wn_lilmatrix_kw_neg": [
+   "from scipy.sparse import lil_matrix\nA = lil_matrix(d)\nB = A.dot(other=-5)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E01_fn": [
+   "from scipy.sparse import lil_array\ndef f(d):\n    A = lil_array(d)\n    return A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E02_method": [
+   "import scipy.sparse as sp\nclass C:\n    def run(self, d):\n        A = sp.lil_matrix(d)\n        return A.dot(-2)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E03_for": [
+   "from scipy.sparse import lil_array\nfor d in ds:\n    A = lil_array(d)\n    A.multiply(3)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E04_with": [
+   "from scipy.sparse import lil_array\nwith open(fn) as fh:\n    A = lil_array(load(fh))\n    B = A.multiply(5)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E05_try_none": [
+   "try:\n    from scipy.sparse import lil_array\nexcept ImportError:\n    lil_array = None\nA = lil_array(d)\nB = A.multiply(7)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E06_comp": [
+   "from scipy.sparse import lil_array\nout = [lil_array(d).multiply(2) for d in ds]\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E07_handed_map": [
+   "from scipy.sparse import lil_array\nA = lil_array(d)\nout = list(map(A.multiply, [100, 200]))\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E09_poly_module_fn": [
+   "from sympy import Polygon, Point\nt = Polygon(p, q, r)\ndef rad():\n    return t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E10_poly_if": [
+   "from sympy import Polygon, Point\nif flag:\n    t = Polygon(p, q, r)\nelse:\n    t = Polygon(p, q, r, s)\nx = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E11_poly_loop_star": [
+   "from sympy import Polygon, Point\nfor pts in data:\n    t = Polygon(*pts)\n    print(t.incircle)\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E12_iso_const": [
+   "from sklearn.manifold import Isomap\nk = 9\nm = Isomap(n_components=k)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E13_kpca_param": [
+   "from sklearn.decomposition import KernelPCA\ndef build(n=5):\n    return KernelPCA(n)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E14_iso_comp": [
+   "from sklearn.manifold import Isomap\nmodels = [Isomap(n_components=c) for c in (2, 3)]\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E15_iso_with": [
+   "from sklearn.manifold import Isomap\nwith ctx:\n    m = Isomap()\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E16_iso_try_none": [
+   "try:\n    from sklearn.manifold import Isomap\nexcept ImportError:\n    Isomap = None\nm = Isomap(n_components=3)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E17_kpca_attr": [
+   "from sklearn.decomposition import KernelPCA\nclass Emb:\n    def __init__(self):\n        self.m = KernelPCA(3)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E18_Limit_fn": [
+   "from sympy import Limit, Max, Symbol\nx = Symbol('x')\ndef f(p):\n    return Limit(Max(x, 2), x, p).doit()\n",
+   "k_25_limit_max_left"
+  ],
+  "E19_limit_var": [
+   "from sympy import limit, Max, Symbol\nx = Symbol('x')\nexpr = Max(x, 2)\nv = limit(expr, x, 1)\n",
+   "k_25_limit_max_left"
+  ],
+  "E21_limit_loop_dir": [
+   "from sympy import limit, Max, Symbol\nx = Symbol('x')\nfor d in ('+', '-'):\n    v = limit(Max(x, 0), x, 1, d)\n",
+   "k_25_limit_max_left"
+  ],
+  "E22_sp_limit_min": [
+   "import sympy as sp\nx = sp.Symbol('x')\nv = sp.limit(sp.Min(x, 2), x, 1)\n",
+   "k_25_limit_max_left"
+  ],
+  "E23_anf_fn": [
+   "from sympy import And, ITE\ndef g(a, b, c, d):\n    e = And(a, ITE(b, c, d))\n    return e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "E24_anf_method": [
+   "from sympy.logic.boolalg import Or\nclass T:\n    def m(self, a, b):\n        e = Or(a, b)\n        return e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "E25_anf_try": [
+   "from sympy import Or\ntry:\n    e = Or(a, b)\nexcept TypeError:\n    e = None\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "E26_anf_comp": [
+   "from sympy import Xor\nr = [Xor(a, b).to_anf() for a in xs]\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "E27_anf_if_two_classes": [
+   "from sympy import Not, Nand\nif cond:\n    e = Not(a)\nelse:\n    e = Nand(a, b)\nr = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "E28_gc_home_fn": [
+   "from shapely.geometry.collection import GeometryCollection\ndef f(gs):\n    g = GeometryCollection(gs)\n    return g.normalize()\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "E29_mpoly_geom_seg": [
+   "from shapely.geometry import MultiPolygon\nmp = MultiPolygon(polys)\ns = mp.segmentize(1.0)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "E30_mpoly_with": [
+   "import shapely\nwith ctx:\n    mp = shapely.MultiPolygon(polys)\n    s = mp.segmentize(0.5)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "E31_diag_home_pow_op": [
+   "from sympy.matrices.dense import diag\nM = diag(1, 0)\nR = M ** -1\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "E32_diag_home_pow": [
+   "from sympy.matrices.dense import diag\ndef inv(a):\n    M = diag(a, 0)\n    return M.pow(-1)\n",
+   "k_10_matrix_pow_singular"
+  ],
+  "E33_while_break": [
+   "from scipy.sparse import lil_array\nwhile True:\n    A = lil_array(d)\n    B = A.dot(4)\n    break\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E34_try_finally": [
+   "from scipy.sparse import lil_array\ntry:\n    A = lil_array(d)\nfinally:\n    pass\nB = A.multiply(3)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E35_match": [
+   "from sympy import Polygon, Point\nmatch kind:\n    case 'tri':\n        t = Polygon(p, q, r)\n    case _:\n        t = None\nx = t.inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E36_lambda": [
+   "from scipy.sparse import lil_array\nf = lambda d: lil_array(d).multiply(9)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E37_closure": [
+   "from scipy.sparse import lil_array\ndef outer(d):\n    A = lil_array(d)\n    def inner():\n        return A.multiply(2)\n    return inner\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E38_decorated": [
+   "import functools\nfrom sklearn.manifold import Isomap\n@functools.lru_cache\ndef emb():\n    return Isomap(n_components=3)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E39_async": [
+   "from sklearn.decomposition import KernelPCA\nasync def f():\n    m = KernelPCA(2)\n    return m\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E40_poly_fallback": [
+   "try:\n    from sympy.geometry import Polygon\nexcept ImportError:\n    from sympy import Polygon\nt = Polygon(p, q, r)\nx = t.excenters\n",
+   "k_30_triangle_excenters"
+  ],
+  "E41_poly_n0_fn": [
+   "from sympy import Polygon, Point\ndef tri(a, b, c):\n    return Polygon(a, b, c, n=0).inradius\n",
+   "r2_05_sympy_inradius_sign"
+  ],
+  "E44_kpca_dict": [
+   "from sklearn.decomposition import KernelPCA\nmodels = {'k': KernelPCA(n_components=3)}\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E46_wn_module_const": [
+   "from scipy.sparse import lil_array\nFACT = 100\nA = lil_array(d)\nB = A.multiply(FACT)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E47_wn_setitem": [
+   "import numpy as np\nimport scipy.sparse as sp\nA = sp.lil_matrix((3, 3), dtype=np.int8)\nA[0, 0] = 1\nB = A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E49_anf_implies_with": [
+   "from sympy.logic import Implies\nwith ctx:\n    e = Implies(a, b)\n    r = e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "E50_anf_equiv_class": [
+   "from sympy.logic.boolalg import Equivalent\nclass Q:\n    def f(self):\n        e = Equivalent(a, b)\n        return e.to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "E51_kpca_try_else": [
+   "try:\n    from sklearn.decomposition import KernelPCA\nexcept ImportError:\n    raise\nelse:\n    m = KernelPCA(4)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "C01_ridge_reg_auto_icpt": [
+   "from sklearn.linear_model import ridge_regression\nc, b = ridge_regression(X, y, 1.0, sample_weight=w, return_intercept=True)\n",
+   "k_50_sag_saga_sample_weight"
+  ],
+  "C02_r2_force_finite_false": [
+   "from sklearn.metrics import r2_score\ns = r2_score(y, p, force_finite=False)\n",
+   "k_49_r2_score_constant_float"
+  ],
+  "C04_genlaguerre_350": [
+   "from scipy.special import roots_genlaguerre\nx, w = roots_genlaguerre(350, 100.0)\n",
+   "r2_03_roots_laguerre_nan"
+  ],
+  "C05_open_a_plus": [
+   "f = open(fn, 'a+', encoding='utf-16')\n",
+   "r2_33_utf16_incremental_no_bom"
+  ]
+ },
+ "levels": {
+  "D01_wn_100": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D02_wn_neg3": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D10_wn_var": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "D12_wn_kw": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D13_wn_star": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "D14_wn_kwargs": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "D15_wn_dot_matrix": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D16_wn_op": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "D17_wn_plus": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D18_wn_hex": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D20_wn_copy": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "D21_poly_sympy": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "D22_poly_geometry_n0": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "D24_poly_n_var": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "D25_poly_kwargs": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "D26_poly_star": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "D29_poly_module_attr": [
+   [
+    "k_30_triangle_excenters",
+    "call"
+   ]
+  ],
+  "D30_poly_geometry_alias": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "D31_poly_3_plus_star": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "D32_poly_n_none": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "D33_poly_star_n0": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "D34_poly_polygon_path": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "D35_iso_9": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "D37_iso_default": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "D38_iso_var": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D39_iso_kwargs": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D40_iso_star": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "D41_kpca_pos5": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "D45_kpca_kw9": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "D46_kpca_var": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D47_kpca_star": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D48_kpca_kwargs": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "D51_iso_arpack_20": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "D53_dense_diag": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "D54_dense_eye_pow": [
+   [
+    "k_10_matrix_pow_singular",
+    "call"
+   ]
+  ],
+  "D55_gc_home": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "D56_mdm_home": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "D57_imm_home_pow": [
+   [
+    "k_10_matrix_pow_singular",
+    "call"
+   ]
+  ],
+  "D58_logic_and": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D59_anf_And_sympy": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D67_anf_And_mod_sympy_logic": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D60_anf_Or_sympy_logic": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D68_anf_Or_mod_sympy_logic_boolalg": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D61_anf_Xor_sympy_logic_boolalg": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D69_anf_Xor_mod_sympy": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D62_anf_Not_sympy": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D70_anf_Not_mod_sympy_logic": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D63_anf_Nand_sympy_logic": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D71_anf_Nand_mod_sympy_logic_boolalg": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D64_anf_Nor_sympy_logic_boolalg": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D72_anf_Nor_mod_sympy": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D65_anf_Implies_sympy": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D73_anf_Implies_mod_sympy_logic": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D66_anf_Equivalent_sympy_logic": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D74_anf_Equivalent_mod_sympy_logic_boolalg": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D75_anf_fn_one": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "D77_seg_mpoly": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "D78_wn_lilmatrix_kw_neg": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E01_fn": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E02_method": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E03_for": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E04_with": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E05_try_none": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "E06_comp": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E07_handed_map": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "E09_poly_module_fn": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "E10_poly_if": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "E11_poly_loop_star": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "E12_iso_const": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "E13_kpca_param": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "E14_iso_comp": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "E15_iso_with": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E16_iso_try_none": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "E17_kpca_attr": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E18_Limit_fn": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "E19_limit_var": [
+   [
+    "k_25_limit_max_left",
+    "maybe"
+   ]
+  ],
+  "E21_limit_loop_dir": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "E22_sp_limit_min": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "E23_anf_fn": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "E24_anf_method": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "E25_anf_try": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "maybe"
+   ]
+  ],
+  "E26_anf_comp": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "E27_anf_if_two_classes": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "maybe"
+   ]
+  ],
+  "E28_gc_home_fn": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "E29_mpoly_geom_seg": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "E30_mpoly_with": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "E31_diag_home_pow_op": [
+   [
+    "k_10_matrix_pow_singular",
+    "maybe"
+   ]
+  ],
+  "E32_diag_home_pow": [
+   [
+    "k_10_matrix_pow_singular",
+    "call"
+   ]
+  ],
+  "E33_while_break": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E34_try_finally": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E35_match": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "maybe"
+   ]
+  ],
+  "E36_lambda": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E37_closure": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E38_decorated": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E39_async": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E40_poly_fallback": [
+   [
+    "k_30_triangle_excenters",
+    "maybe"
+   ]
+  ],
+  "E41_poly_n0_fn": [
+   [
+    "r2_05_sympy_inradius_sign",
+    "call"
+   ]
+  ],
+  "E44_kpca_dict": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E46_wn_module_const": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "E47_wn_setitem": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E49_anf_implies_with": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "E50_anf_equiv_class": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "E51_kpca_try_else": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "C01_ridge_reg_auto_icpt": [
+   [
+    "k_50_sag_saga_sample_weight",
+    "call"
+   ]
+  ],
+  "C02_r2_force_finite_false": [
+   [
+    "k_49_r2_score_constant_float",
+    "call"
+   ]
+  ],
+  "C04_genlaguerre_350": [
+   [
+    "r2_03_roots_laguerre_nan",
+    "call"
+   ]
+  ],
+  "C05_open_a_plus": [
+   [
+    "r2_33_utf16_incremental_no_bom",
+    "call"
+   ]
+  ]
+ },
+ "wish": [
+  "D32_poly_n_none",
+  "E07_handed_map"
+ ]
+}

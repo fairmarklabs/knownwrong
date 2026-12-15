@@ -1,0 +1,1186 @@
+{
+ "no": {
+  "C01_simplify_method_near": "from shapely import Polygon\np = Polygon(c)\ns = p.simplify(1, False)\n",
+  "C02_Limit_besselj_near": "from sympy import Limit, sin, Symbol\nx = Symbol('x')\nL = Limit(sin(x) / x, x, 0)\n",
+  "C03_berkowitz_near": "from sympy import Matrix\nM = Matrix([[1, 2], [3, 4]])\np = M.berkowitz_det()\n",
+  "C04_boltzmann_logsf_near": "from scipy.stats import boltzmann\nr = boltzmann.logpmf(k, lam, N)\n",
+  "C05_triang_logsf_near": "import scipy.stats as st\nrv = st.triang(0.5)\nr = rv.logsf(x)\n",
+  "C06_zipf_isf_near": "from scipy import stats\nk = stats.zipf.sf(10, 1.5)\n",
+  "C07_swapcase_near": "import numpy as np\nr = np.strings.center(a, 5)\n",
+  "C08_hankel2_near": "from scipy.special import hankel2e\nh = hankel2e(10, 0.1)\n",
+  "C09_lil_multiply_near": "import scipy.sparse as sp\nA = sp.csr_array(d)\nB = A.multiply(100)\n",
+  "C10_ZoomFFT_near": "from scipy.signal import ZoomFFT\nt = ZoomFFT(8, [0.1, 0.3], 1, fs=2)\n",
+  "C11_segmentize_near": "from shapely import LineString\ng = LineString(pts)\nh = g.simplify(1, False)\n",
+  "C12_normalize_near": "import shapely\np = shapely.Point(1, 2)\nq = p.normalize()\n",
+  "C13_kpca_near": "from sklearn.decomposition import KernelPCA\nk = KernelPCA(n_components=1, eigen_solver='dense')\n",
+  "C14_eval_near": "from scipy.special import eval_hermite\ny = eval_hermite(3, 0.5)\n",
+  "C15_beta_near": "from scipy.special import betainc\nb = betainc(0.153, 1e5, 0.5)\n",
+  "C16_Limit_piecewise_near": "from sympy import Limit, sin, Symbol\nx = Symbol('x')\nL = Limit(sin(x), x, 2, '-')\n",
+  "C17_Limit_max_near": "from sympy import Limit, Max, Symbol\nx = Symbol('x', real=True)\nL = Limit(Max(x, 0), x, 1)\n",
+  "E12_multipoly_pt_false": "from shapely.geometry import MultiPolygon\nm = MultiPolygon(ps)\ns = m.simplify(0.5, preserve_topology=False)\n",
+  "E15_attr_object_not_followed": "import scipy.sparse as sp\nclass M:\n    def __init__(self, d):\n        self.a = sp.lil_matrix(d)\n    def scale(self):\n        return self.a.multiply(3)\n",
+  "E33_ZoomFFT_no_endpoint": "from scipy.signal import ZoomFFT\nt = ZoomFFT(n, fn, 1)\n",
+  "E36_kpca_randomized": "from sklearn.decomposition import KernelPCA\nk = KernelPCA(n_components=2, eigen_solver='randomized')\n",
+  "E42_frozen": "import scipy.stats as st\nrv = st.boltzmann(0.5, 10)\nr = rv.logsf(3)\n",
+  "E61_partial_zoom_false": "from functools import partial\nfrom scipy.signal import ZoomFFT\nmk = partial(ZoomFFT, 8, [0.1, 0.3], 1, endpoint=False)\n",
+  "E65_param_shadow": "from scipy.special import beta\ndef f(beta):\n    return beta(1, 2)\n",
+  "E66_class_body_name": "import scipy.special as sc\nclass K:\n    h = sc.hankel2\n    def m(self, z):\n        return h(1, z)\n",
+  "E67_local_def": "from scipy.special import hankel1 as h1\ndef hankel2(v, z):\n    return 0\nr = hankel2(1, 2)\n",
+  "E75_loop_var_matrix": "for M in mats:\n    M.berkowitz_charpoly()\n",
+  "E79_Limit_no_name": "from sympy import Limit\nL = Limit(expr, x, 0)\n",
+  "E80_simplify_zero": "from shapely import Polygon\np = Polygon(c)\ns = p.simplify(1, 0)\n",
+  "E83_Limit_max_plus": "from sympy import Limit, Max\nL = Limit(Max(x, 0), x, 1, '+')\n",
+  "E85_point_simplify": "from shapely import Point\ns = Point(0, 0).simplify(1)\n",
+  "E95_lil_method_other": "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.power(2)\n",
+  "E96_after_return": "import scipy.special as sc\ndef f():\n    return 1\n    sc.hankel2(1, 2)\n",
+  "E97_other_lib_title": "from mylib.char import title\nr = title(a)\n",
+  "E98_kpca_other_lib": "from mylib.decomposition import KernelPCA\nk = KernelPCA()\n",
+  "E99_zoom_fft_star_kwonly": "from scipy.signal import zoom_fft\ny = zoom_fft(*a)\n",
+  "E100_logreg_star_kwonly": "from sklearn.linear_model import LogisticRegression\nm = LogisticRegression(*a)\n"
+ },
+ "yes": {
+  "C01_simplify_method_found": [
+   "from shapely import Polygon\np = Polygon(c)\ns = p.simplify(1)\n",
+   "r1_shapely_simplify_displacement:method"
+  ],
+  "C01_simplify_method_path2": [
+   "from shapely.geometry.multipolygon import MultiPolygon\nm = MultiPolygon(ps)\ns = m.simplify(tolerance=1, preserve_topology=True)\n",
+   "r1_shapely_simplify_displacement:method"
+  ],
+  "C02_Limit_besselj_found": [
+   "from sympy import Limit, besselj, Symbol\nx = Symbol('x')\nL = Limit(besselj(0, x) - 1, x, 0)\nv = L.doit()\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "C02_Limit_besselj_path2": [
+   "import sympy.series.limits as sl\nimport sympy\nL = sl.Limit(sympy.besselj(1, t) / t, t, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "C03_berkowitz_found": [
+   "from sympy import Matrix\nM = Matrix([[1, 2], [3, 4]])\np = M.berkowitz_charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "C03_berkowitz_path2": [
+   "from sympy.matrices import ImmutableDenseMatrix as IM\np = IM(rows).berkowitz_charpoly(lam)\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "C04_boltzmann_logsf_found": [
+   "from scipy.stats import boltzmann\nr = boltzmann.logsf(k, lam, N)\n",
+   "r2_16_boltzmann_sf"
+  ],
+  "C04_boltzmann_logsf_path2": [
+   "import scipy.stats.distributions as d\nr = d.boltzmann.logsf(k, lam, N)\n",
+   "r2_16_boltzmann_sf"
+  ],
+  "C05_triang_logsf_found": [
+   "import scipy.stats as st\nr = st.triang.logsf(x, 0.5)\n",
+   "r2_17_triang_sf"
+  ],
+  "C05_triang_logsf_path2": [
+   "from scipy.stats.distributions import triang\nr = triang.logsf(x, c)\n",
+   "r2_17_triang_sf"
+  ],
+  "C06_zipf_isf_found": [
+   "from scipy import stats\nk = stats.zipf.isf(1e-9, 1.0001)\n",
+   "r2_18_zipf_ppf_hang"
+  ],
+  "C06_zipf_isf_path2": [
+   "from scipy.stats.distributions import zipf\nk = zipf.isf(q, a)\n",
+   "r2_18_zipf_ppf_hang"
+  ],
+  "C07_swapcase_found": [
+   "import numpy as np\nr = np.strings.swapcase(a)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "C07_title_path2": [
+   "from numpy.char import title\nr = title(a)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "C08_hankel2_found": [
+   "from scipy.special import hankel2\nh = hankel2(10, 0.1)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "C08_hankel2_path2": [
+   "import scipy.special.basic as b\nh = b.hankel2(1, z)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "C09_lil_multiply_found": [
+   "import numpy as np, scipy.sparse as sp\nA = sp.lil_array(np.eye(2, dtype='int8'))\nB = A.multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "C09_lil_multiply_path2": [
+   "from scipy.sparse.lil import lil_matrix\nB = lil_matrix(d).multiply(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "C10_ZoomFFT_found": [
+   "from scipy.signal import ZoomFFT\nt = ZoomFFT(8, [0.1, 0.3], 1, fs=2, endpoint=True)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "C10_ZoomFFT_path2": [
+   "import scipy.signal as s\nt = s.ZoomFFT(n, fn, endpoint=True)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "C11_segmentize_found": [
+   "from shapely import LineString\ng = LineString(pts)\nh = g.segmentize(1)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "C11_segmentize_path2": [
+   "from shapely.geometry.multilinestring import MultiLineString\nh = MultiLineString(ls).segmentize(max_segment_length=2)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "C12_normalize_found": [
+   "import shapely\np = shapely.Polygon(c)\nq = p.normalize()\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "C12_normalize_path2": [
+   "from shapely.geometry.polygon import Polygon\nq = Polygon(c).normalize()\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "C13_kpca_arpack_found": [
+   "from sklearn.decomposition import KernelPCA\nk = KernelPCA(n_components=1, eigen_solver='arpack')\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "C13_kpca_auto_path2": [
+   "import sklearn.decomposition as dec\nk = dec.KernelPCA(2, kernel='rbf')\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "C14_eval_chebyu_found": [
+   "from scipy.special import eval_chebyu\ny = eval_chebyu(16.86, -0.724)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "C14_eval_jacobi_path2": [
+   "import scipy.special as sc\ny = sc.eval_jacobi(n, 0.5, 0.5, t)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "C15_beta_found": [
+   "from scipy.special import beta\nb = beta(0.153, 1e5)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "C15_beta_path2": [
+   "import scipy.special as sc\nb = sc.beta(a, b)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "C16_Limit_piecewise_found": [
+   "from sympy import Limit, Piecewise, Symbol\nx = Symbol('x', real=True)\nL = Limit(Piecewise((x, x < 2), (5, True)), x, 2, '-')\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "C16_Limit_piecewise_path2": [
+   "import sympy\nL = sympy.series.Limit(sympy.Piecewise((x, x < 2), (5, True)), x, 2, dir='-')\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "C17_Limit_max_found": [
+   "from sympy import Limit, Max, Symbol\nx = Symbol('x', real=True)\nL = Limit(Max(x, 0), x, 1, '-')\n",
+   "k_25_limit_max_left"
+  ],
+  "C17_Limit_max_path2": [
+   "from sympy.series.limits import Limit\nfrom sympy import Min\nL = Limit(Min(x, 2), x, 1, dir='+-')\n",
+   "k_25_limit_max_left"
+  ],
+  "R01_k22_default_dir": [
+   "from sympy import limit, Piecewise, Symbol\nx = Symbol('x', real=True)\nr = limit(Piecewise((1, x <= 0), (2, True)), x, 0)\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "R02_k22_plus_dir": [
+   "from sympy import limit, Piecewise, Symbol\nx = Symbol('x', real=True)\nr = limit(Piecewise((x, x <= 0), (x + 3, True)), x, 0, '+')\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "R03_k13_sh_chebyu": [
+   "from scipy.special import eval_sh_chebyu\ny = eval_sh_chebyu(16.86, 0.138)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "R04_k13_sh_jacobi": [
+   "from scipy.special import eval_sh_jacobi\ny = eval_sh_jacobi(16.86, 2.0, 1.0, 0.138)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "R05_k31_valid": [
+   "from sympy.logic.inference import valid\nr = valid(f)\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "R06_k31_entails": [
+   "from sympy.logic.inference import entails\nr = entails(g, [f])\n",
+   "k_31_satisfiable_ite_dpll2"
+  ],
+  "R07_k33_simplify_logic": [
+   "from sympy import simplify_logic\nr = simplify_logic(e, 'dnf', dontcare=d)\n",
+   "k_33_sopform_not_minimal"
+  ],
+  "R08_k34_method": [
+   "from sympy import ITE, symbols\na, b, c = symbols('a b c')\nr = ITE(a, b, c).to_anf()\n",
+   "k_34_to_anf_keeps_ite"
+  ],
+  "R09_k30_polygon": [
+   "from sympy import Polygon, Point\nt = Polygon(Point(0, 0), Point(4, 0), Point(0, 3))\ne = t.excenters\n",
+   "k_30_triangle_excenters"
+  ],
+  "R10_r1_simplify_false": [
+   "import shapely\ns = shapely.simplify(poly, 1, preserve_topology=False)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "R11_r1_linearring_method": [
+   "from shapely import LinearRing\nr = LinearRing(c).simplify(1)\n",
+   "r1_shapely_simplify_displacement"
+  ],
+  "R12_r2_42_polygon_method": [
+   "from shapely import Polygon\nh = Polygon(c).segmentize(1)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "R13_r2_37_lil_dot": [
+   "import scipy.sparse as sp\nB = sp.lil_array(d).dot(100)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "R14_r2_44_isomap": [
+   "from sklearn.manifold import Isomap\ny = Isomap(n_components=1, eigen_solver='arpack').fit_transform(X)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "R15_r2_24_chararray": [
+   "import numpy as np\nr = np.char.array(a).upper()\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "R16_r2_37_multiply_matrix_level": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(other)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E01_func": [
+   "from scipy.special import hankel2\ndef f(z):\n    return hankel2(10, z)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "E02_method_module_alias": [
+   "import scipy.special as sc\nclass A:\n    def g(self, z):\n        return sc.hankel2(1, z)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "E03_loop": [
+   "import scipy.special\nout = []\nfor z in zs:\n    out.append(scipy.special.beta(a, z))\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E04_with": [
+   "import numpy as np\nwith open(p) as fh:\n    r = np.strings.swapcase(np.array(fh.read().split()))\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "E05_try_fallback_both_rule": [
+   "try:\n    from numpy.strings import capitalize\nexcept ImportError:\n    from numpy.char import capitalize\nr = capitalize(a)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "E06_try_fallback_none": [
+   "try:\n    from scipy.special import hankel2\nexcept ImportError:\n    hankel2 = None\nr = hankel2(1, z)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "E07_listcomp": [
+   "from scipy import stats\nr = [stats.boltzmann.logsf(k, 0.9, 100) for k in ks]\n",
+   "r2_16_boltzmann_sf"
+  ],
+  "E08_map": [
+   "import scipy.special as sc\nr = list(map(sc.eval_chebyu, ns, xs))\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E09_partial": [
+   "from functools import partial\nimport scipy.special\nf = partial(scipy.special.beta, 0.153)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E10_key": [
+   "import numpy as np\nr = sorted(words, key=np.char.title)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "E11_obj_global_in_func": [
+   "from shapely.geometry import Polygon\npoly = Polygon(coords)\ndef simp():\n    return poly.simplify(0.5)\n",
+   "r1_shapely_simplify_displacement:method"
+  ],
+  "E13_obj_flag_var": [
+   "import shapely\np = shapely.Polygon(c)\ns = p.simplify(1, preserve_topology=flag)\n",
+   "r1_shapely_simplify_displacement:method"
+  ],
+  "E14_seg_linestring_inline": [
+   "from shapely import LineString\nh = LineString(pts).segmentize(1)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "E16_normalize_multipolygon": [
+   "import shapely.geometry\ng = shapely.geometry.MultiPolygon(polys)\nh = g.normalize()\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "E18_lil_var_factor": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d)\nB = A.multiply(k)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E19_lil_copy": [
+   "import scipy.sparse as sp\nA = sp.lil_array(d).copy()\nB = A.multiply(2)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E20_lil_T": [
+   "import scipy.sparse as sp\nB = sp.lil_matrix(d).T.multiply(2)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E22_eye_factory": [
+   "from sympy import eye, Symbol\nx = Symbol('x')\np = eye(3).berkowitz_charpoly(x)\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "E23_immutable": [
+   "import sympy as sp\np = sp.ImmutableMatrix(m).berkowitz_charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "E25_Limit_var_expr": [
+   "from sympy import Limit, besselj, Symbol\nx = Symbol('x')\ne = besselj(0, x) - 1\nL = Limit(e, x, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "E29_Limit_series_limits": [
+   "from sympy.series.limits import Limit\nfrom sympy import besselj\nL = Limit(besselj(2, y) / y**2, y, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "E31_ZoomFFT_m_var": [
+   "from scipy.signal import ZoomFFT\nt = ZoomFFT(n, fn, m, endpoint=True)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "E35_kpca_default": [
+   "from sklearn.decomposition import KernelPCA\nk = KernelPCA()\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E37_kpca_var": [
+   "from sklearn.decomposition import KernelPCA\nk = KernelPCA(n_components=2, eigen_solver=solver)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E38_kpca_pipeline": [
+   "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import KernelPCA\np = make_pipeline(StandardScaler(), KernelPCA(n_components=2, eigen_solver='arpack'))\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E39_kpca_kwargs": [
+   "from sklearn import decomposition as d\nk = d.KernelPCA(**kw)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E40_boltz_from": [
+   "from scipy.stats import boltzmann\ndef f(k):\n    return boltzmann.logsf(k, 0.5, 10)\n",
+   "r2_16_boltzmann_sf"
+  ],
+  "E43_zipf_isf_func": [
+   "from scipy.stats import zipf\ndef g(q, a):\n    return zipf.isf(q, a)\n",
+   "r2_18_zipf_ppf_hang"
+  ],
+  "E45_hankel2_as": [
+   "from scipy.special import hankel2 as H2\nh = H2(0, z)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "E47_lambda": [
+   "import numpy as np\nf = lambda s: np.char.title(s)\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "E48_starargs": [
+   "import scipy.special\nb = scipy.special.beta(*ab)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E49_nested_loop_func": [
+   "import scipy.special as sc\ndef f(ns):\n    for n in ns:\n        for t in ts:\n            yield sc.eval_gegenbauer(n, 1.5, t)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E50_alias_assign": [
+   "import scipy.special\nB = scipy.special.beta\nr = B(a, b)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E51_if_arms": [
+   "if fast:\n    from scipy.special import beta as B\nelse:\n    from math import gamma as B\nr = B(1, 2)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E52_linearring_seg": [
+   "from shapely.geometry import LinearRing\nr = LinearRing(c)\nh = r.segmentize(max_segment_length=2)\n",
+   "r2_42_segmentize_zero_length"
+  ],
+  "E55_with_build_use_after": [
+   "import shapely\nwith ctx():\n    p = shapely.Polygon(c)\nq = p.simplify(2)\n",
+   "r1_shapely_simplify_displacement:method"
+  ],
+  "E56_try_build_none": [
+   "import shapely\ntry:\n    p = shapely.Polygon(c)\nexcept Exception:\n    p = None\nq = p.normalize()\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "E57_match_two_lib": [
+   "import scipy.special\nmatch kind:\n    case 'a':\n        f = scipy.special.hankel2\n    case _:\n        f = scipy.special.hankel1\nr = f(1, z)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "E58_dictcomp": [
+   "import scipy.stats as st\nd = {k: st.boltzmann.logsf(k, 0.5, 10) for k in ks if k}\n",
+   "r2_16_boltzmann_sf"
+  ],
+  "E59_genexp": [
+   "import scipy.special as sc\ns = sum(sc.eval_jacobi(n, 0.5, 0.5, t) for t in ts)\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E60_partial_zoom": [
+   "from functools import partial\nfrom scipy.signal import ZoomFFT\nmk = partial(ZoomFFT, 8, [0.1, 0.3], 1, endpoint=True)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "E62_map_swapcase": [
+   "import numpy as np\nr = list(map(np.strings.swapcase, arrs))\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "E63_submit_beta": [
+   "import scipy.special as sc\nfut = pool.submit(sc.beta, a, b)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E69_walrus": [
+   "import scipy.special\nif (b := scipy.special.beta(a, c)) > 0:\n    pass\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E70_lambda_key": [
+   "import scipy.special as sc\nr = sorted(xs, key=lambda v: sc.hankel2(0, v).real)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "E71_async": [
+   "import numpy as np\nasync def g():\n    return np.char.capitalize(await fetch())\n",
+   "r2_24_np_strings_upper_width"
+  ],
+  "E72_decorated": [
+   "import functools\nimport scipy.special as sc\n@functools.lru_cache\ndef f(n):\n    return sc.beta(0.1, n)\n",
+   "k_14_betaln_small_a_large_b"
+  ],
+  "E73_method_builds_lil": [
+   "import scipy.sparse as sp\nclass M:\n    def scale(self, d):\n        a = sp.lil_matrix(d)\n        return a.multiply(3)\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E74_sparse_berk": [
+   "from sympy.matrices import SparseMatrix\np = SparseMatrix(rows).berkowitz_charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "E76_while_lil": [
+   "import scipy.sparse as sp\nA = sp.lil_matrix(d)\nwhile k < 3:\n    B = A.multiply(2)\n    k += 1\n",
+   "r2_37_lil_int8_scalar_mul"
+  ],
+  "E77_kpca_pos": [
+   "from sklearn.decomposition import KernelPCA\nk = KernelPCA(1)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E78_simplify_kw": [
+   "from shapely import Polygon\np = Polygon(c)\ns = p.simplify(tolerance=1, preserve_topology=True)\n",
+   "r1_shapely_simplify_displacement:method"
+  ],
+  "E81_Limit_dir_var": [
+   "from sympy import Limit, Max, Symbol\nx = Symbol('x', real=True)\nL = Limit(Max(x, 0), x, 1, d)\n",
+   "k_25_limit_max_left"
+  ],
+  "E82_sympy_Limit_attr": [
+   "import sympy\nfrom sympy import besselj\nL = sympy.Limit(besselj(0, x) - 1, x, 0)\n",
+   "r2_04_sympy_limit_besselj"
+  ],
+  "E84_try_body": [
+   "try:\n    from scipy.special import hankel2\n    h = hankel2(1, z)\nexcept ImportError:\n    h = None\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "E86_class_built_used_in_other_func": [
+   "from sympy import Matrix\nM = Matrix(rows)\ndef cp():\n    return M.berkowitz_charpoly()\n",
+   "r2_14_sympy_charpoly_typeerror"
+  ],
+  "E87_import_inside_func": [
+   "def f(z):\n    from scipy.special import hankel2\n    return hankel2(0, z)\n",
+   "r2_34_hankel1_real_part"
+  ],
+  "E88_finally": [
+   "import scipy.special as sc\ntry:\n    r = sc.eval_chebys(n, x)\nfinally:\n    done()\n",
+   "k_13_hyp2f1_eval_chebyt"
+  ],
+  "E89_kpca_args_star": [
+   "from sklearn.decomposition import KernelPCA\nk = KernelPCA(*a)\n",
+   "r2_44_pca_arpack_constant"
+  ],
+  "E90_Limit_in_loop": [
+   "from sympy import Limit, Piecewise\nfor p in pts:\n    L = Limit(Piecewise((x, x < p), (5, True)), x, p, '-')\n",
+   "k_22_limit_piecewise_jump"
+  ],
+  "E91_shapely_method_in_comp": [
+   "import shapely\nps = [shapely.Polygon(c) for c in cs]\nq = shapely.Polygon(c0)\nr = [q.normalize() for _ in range(3)]\n",
+   "r2_43_normalize_drops_vertex"
+  ],
+  "E92_multipoly_simplify_pos_true": [
+   "from shapely.geometry import MultiPolygon\nm = MultiPolygon(ps)\ns = m.simplify(0.5, True)\n",
+   "r1_shapely_simplify_displacement:method"
+  ],
+  "E93_ZoomFFT_endpoint_1": [
+   "from scipy.signal import ZoomFFT\nt = ZoomFFT(8, [0.1, 0.3], 1, endpoint=1)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ],
+  "E94_zoom_fft_m_true": [
+   "from scipy.signal import zoom_fft\ny = zoom_fft(x, [0.1, 0.3], True, endpoint=True)\n",
+   "r2_41_zoom_fft_m1_endpoint"
+  ]
+ },
+ "levels": {
+  "C01_simplify_method_found": [
+   [
+    "r1_shapely_simplify_displacement:method",
+    "call"
+   ]
+  ],
+  "C01_simplify_method_path2": [
+   [
+    "r1_shapely_simplify_displacement:method",
+    "call"
+   ]
+  ],
+  "C02_Limit_besselj_found": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "call"
+   ]
+  ],
+  "C02_Limit_besselj_path2": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "call"
+   ]
+  ],
+  "C03_berkowitz_found": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "C03_berkowitz_path2": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "C04_boltzmann_logsf_found": [
+   [
+    "r2_16_boltzmann_sf",
+    "call"
+   ]
+  ],
+  "C04_boltzmann_logsf_path2": [
+   [
+    "r2_16_boltzmann_sf",
+    "call"
+   ]
+  ],
+  "C05_triang_logsf_found": [
+   [
+    "r2_17_triang_sf",
+    "call"
+   ]
+  ],
+  "C05_triang_logsf_path2": [
+   [
+    "r2_17_triang_sf",
+    "call"
+   ]
+  ],
+  "C06_zipf_isf_found": [
+   [
+    "r2_18_zipf_ppf_hang",
+    "call"
+   ]
+  ],
+  "C06_zipf_isf_path2": [
+   [
+    "r2_18_zipf_ppf_hang",
+    "call"
+   ]
+  ],
+  "C07_swapcase_found": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "C07_title_path2": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "C08_hankel2_found": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "C08_hankel2_path2": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "C09_lil_multiply_found": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "C09_lil_multiply_path2": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "C10_ZoomFFT_found": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "call"
+   ]
+  ],
+  "C10_ZoomFFT_path2": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "maybe"
+   ]
+  ],
+  "C11_segmentize_found": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "C11_segmentize_path2": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "C12_normalize_found": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "C12_normalize_path2": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "C13_kpca_arpack_found": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "C13_kpca_auto_path2": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "C14_eval_chebyu_found": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "C14_eval_jacobi_path2": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "C15_beta_found": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "C15_beta_path2": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "C16_Limit_piecewise_found": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "C16_Limit_piecewise_path2": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "C17_Limit_max_found": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "C17_Limit_max_path2": [
+   [
+    "k_25_limit_max_left",
+    "call"
+   ]
+  ],
+  "R01_k22_default_dir": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "R02_k22_plus_dir": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "R03_k13_sh_chebyu": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "R04_k13_sh_jacobi": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "R05_k31_valid": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "R06_k31_entails": [
+   [
+    "k_31_satisfiable_ite_dpll2",
+    "call"
+   ]
+  ],
+  "R07_k33_simplify_logic": [
+   [
+    "k_33_sopform_not_minimal",
+    "call"
+   ]
+  ],
+  "R08_k34_method": [
+   [
+    "k_34_to_anf_keeps_ite",
+    "call"
+   ]
+  ],
+  "R09_k30_polygon": [
+   [
+    "k_30_triangle_excenters",
+    "call"
+   ]
+  ],
+  "R10_r1_simplify_false": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "R11_r1_linearring_method": [
+   [
+    "r1_shapely_simplify_displacement",
+    "call"
+   ]
+  ],
+  "R12_r2_42_polygon_method": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "R13_r2_37_lil_dot": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "R14_r2_44_isomap": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "R15_r2_24_chararray": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "R16_r2_37_multiply_matrix_level": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "maybe"
+   ]
+  ],
+  "E01_func": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "E02_method_module_alias": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "E03_loop": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "E04_with": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "E05_try_fallback_both_rule": [
+   [
+    "r2_24_np_strings_upper_width",
+    "maybe"
+   ]
+  ],
+  "E06_try_fallback_none": [
+   [
+    "r2_34_hankel1_real_part",
+    "maybe"
+   ]
+  ],
+  "E07_listcomp": [
+   [
+    "r2_16_boltzmann_sf",
+    "call"
+   ]
+  ],
+  "E08_map": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "maybe"
+   ]
+  ],
+  "E09_partial": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "maybe"
+   ]
+  ],
+  "E10_key": [
+   [
+    "r2_24_np_strings_upper_width",
+    "maybe"
+   ]
+  ],
+  "E11_obj_global_in_func": [
+   [
+    "r1_shapely_simplify_displacement:method",
+    "call"
+   ]
+  ],
+  "E13_obj_flag_var": [
+   [
+    "r1_shapely_simplify_displacement:method",
+    "maybe"
+   ]
+  ],
+  "E14_seg_linestring_inline": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "E16_normalize_multipolygon": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "E18_lil_var_factor": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E19_lil_copy": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E20_lil_T": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E22_eye_factory": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "E23_immutable": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "E25_Limit_var_expr": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "maybe"
+   ]
+  ],
+  "E29_Limit_series_limits": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "call"
+   ]
+  ],
+  "E31_ZoomFFT_m_var": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "maybe"
+   ]
+  ],
+  "E35_kpca_default": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E37_kpca_var": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "E38_kpca_pipeline": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E39_kpca_kwargs": [
+   [
+    "r2_44_pca_arpack_constant",
+    "maybe"
+   ]
+  ],
+  "E40_boltz_from": [
+   [
+    "r2_16_boltzmann_sf",
+    "call"
+   ]
+  ],
+  "E43_zipf_isf_func": [
+   [
+    "r2_18_zipf_ppf_hang",
+    "call"
+   ]
+  ],
+  "E45_hankel2_as": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "E47_lambda": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "E48_starargs": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "E49_nested_loop_func": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "E50_alias_assign": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "E51_if_arms": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "maybe"
+   ]
+  ],
+  "E52_linearring_seg": [
+   [
+    "r2_42_segmentize_zero_length",
+    "call"
+   ]
+  ],
+  "E55_with_build_use_after": [
+   [
+    "r1_shapely_simplify_displacement:method",
+    "call"
+   ]
+  ],
+  "E56_try_build_none": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "maybe"
+   ]
+  ],
+  "E57_match_two_lib": [
+   [
+    "r2_34_hankel1_real_part",
+    "maybe"
+   ]
+  ],
+  "E58_dictcomp": [
+   [
+    "r2_16_boltzmann_sf",
+    "call"
+   ]
+  ],
+  "E59_genexp": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "E60_partial_zoom": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "maybe"
+   ]
+  ],
+  "E62_map_swapcase": [
+   [
+    "r2_24_np_strings_upper_width",
+    "maybe"
+   ]
+  ],
+  "E63_submit_beta": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "maybe"
+   ]
+  ],
+  "E69_walrus": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "E70_lambda_key": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "E71_async": [
+   [
+    "r2_24_np_strings_upper_width",
+    "call"
+   ]
+  ],
+  "E72_decorated": [
+   [
+    "k_14_betaln_small_a_large_b",
+    "call"
+   ]
+  ],
+  "E73_method_builds_lil": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E74_sparse_berk": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "E76_while_lil": [
+   [
+    "r2_37_lil_int8_scalar_mul",
+    "call"
+   ]
+  ],
+  "E77_kpca_pos": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E78_simplify_kw": [
+   [
+    "r1_shapely_simplify_displacement:method",
+    "call"
+   ]
+  ],
+  "E81_Limit_dir_var": [
+   [
+    "k_25_limit_max_left",
+    "maybe"
+   ]
+  ],
+  "E82_sympy_Limit_attr": [
+   [
+    "r2_04_sympy_limit_besselj",
+    "call"
+   ]
+  ],
+  "E84_try_body": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "E86_class_built_used_in_other_func": [
+   [
+    "r2_14_sympy_charpoly_typeerror",
+    "call"
+   ]
+  ],
+  "E87_import_inside_func": [
+   [
+    "r2_34_hankel1_real_part",
+    "call"
+   ]
+  ],
+  "E88_finally": [
+   [
+    "k_13_hyp2f1_eval_chebyt",
+    "call"
+   ]
+  ],
+  "E89_kpca_args_star": [
+   [
+    "r2_44_pca_arpack_constant",
+    "call"
+   ]
+  ],
+  "E90_Limit_in_loop": [
+   [
+    "k_22_limit_piecewise_jump",
+    "call"
+   ]
+  ],
+  "E91_shapely_method_in_comp": [
+   [
+    "r2_43_normalize_drops_vertex",
+    "call"
+   ]
+  ],
+  "E92_multipoly_simplify_pos_true": [
+   [
+    "r1_shapely_simplify_displacement:method",
+    "call"
+   ]
+  ],
+  "E93_ZoomFFT_endpoint_1": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "call"
+   ]
+  ],
+  "E94_zoom_fft_m_true": [
+   [
+    "r2_41_zoom_fft_m1_endpoint",
+    "call"
+   ]
+  ]
+ },
+ "wish": []
+}
